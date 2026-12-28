@@ -112,13 +112,13 @@ test.describe('2. options are validated', () => {
       const neg = TL.mount(box(), { type: 'coil', size: -10 });
       const huge = TL.mount(box(), { type: 'coil', size: 1e5 });
       const st = TL.mount(box(), { state: 'pondering' });
-      const el = document.createElement('mulling-status');
+      const el = document.createElement('pleasant-hint');
       el.setAttribute('time', 'Infinity');
       s.appendChild(el);
       return {
         inked,
-        infTime: inf.element.querySelector('.mulling-orbit') !== null,
-        negSize: neg.element.style.getPropertyValue('--mulling-size'),
+        infTime: inf.element.querySelector('.pleasanthint-orbit') !== null,
+        negSize: neg.element.style.getPropertyValue('--pleasanthint-size'),
         hugeCanvas: (huge.element.querySelector('canvas') as HTMLCanvasElement).width,
         unknownStateLabel: st.element.getAttribute('aria-label'),
       };
@@ -175,7 +175,7 @@ test.describe('3. canvas colors come from the page', () => {
         contrastVar: '--eyed-eye',
       });
       TL.mount(el, { type: 'eyed', size: 64, color: 'oklch(0.95 0.15 100)' });
-      return getComputedStyle(el.querySelector('.mulling-wrap')!).getPropertyValue('--eyed-eye').trim();
+      return getComputedStyle(el.querySelector('.pleasanthint-wrap')!).getPropertyValue('--eyed-eye').trim();
     });
     expect(eye).toBe('#1b1f2e');
   });
@@ -204,7 +204,7 @@ test.describe('4. screen readers', () => {
       d.showModal();
       (window as any).TL.mount(d.appendChild(document.createElement('div')), { state: 'searching' });
       await new Promise((r) => setTimeout(r, 400));
-      const region = d.querySelector('[data-mulling-announcer]');
+      const region = d.querySelector('[data-pleasanthint-announcer]');
       return { inDialog: region !== null, text: region?.textContent };
     });
     expect(r).toEqual({ inDialog: true, text: 'Searching' });
@@ -216,7 +216,7 @@ test.describe('4. screen readers', () => {
     await open(page);
     const r = await page.evaluate(async () => {
       (window as any).TL.mount(document.getElementById('scratch'), { state: 'thinking' });
-      const region = document.querySelector('[data-mulling-announcer]');
+      const region = document.querySelector('[data-pleasanthint-announcer]');
       const emptyAtFirst = region !== null && region.textContent === '';
       await new Promise((r) => setTimeout(r, 400));
       return { emptyAtFirst, later: region?.textContent };
@@ -232,7 +232,7 @@ test.describe('4. screen readers', () => {
       h.update({ state: 'done', labels: { done: 'Answer ready' } });
       h.destroy();
       await new Promise((r) => setTimeout(r, 400));
-      return document.querySelector('[data-mulling-announcer]')!.textContent;
+      return document.querySelector('[data-pleasanthint-announcer]')!.textContent;
     });
     expect(text).toBe('Answer ready');
   });
@@ -253,7 +253,7 @@ test.describe('4. screen readers', () => {
       const h = (window as any).TL.mount(document.getElementById('scratch'), { state: 'thinking' });
       h.update({ label: null });
       await new Promise((r) => setTimeout(r, 400));
-      return document.querySelector('[data-mulling-announcer]')?.textContent ?? '';
+      return document.querySelector('[data-pleasanthint-announcer]')?.textContent ?? '';
     });
     expect(text).toBe('');
   });

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: ask it</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Sometype+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* The page is a conversation at headline size. There are no feature sections: every wait is the demo,
+   and every answer is the pitch. Two colors, and they trade places between you and the page. */
+:root{--bg:#cdbcff;--ink:#220f52;--gut:clamp(20px,5vw,76px);--big:clamp(29px,4.1vw,60px)}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.45 Onest,system-ui,sans-serif}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding:14px var(--gut)}
+header a,header button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+header a:hover,header button:hover{text-decoration:underline;text-underline-offset:5px}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.02em;margin-right:auto}
+main{padding:clamp(28px,5vw,70px) var(--gut) 0;max-width:1440px;margin:auto;min-height:calc(100svh - 190px)}
+h1,.q,.a,.wait{font-size:var(--big);line-height:1.12;letter-spacing:-.035em;font-weight:600;text-wrap:pretty}
+.q{display:block;width:fit-content;max-width:min(20em,92%);margin:0 0 0 auto;background:var(--ink);color:var(--bg);border-radius:.62em .62em .12em .62em;padding:.36em .62em .44em}
+.turn{margin-top:clamp(56px,7vw,104px);scroll-margin-top:24px}
+.turn:first-child{margin-top:0}.turn:last-child{min-height:calc(100svh - 230px)}
+.wait{display:flex;align-items:center;gap:.42em;margin-top:.9em;min-height:1.7em}
+.wait.end{font-size:20px;letter-spacing:-.01em;min-height:0;gap:10px;margin-top:34px}
+.a{max-width:19.5em;margin-top:.4em}
+.a span{opacity:0;transition:opacity .28s}.a span.in{opacity:1}
+.more{margin-top:30px;display:grid;gap:22px;justify-items:start;max-width:860px}
+.more p{font-size:20px;max-width:34em}
+.more a{text-underline-offset:5px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.more pre{font:500 16px/1.65 "Sometype Mono",monospace;background:var(--ink);color:#efe8ff;border-radius:18px;padding:24px 28px;width:100%}
+.copy{min-height:48px;padding:0 24px;border:2px solid var(--ink);border-radius:99px;font-weight:600}.copy:hover{background:var(--ink);color:var(--bg)}
+.set{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 12px;width:100%}
+.set li{display:grid;justify-items:center;gap:8px;font-size:16px}
+.dock{position:sticky;bottom:0;z-index:4;background:var(--bg);padding:18px var(--gut) 22px;margin-top:70px}
+.dock>div{max-width:calc(1440px - 2*var(--gut));margin:auto}
+.asks{display:flex;gap:10px;overflow-x:auto;padding:5px 5px 14px;margin:0 -5px;scrollbar-width:none}
+.asks button{flex:none;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:99px;font-size:17px}
+.asks button:hover{background:var(--ink);color:var(--bg)}
+form{display:flex;background:#fff;border-radius:22px;padding:8px;border:2px solid var(--ink)}
+input{flex:1;font:500 20px/1.2 Onest,sans-serif;color:var(--ink);background:none;border:0;padding:12px 18px;min-height:52px;border-radius:14px}
+input::placeholder{color:#64568c;opacity:1}
+form button{background:var(--ink);color:#fff;border-radius:15px;padding:0 28px;font-weight:600}
+form button:hover{background:#3b2180}
+.note{font-size:16px;margin-top:12px}
+@media(max-width:700px){.set{grid-template-columns:repeat(4,1fr)}header{gap:0 18px;font-size:16px}.more pre{padding:18px;font-size:16px}form button{padding:0 20px}input{padding:12px;font-size:18px}.dock{padding-bottom:14px}.wait{align-items:flex-start}}
+@media(max-height:560px){.dock{position:static}}
+</style>
+</head>
+<body>
+<header><span class="brand">QuietCue</span><a href="https://kelseythejackson.github.io/quietcue/">Docs</a><a href="https://github.com/kelseythejackson/quietcue">GitHub</a><button data-pause>Pause motion</button></header>
+<main><h1 class="sr">QuietCue: loaders that show what an AI is doing</h1><div id="log"></div></main>
+<div class="dock"><div>
+  <div class="asks" id="asks" role="group" aria-label="Questions to ask"></div>
+  <form id="form"><input id="in" aria-label="Ask about QuietCue" placeholder="Ask about QuietCue" autocomplete="off"><button>Ask</button></form>
+  <p class="note">The answers are written ahead, and the waits are staged.</p>
+</div></div>
+<script src="quietcue.umd.js"></script>
+<script src="shared.js"></script>
+<script>{
+const $ = (s) => document.querySelector(s), docs = 'https://kelseythejackson.github.io/quietcue/';
+const link = (to, text) => `<a href="${docs}${to}">${text}</a>`;
+const pre = (id, code) => `<pre id="${id}">${code.replace(/</g, '&lt;')}</pre><button class="copy" data-c="${id}">Copy</button>`;
+const all = ['breath','orbit','ember','murmur','skim','sweep','tide','scribble','coil','blink','pond','hum'];
+// Each question uses different loaders, so asking around shows the set.
+const QA = [
+  { q: 'What is QuietCue?', k: /quietcue|what (is|does|s) (it|this)|what.s (it|this)|\babout\b|\bwhy\b/, l: ['breath','murmur','tide'], w: ['Thinking about your question','Looking it up','Writing the answer'],
+    a: 'You just watched it. QuietCue is the small animation that said I was thinking, then looking, then writing. A spinner would have told you none of that.', m: `<p>It’s for chats and agents, where a wait lasts a few seconds and has stages.</p>` },
+  { q: 'How do I add it?', k: /\badd|install|\buse\b|start|react\b|\bvue|\bcode|npm/, l: ['orbit','skim','scribble'], w: ['Working out the shortest way','Reading the quick start','Writing the code'],
+    a: 'Put one tag on the page. Change its state when your AI moves on.', m: () => pre('c1', `<script src="https://cdn.jsdelivr.net/npm/quietcue@1/dist/quietcue.umd.js"><\/script>\n<script>QuietCue.defineElement()<\/script>\n\n<quiet-cue state="thinking"></quiet-cue>`) + `<p>There are React and Vue components too.</p>${link('start/quick-start/', 'Read the quick start')}` },
+  { q: 'Can I see them all?', k: /\ball\b|\bsee\b|loader|choose|design/, l: ['ember','sweep','coil'], w: ['Gathering the others','Finding all twelve','Lining them up'],
+    a: 'Here are all twelve. They take the text color around them, so they already match your app.', m: () => `<ul class="set">${all.map((t) => `<li><quiet-cue type="${t}" size="64" decorative></quiet-cue>${t[0].toUpperCase() + t.slice(1)}</li>`).join('')}</ul>${link('guides/loaders/', 'Try them in the playground')}` },
+  { q: 'Does it work with a screen reader?', k: /screen|reader|access|motion|a11y|wcag|blind/, l: ['pond','murmur','hum'], w: ['Thinking it through','Checking the accessibility page','Putting it in plain words'],
+    a: 'Yes. Each change is spoken once, in your words. If someone has reduced motion on, they get a still version without you doing anything.', m: `<p>It’s tested against WCAG 2.1 AA, in light and dark.</p>${link('accessibility/', 'Read about accessibility')}` },
+  { q: 'Is it heavy?', k: /heavy|big|size|kb|bundle|fast|depend|slow/, l: ['blink','skim','tide'], w: ['Thinking','Weighing it','Writing down the number'],
+    a: 'All twelve loaders are 10.7 kB gzipped, with no dependencies. With only one, it’s 6.8 kB.', m: link('guides/bundle-size/', 'See how to ship less') },
+  { q: 'What if the answer fails?', k: /fail|error|\blost\b|break|wrong/, l: ['breath','sweep','tide'], w: ['Thinking about your question','Searching 14 sources'], bad: 'Couldn’t reach the sources',
+    a: 'Then it says so, like that. The error state is the only one that interrupts a screen reader, because it’s the only one worth interrupting for.', m: link('guides/ai-states/', 'See every state') },
+];
+let run = 0, paused = false;
+const wait = (ms) => new Promise((r) => { let left = ms, p = performance.now(); const f = (n) => { if (!paused) left -= n - p; p = n; left <= 0 ? r() : requestAnimationFrame(f); }; requestAnimationFrame(f); });
+addEventListener('pausechange', (e) => (paused = e.detail));
+
+const ask = async (qa, text = qa.q, first) => {
+  const me = ++run;
+  // A new question ends the previous wait, so two answers never play at once.
+  for (const x of document.querySelectorAll('.wait:not(.end)')) x.closest('.turn').finish();
+  const el = document.createElement('section'); el.className = 'turn';
+  el.innerHTML = `<h2 class="q"></h2><div class="wait"><quiet-cue size="${innerWidth < 700 ? 52 : 84}"></quiet-cue><span aria-hidden="true"></span></div><p class="a" hidden></p><div class="more" hidden></div>`;
+  el.querySelector('.q').textContent = text;
+  const cue = el.querySelector('quiet-cue'), say = el.querySelector('.wait span'), a = el.querySelector('.a'), more = el.querySelector('.more'), box = el.querySelector('.wait');
+  const st = (s, words) => { cue.setAttribute('label-' + s, words); cue.setAttribute('state', s); say.textContent = words; };
+  ['thinking', 'searching', 'writing'].forEach((s, i) => cue.setAttribute('loader-' + s, qa.l[i]));
+  cue.toggleAttribute('paused', paused);
+  st('thinking', qa.w[0]);
+  a.innerHTML = qa.a.split(' ').map((w) => `<span>${w} </span>`).join('');
+  more.innerHTML = typeof qa.m === 'function' ? qa.m() : qa.m;
+  el.finish = () => { a.hidden = more.hidden = false; for (const s of a.children) s.classList.add('in'); box.classList.add('end'); cue.setAttribute('size', 34); qa.bad ? st('error', qa.bad) : st('done', 'Answered'); };
+  more.addEventListener('click', async (e) => { const b = e.target.closest('[data-c]'); if (!b) return; try { await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select the code to copy it'; } });
+  $('#log').append(el);
+  if (!first) el.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+  const ok = () => me === run;
+  await wait(first ? 2600 : 1900); if (!ok()) return;
+  st('searching', qa.w[1]); await wait(2100); if (!ok()) return;
+  if (qa.bad) { st('error', qa.bad); await wait(900); if (!ok()) return; }
+  else st('writing', qa.w[2]);
+  if (!qa.bad) { await wait(700); if (!ok()) return; }
+  a.hidden = false;
+  for (const s of a.children) { s.classList.add('in'); await wait(calm ? 0 : 75); if (!ok()) return; }
+  await wait(300); if (ok()) el.finish();
+};
+$('#asks').innerHTML = QA.slice(1).map((x, i) => `<button type="button" data-i="${i + 1}">${x.q}</button>`).join('');
+$('#asks').onclick = (e) => { const b = e.target.closest('button'); if (b) ask(QA[b.dataset.i]); };
+const lost = { l: ['breath','murmur','tide'], w: ['Thinking about your question','Looking through what I know'], bad: 'No answer found',
+  a: 'I only know a few things, and that isn’t one of them. The docs know the rest.', m: `<p>That was the error state, by the way.</p>${link('', 'Open the docs')}` };
+$('#form').onsubmit = (e) => { e.preventDefault(); const v = $('#in').value.trim(); if (!v) return $('#in').focus(); $('#in').value = '';
+  ask([...QA.slice(1), QA[0]].find((x) => x.k.test(v.toLowerCase())) ?? lost, v); };
+ask(QA[0], undefined, true);
+}</script>
+</body></html>

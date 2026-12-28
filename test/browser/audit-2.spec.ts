@@ -34,19 +34,19 @@ test.describe('1. strict Content Security Policy', () => {
       const TL = (window as any).TL;
       const el = document.getElementById('scratch')!;
       TL.mount(el, { type: 'tide', size: 64, nonce });
-      return [...el.querySelectorAll('.mulling-tide i')].map((i) => getComputedStyle(i).animationDelay);
+      return [...el.querySelectorAll('.pleasanthint-tide i')].map((i) => getComputedStyle(i).animationDelay);
     }, NONCE);
     expect(new Set(delays).size).toBe(3);
     expect(violations).toEqual([]);
   });
 
-  test('<mulling-status nonce> and later mounts keep working when the style tag is replaced', async ({ page }) => {
+  test('<pleasant-hint nonce> and later mounts keep working when the style tag is replaced', async ({ page }) => {
     const violations = await openStrict(page);
     const display = await page.evaluate(async (nonce) => {
       const TL = (window as any).TL;
       const s = document.getElementById('scratch')!;
-      s.innerHTML = `<mulling-status nonce="${nonce}" type="orbit"></mulling-status>`;
-      document.querySelector('style[data-mulling]')?.remove();
+      s.innerHTML = `<pleasant-hint nonce="${nonce}" type="orbit"></pleasant-hint>`;
+      document.querySelector('style[data-pleasanthint]')?.remove();
       const host = TL.mount(s.appendChild(document.createElement('div')), { type: 'orbit' }).element;
       await new Promise((r) => requestAnimationFrame(r));
       return getComputedStyle(host).display;
@@ -56,26 +56,26 @@ test.describe('1. strict Content Security Policy', () => {
   });
 });
 
-test('2. moving <mulling-status> keeps its animation and doesn’t announce again', async ({ page }) => {
+test('2. moving <pleasant-hint> keeps its animation and doesn’t announce again', async ({ page }) => {
   await open(page);
   const result = await page.evaluate(async () => {
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
     const s = document.getElementById('scratch')!;
     const a = s.appendChild(document.createElement('div'));
     const b = s.appendChild(document.createElement('div'));
-    const el = document.createElement('mulling-status');
+    const el = document.createElement('pleasant-hint');
     el.setAttribute('state', 'thinking');
     a.appendChild(el);
     await sleep(500);
-    const region = document.querySelector('[data-mulling-announcer]')!;
+    const region = document.querySelector('[data-pleasanthint-announcer]')!;
     let writes = 0;
     new MutationObserver(() => writes++).observe(region, { childList: true, characterData: true, subtree: true });
-    const host = el.shadowRoot!.querySelector('.mulling-host');
+    const host = el.shadowRoot!.querySelector('.pleasanthint-host');
     const t0 = Number(el.shadowRoot!.getAnimations()[0]?.currentTime ?? 0);
     b.appendChild(el);
     await sleep(500);
     const t1 = Number(el.shadowRoot!.getAnimations()[0]?.currentTime ?? 0);
-    return { same: el.shadowRoot!.querySelector('.mulling-host') === host, writes, continued: t1 > t0 };
+    return { same: el.shadowRoot!.querySelector('.pleasanthint-host') === host, writes, continued: t1 > t0 };
   });
   expect(result).toEqual({ same: true, writes: 0, continued: true });
 });
@@ -125,7 +125,7 @@ test('4. the reduced-motion fade never drops below 80% opacity', async ({ page }
     const el = document.getElementById('scratch')!;
     TL.mount(el, { type: 'orbit', size: 64 });
     let min = 1;
-    const a = el.getAnimations({ subtree: true }).find((x) => (x as CSSAnimation).animationName === 'mulling-calm')!;
+    const a = el.getAnimations({ subtree: true }).find((x) => (x as CSSAnimation).animationName === 'pleasanthint-calm')!;
     a.pause();
     for (let t = 0; t <= 2600; t += 100) {
       a.currentTime = t;

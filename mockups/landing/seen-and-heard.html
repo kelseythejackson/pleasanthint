@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: seen and heard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Left is what people see, right is what a screen reader says. The spoken words' width and weight carry the
+   urgency: narrow and light waits its turn, wide and heavy interrupts. */
+:root{color-scheme:light;--pink:#ffc6d5;--blush:#ffe7ed;--wine:#560a24;--red:#c4102b;--gut:clamp(20px,4vw,56px)}
+body{background:#fff;color:var(--wine);font:17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,.said{font-family:Anybody,Impact,sans-serif}
+h1{font-size:clamp(38px,4.3vw,64px);line-height:1;font-weight:700;font-stretch:80%;letter-spacing:-.015em;max-width:11em}
+h2{font-size:clamp(32px,3.6vw,52px);line-height:1.03;font-weight:700;font-stretch:80%;letter-spacing:-.01em}
+h3{font-size:21px;line-height:1.25}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto}
+.seen,.heard{display:grid;grid-template-rows:subgrid;grid-row:1/4;padding:0 var(--gut)}
+.seen{background:var(--pink)}
+.heard{background:var(--wine);color:var(--pink);transition:background .25s,color .25s}
+.hero[data-state=error] .heard{background:var(--red);color:#fff}
+.bar{display:flex;align-items:center;gap:8px 28px;min-height:76px;font-weight:500}
+.bar a,.bar button{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bar a:hover,.bar button:hover{text-decoration:underline;text-underline-offset:5px}
+.heard .bar{justify-content:flex-end}
+.brand{font-weight:700;font-size:20px;gap:10px}
+.pitch{padding:clamp(20px,4vh,48px) 0 32px}
+.pitch p{margin-top:18px;max-width:33em}
+.cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:26px}
+.go{background:var(--wine);color:#fff;border-radius:6px;padding:13px 22px;font-weight:700;text-decoration:none;min-height:50px}
+.go:hover{background:#7a1236}
+.cta a:not(.go){text-underline-offset:5px;font-weight:500;padding:12px 0}
+.look{display:flex;align-items:center;gap:22px;padding:10px 0 36px;font-size:20px;font-weight:500;--quietcue-done:var(--wine);--quietcue-error:var(--red)}
+.look b{display:block;font-size:24px;line-height:1.25;margin-bottom:6px}
+.say{display:flex;align-items:center;min-height:300px;padding:20px 0}
+.said{font-size:clamp(50px,7.6vw,122px);line-height:.93;font-weight:320;font-stretch:62%;letter-spacing:-.01em;transition:font-stretch .35s,font-weight .35s;hyphens:none}
+.hero[data-state=error] .said{font-size:clamp(38px,5vw,82px);font-weight:900;font-stretch:112%}
+.how{padding:10px 0 36px;font-size:20px;font-weight:500;align-self:center}
+.pick{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-bottom:2px solid var(--wine)}
+.pick button{padding:18px var(--gut) 18px 20px;min-height:64px;font-weight:700;border-left:2px solid var(--wine)}
+.pick button:first-child{border:0;padding-left:var(--gut)}
+.pick button:not([aria-checked=true]):hover{background:var(--blush)}
+.pick [aria-checked=true]{background:var(--wine);color:#fff}
+.pick :focus-visible{outline-offset:-7px}
+
+.wrap{max-width:1240px;margin:auto;padding:clamp(64px,9vw,120px) var(--gut)}
+.wrap>p{max-width:38em;margin-top:16px}
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;gap:40px}
+.pair div{display:grid;grid-template-columns:1fr 1fr;height:190px;margin-bottom:18px}
+.pair span{display:grid;place-items:center;align-content:center;gap:16px;background:var(--pink);font-size:15px}
+.pair span+span{background:var(--blush)}
+.pair p{margin-top:4px}
+
+.once{background:var(--blush)}
+.once .wrap{display:grid;grid-template-columns:5fr 6fr;gap:40px clamp(32px,6vw,90px);align-items:center}
+.once p{margin-top:16px;max-width:32em}
+.once .go{margin-top:26px}
+.many{background:#fff;padding:8px 26px}
+.many li{display:flex;gap:16px;align-items:center;min-height:68px;border-bottom:1px solid var(--pink);--quietcue-done:var(--wine)}
+.voice{background:var(--wine);color:var(--pink);padding:26px;min-height:176px}
+.voice .said{font-size:clamp(28px,3vw,40px);line-height:1.05;margin:8px 0 0;max-width:none}
+
+.contrast{background:#000;color:#fff}
+.contrast .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,7vw,110px);align-items:center;padding-block:clamp(56px,7vw,90px)}
+.contrast .trio{display:flex;gap:30px}
+.contrast p{max-width:34em;margin-top:14px}
+
+.start{display:grid;grid-template-columns:1fr 1fr}
+.start>*{padding:clamp(56px,8vw,110px) var(--gut)}
+.start .l{background:var(--pink)}
+.start .r{background:var(--wine);color:#fff}
+.start p{margin-top:16px;max-width:32em}
+pre{font:16px/1.7 "Atkinson Hyperlegible Mono",ui-monospace,monospace}
+.r button{margin-top:22px;border:2px solid var(--pink);border-radius:6px;padding:10px 20px;min-height:46px;font-weight:700}
+.r button:hover{background:var(--pink);color:var(--wine)}
+footer{display:flex;flex-wrap:wrap;gap:8px 30px;padding:26px var(--gut);font-size:16px}
+footer a{padding:6px 0;text-underline-offset:4px}
+footer span{margin-right:auto}
+
+@media(max-width:820px){
+ .hero{display:block}.seen,.heard{display:block}
+ .heard .bar{display:none}
+ .pitch{padding-top:8px}
+ .look{padding-bottom:28px;gap:14px;font-size:17px}.look b{font-size:20px}
+ .say{min-height:215px}.how{padding-bottom:28px}
+ .said{font-size:clamp(50px,16vw,96px)}.hero[data-state=error] .said{font-size:clamp(32px,9.6vw,70px)}
+ .pick{display:flex;flex-wrap:wrap;position:relative}
+ .pick button,.pick button:first-child{flex:1 0 33%;padding:14px 16px;border:0;min-height:54px}
+ .pairs,.once .wrap,.contrast .wrap,.start{grid-template-columns:1fr}
+ .bar .phone{display:inline-flex!important}
+}
+.bar .phone{display:none;margin-left:auto}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" data-state="thinking">
+  <div class="seen">
+    <div class="bar"><a class="brand" href="#">QuietCue</a><button class="phone" data-pause-proxy>Pause motion</button></div>
+    <div class="pitch">
+      <h1>Show what the AI is doing. Say it once.</h1>
+      <p>QuietCue is a set of small, calm loaders for AI interfaces. People see whether it’s thinking, searching or writing, and screen readers hear each change one time.</p>
+      <div class="cta"><a class="go" href="https://kelseythejackson.github.io/quietcue/start/quick-start/">Read the quick start</a><a href="https://kelseythejackson.github.io/quietcue/guides/loaders/#playground">Open the playground</a></div>
+    </div>
+    <p class="look"><quiet-cue id="live" state="thinking" size="184" label-thinking="Thinking about your question" label-searching="Searching 14 sources" label-writing="Writing the answer" label-done="Answer ready" label-error="Connection lost. Try again"></quiet-cue><span><b id="shown" aria-hidden="true">Thinking about your question</b>What people see</span></p>
+  </div>
+  <div class="heard">
+    <nav class="bar" aria-label="Main"><a href="https://kelseythejackson.github.io/quietcue/">Docs</a><a href="https://github.com/kelseythejackson/quietcue">GitHub</a><button data-pause>Pause motion</button></nav>
+    <div class="say" aria-hidden="true"><p class="said" id="said">Thinking about your question</p></div>
+    <p class="how" id="how">What a screen reader says, when it’s free</p>
+  </div>
+  <div class="pick" role="radiogroup" aria-label="What the AI is doing">
+    <button role="radio" aria-checked="true" data-s="thinking">Thinking</button>
+    <button role="radio" aria-checked="false" tabindex="-1" data-s="searching">Searching</button>
+    <button role="radio" aria-checked="false" tabindex="-1" data-s="writing">Writing</button>
+    <button role="radio" aria-checked="false" tabindex="-1" data-s="done">Done</button>
+    <button role="radio" aria-checked="false" tabindex="-1" data-s="error">Error</button>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Every loader has a calm version</h2>
+  <p>Some people turn on reduced motion because movement on screen is uncomfortable for them. QuietCue reads that setting and switches by itself.</p>
+  <div class="pairs" id="pairs"></div>
+</section>
+
+<section class="once"><div class="wrap">
+  <div>
+    <h2>Three loaders, one voice</h2>
+    <p>When several things happen together, loaders never talk over each other. They share one announcer for the whole page, which gathers the changes and speaks them once.</p>
+    <button class="go" id="run">Start three at once</button>
+  </div>
+  <div>
+    <ul class="many" id="many"></ul>
+    <div class="voice" aria-hidden="true"><p style="margin:0">Screen reader</p><p class="said" id="joined">Quiet, until you start them</p></div>
+  </div>
+</div></section>
+
+<section class="contrast"><div class="wrap">
+  <div class="trio"><quiet-cue decorative type="orbit" size="84"></quiet-cue><quiet-cue decorative type="sweep" size="84"></quiet-cue><quiet-cue decorative type="scribble" size="84"></quiet-cue></div>
+  <div><h2>Clear in high contrast</h2><p>In modes such as Windows High Contrast, the system replaces a page’s colors. QuietCue switches to the system’s text color, so the loader stays as visible as the words beside it.</p></div>
+</div></section>
+
+<section class="start">
+  <div class="l"><h2>Add it to a page</h2><p>Paste this into any HTML page, with no build step. React and Vue components are in the same package.</p><p>All twelve loaders are 10.7 kB gzipped, with no dependencies.</p></div>
+  <div class="r"><pre id="code"><code>&lt;script src="https://cdn.jsdelivr.net/npm/quietcue@1/dist/quietcue.umd.js"&gt;&lt;/script&gt;
+&lt;script&gt;QuietCue.defineElement();&lt;/script&gt;
+
+&lt;quiet-cue state="thinking"&gt;&lt;/quiet-cue&gt;</code></pre><button data-copy="#code">Copy the code</button></div>
+</section>
+</main>
+<footer><span>MIT license. Meets WCAG 2.1 AA, tested in light and dark.</span><a href="https://kelseythejackson.github.io/quietcue/accessibility/">Accessibility</a><a href="https://github.com/kelseythejackson/quietcue">Source on GitHub</a></footer>
+
+<script src="quietcue.umd.js"></script><script>
+document.getElementById('pairs').innerHTML = [
+  ['breath', 'Thinking', 'Breath swells and settles. Its calm version fades in place.'],
+  ['skim', 'Searching', 'Skim reads down a list. Its calm version is three lines that fade gently.'],
+  ['tide', 'Writing', 'Tide rolls as words arrive. Its calm version fades in place.'],
+].map(([t, s, d]) => `<div class="pair"><div><span><quiet-cue decorative type="${t}" size="72" reduced-motion="auto"></quiet-cue>Motion on</span><span><quiet-cue decorative type="${t}" size="72" reduced-motion="true"></quiet-cue>Motion off</span></div><h3>${s}</h3><p>${d}</p></div>`).join('');
+const jobs = [['searching', 'Searching the docs'], ['searching', 'Reading 6 tickets'], ['writing', 'Drafting a summary']];
+document.getElementById('many').innerHTML = jobs.map(([, w]) => `<li><quiet-cue decorative size="30" state="done"></quiet-cue><span>${w}</span></li>`).join('');
+</script>
+<script src="shared.js"></script><script>{
+const $ = (i) => document.getElementById(i), hero = document.querySelector('.hero'), live = $('live');
+const words = Object.fromEntries(['thinking', 'searching', 'writing', 'done', 'error'].map((s) => [s, live.getAttribute('label-' + s)]));
+const group = document.querySelector('.pick');
+let timer;
+const show = (b) => {
+  const s = b.dataset.s;
+  hero.dataset.state = s;
+  live.setAttribute('state', s);
+  $('said').textContent = $('shown').textContent = words[s];
+  $('how').textContent = s === 'error' ? 'What a screen reader says, straight away' : 'What a screen reader says, when it’s free';
+};
+const set = radios(group, (b) => show(b));
+// Plays thinking to done once, then holds. Any choice, or a pause, stops it.
+const stop = () => clearTimeout(timer);
+group.addEventListener('pointerdown', stop); group.addEventListener('keydown', stop); addEventListener('pausechange', stop);
+const play = (i) => { timer = setTimeout(() => { set(group.children[i]); if (i < 3) play(i + 1); }, 3200); };
+if (!calm) play(1);
+const main = document.querySelector('[data-pause]'), phone = document.querySelector('[data-pause-proxy]');
+phone.onclick = () => { main.click(); phone.textContent = main.textContent; };
+let t2;
+$('run').onclick = () => {
+  clearTimeout(t2);
+  const loaders = [...$('many').querySelectorAll('quiet-cue')];
+  loaders.forEach((q, i) => {
+    q.removeAttribute('decorative'); q.setAttribute('label-' + jobs[i][0], jobs[i][1]); q.setAttribute('label-done', 'All three are ready'); q.setAttribute('state', jobs[i][0]);
+  });
+  $('joined').textContent = jobs.map((j) => j[1]).join('. ');
+  t2 = setTimeout(() => { loaders.forEach((q) => q.setAttribute('state', 'done')); $('joined').textContent = 'All three are ready'; }, 5000);
+};
+}</script>
+</body></html>

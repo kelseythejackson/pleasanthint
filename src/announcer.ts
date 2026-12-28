@@ -42,7 +42,8 @@ function regionIn(container: Element, level: 'polite' | 'assertive' = 'polite'):
   if (level === 'polite') region.setAttribute('role', 'status');
   region.setAttribute('aria-live', level);
   region.setAttribute('aria-atomic', 'true');
-  region.setAttribute('data-mulling-announcer', '');
+  region.setAttribute('data-pleasanthint-announcer', '');
+  region.setAttribute('data-mulling-announcer', ''); // the old name, which apps' tests may query; removed in 2.0
   region.style.cssText = HIDDEN;
   container.appendChild(region);
   regions[level].set(container, region);
@@ -97,5 +98,5 @@ export function resetAnnouncer(): void {
   for (const t of timers.values()) clearTimeout(t);
   timers.clear();
   queues.clear();
-  if (typeof document !== 'undefined') document.querySelectorAll('[data-mulling-announcer]').forEach((r) => r.remove());
+  if (typeof document !== 'undefined') document.querySelectorAll('[data-pleasanthint-announcer]').forEach((r) => r.remove());
 }

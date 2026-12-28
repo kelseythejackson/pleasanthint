@@ -36,10 +36,10 @@ const $ = <T extends Element>(sel: string): T => {
 };
 const genericStatus = $<HTMLElement>('[data-generic-status]');
 const genericAnswer = $<HTMLElement>('[data-generic-answer]');
-const mullingStatus = $<HTMLElement>('[data-mulling-status]');
-const loader = $<HTMLElement>('mulling-status');
-const label = $<HTMLElement>('[data-mulling-label]');
-const mullingAnswer = $<HTMLElement>('[data-mulling-answer]');
+const pleasantHintStatus = $<HTMLElement>('[data-pleasanthint-status]');
+const loader = $<HTMLElement>('pleasant-hint');
+const label = $<HTMLElement>('[data-pleasanthint-label]');
+const pleasantHintAnswer = $<HTMLElement>('[data-pleasanthint-answer]');
 const progress = $<HTMLElement>('[data-progress]');
 const clock = $<HTMLElement>('[data-clock]');
 const themeToggle = $<HTMLButtonElement>('[data-theme-toggle]');
@@ -65,14 +65,14 @@ const frame = (now: number) => {
     shownStep = step;
     loader.setAttribute('state', step);
     label.textContent = steps[step];
-    mullingStatus.classList.toggle('is-done', step === 'done');
+    pleasantHintStatus.classList.toggle('is-done', step === 'done');
   }
 
   const n = wordsAt(t);
   if (n !== shownWords) {
     shownWords = n;
     const text = answer.slice(0, n).join(' ');
-    mullingAnswer.textContent = text;
+    pleasantHintAnswer.textContent = text;
     genericAnswer.textContent = text;
     // The generic pane shows its spinner until the first words, then nothing: no step, no finish.
     genericStatus.hidden = n > 0;

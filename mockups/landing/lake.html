@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: the lake</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* One landscape, four kinds of weather. Mist is thinking, starlings are searching, drops on the water are writing,
+   and a still moonlit lake is done. The small pill is the real product; the scene is its mood, enlarged. */
+:root{--ink:#1d2a3f;--night:#0c1530;--moon:#f3ecd2}
+body{background:var(--night);color:var(--ink);font:18px/1.5 Figtree,system-ui,sans-serif}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:350;letter-spacing:-.03em;line-height:.98}
+h1{font-size:clamp(50px,8.2vw,124px)}
+.panel h2{font-size:clamp(50px,8.2vw,124px)}
+.track{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#c5cddb;color:var(--ink);transition:color .9s}
+.stage[data-state=done]{color:var(--moon)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#flock{pointer-events:none}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;padding:14px clamp(20px,4vw,56px);font-weight:500}
+header a,header button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+header a:hover,header button:hover{text-decoration:underline;text-underline-offset:5px}
+.brand{font:500 26px/1 Newsreader,serif;letter-spacing:-.02em;margin-right:auto}
+.panel{position:absolute;z-index:2;inset:15svh 20px auto;text-align:center;display:grid;justify-items:center;gap:22px;pointer-events:none;transition:opacity .6s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.panel:not(.on){opacity:0;transform:translateY(14px)}
+.panel p{font-size:clamp(18px,1.55vw,22px);max-width:29em;text-wrap:balance}
+.panel.on a{pointer-events:auto}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{background:#33435f}
+.pill{position:absolute;z-index:3;left:50%;bottom:9svh;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:99px;padding:13px 28px 13px 18px;font-weight:500;font-size:19px;white-space:nowrap;box-shadow:0 14px 40px rgb(12 21 48/.28)}
+.pill quiet-cue{color:#33539e}
+.step{height:105vh}
+.shore{background:var(--night);color:#e3e7f2;padding:clamp(80px,11vw,170px) clamp(20px,4vw,56px) 48px}
+.in{max-width:1120px;margin:auto}
+.shore h2{font-size:clamp(40px,5vw,76px);color:var(--moon);max-width:12em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,110px);margin-top:26px}
+.pair p{font-size:20px;max-width:27em}
+.lights{display:flex;flex-wrap:wrap;gap:34px 48px;margin:clamp(56px,7vw,100px) 0;color:var(--moon)}
+.lights li{display:grid;justify-items:center;gap:12px;font-size:16px;color:#c3cbe0}
+.lights quiet-cue{color:var(--moon)}
+.install{border-top:1px solid #4a5678;padding-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;font-size:18px}
+.install code{font:400 clamp(26px,3.6vw,50px)/1.2 Newsreader,serif;letter-spacing:-.02em;color:var(--moon);margin-right:auto}
+.install button{min-height:50px;padding:0 26px;border-radius:99px;background:var(--moon);color:var(--night);font-weight:600}
+.install a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px}
+@media(max-width:700px){.pair{grid-template-columns:1fr;gap:18px}.panel{inset:17svh 20px auto;gap:18px}.pill{font-size:17px}header{gap:0 12px;font-size:16px;flex-wrap:nowrap}header button{white-space:nowrap}.lights{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="track">
+  <div class="stage" data-state="thinking">
+    <canvas id="scene" aria-hidden="true"></canvas><canvas id="flock" aria-hidden="true"></canvas>
+    <header><span class="brand">QuietCue</span><a href="https://kelseythejackson.github.io/quietcue/">Docs</a><a href="https://github.com/kelseythejackson/quietcue">GitHub</a><button data-pause>Pause motion</button></header>
+    <section class="panel on"><h1>Make the wait<br>feel calm</h1><p>QuietCue shows whether your AI is thinking, searching or writing, so nobody is left watching a spinner.</p><a class="btn" href="https://kelseythejackson.github.io/quietcue/start/quick-start/">Add it to your app</a></section>
+    <section class="panel"><h2>It’s searching</h2><p>When the AI opens a source or calls a tool, the loader gathers and scatters, like starlings over water.</p></section>
+    <section class="panel"><h2>It’s writing</h2><p>As the words arrive, the motion settles into a steady rhythm. One drop, then the next.</p></section>
+    <section class="panel"><h2>It’s done</h2><p>A check mark draws once. Then everything holds still.</p></section>
+    <div class="pill"><quiet-cue id="cue" state="thinking" size="32" loader-thinking="breath" loader-searching="murmur" loader-writing="pond" label-thinking="Thinking about your question" label-searching="Searching 14 sources" label-writing="Writing the answer" label-done="Answer ready"></quiet-cue><span id="words" aria-hidden="true">Thinking about your question</span></div>
+  </div>
+  <div class="step" style="height:0"></div><div class="step"></div><div class="step"></div><div class="step"></div>
+</div>
+<section class="shore"><div class="in">
+  <h2>Quiet for everyone who’s waiting</h2>
+  <div class="pair"><p>Some people turn on reduced motion because movement on a screen makes them unwell. Every loader has a still version, and QuietCue switches to it on its own.</p><p>People using a screen reader hear each change once, in words you choose. If several loaders are on the page, they take turns.</p></div>
+  <ul class="lights" id="lights"></ul>
+  <div class="install"><code id="cmd">npm install quietcue</code><button data-copy="#cmd">Copy</button><a href="https://kelseythejackson.github.io/quietcue/start/quick-start/">Quick start</a><a href="https://kelseythejackson.github.io/quietcue/guides/loaders/">All twelve loaders</a></div>
+</div></section>
+</main>
+<script src="quietcue.umd.js"></script>
+<script src="shared.js"></script>
+<script>{
+const $ = (s) => document.querySelector(s);
+$('#lights').innerHTML = ['breath','orbit','ember','murmur','skim','sweep','tide','scribble','coil','blink','pond','hum'].map((t) => `<li><quiet-cue type="${t}" size="44" decorative></quiet-cue>${t[0].toUpperCase() + t.slice(1)}</li>`).join('');
+
+// Weather: colors are [sky top, sky at the horizon, far hills, near hills, light]; then [light x, light y, mist, stars, birds, drops].
+const W = {
+  thinking:  [['#a9b9d6','#f3dfd8','#b3bdd0','#46587a','#fff2df'], [.70,.47,1,0,0,0]],
+  searching: [['#8ccbd8','#fbe6b4','#8fb9b4','#1f5757','#fff4c9'], [.18,.585,.3,0,1,0]],
+  writing:   [['#f0a98f','#ffe0a6','#d58d83','#5b3355','#fff0bd'], [.50,.44,.4,0,0,1]],
+  done:      [['#0b1433','#31487a','#2a3c69','#0a1229','#f6efd4'], [.86,.615,.12,1,0,0]],
+};
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const flat = (s) => [...W[s][0].flatMap(rgb), ...W[s][1]];
+let now = flat('thinking'), goal = now.slice(), state = 'thinking', paused = false, visible = true, t = 12, last = 0;
+
+const c = $('#scene'), gl = c.getContext('webgl', { antialias: false });
+const f = $('#flock'), g = f.getContext('2d');
+let U = {};
+if (gl) {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision highp float;
+uniform vec2 R;uniform float T;uniform vec3 C[5];uniform float V[6];uniform vec3 D[8];
+const float H=.34;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}
+vec3 world(vec2 p,float ar){
+  float up=clamp((p.y-H)/(1.-H),0.,1.);
+  vec3 col=mix(C[1],C[0],pow(up,.7));
+  vec2 s=vec2((.5+(V[0]-.5)*min(ar,1.25)/ar)*ar,V[1]);
+  float d=length(p-s);
+  col=mix(col,C[4],.55*exp(-d*d*9.)*(1.-.6*V[3]));
+  float cl=smoothstep(.5,.85,fb(vec2(p.x*1.3+T*.008,p.y*5.)));
+  col=mix(col,mix(C[1],C[4],.5),cl*.4*(1.-.8*V[3]));
+  vec2 q=p*62.;float st=h1(floor(q));vec2 jt=vec2(h1(floor(q)+3.7),h1(floor(q)+9.1))*.7+.15;
+  col+=V[3]*step(.955,st)*smoothstep(.085,.0,length(fract(q)-jt))*smoothstep(.0,.5,up)*(.2+.8*fract(st*91.));
+  col=mix(col,C[4],smoothstep(.052,.0495,d));
+  for(int i=0;i<5;i++){
+    float k=float(i)/4.;
+    float x=p.x*(1.1+k*1.1)+float(i)*9.7;
+    float top=H+(.215-.17*k)*(.35+1.05*fb(vec2(x*1.25,float(i)*3.)))+.05*(1.-k)*sin(x*1.7);
+    if(i>2){float n=p.x*(i==3?88.:52.);float cell=floor(n);float tr=1.-abs(fract(n)-.5)*2.;top+=(i==3?.017:.034)*tr*(.35+h1(vec2(cell,float(i))))*smoothstep(.3,.65,ns(vec2(p.x*2.6+float(i)*4.,3.)));}
+    float m=smoothstep(top+.0015,top-.0015,p.y);
+    vec3 hc=mix(C[2],C[3],pow(k,1.25));
+    float ht=(p.y-H)/max(top-H,.001);
+    hc=mix(hc,C[1],(1.-clamp(ht,0.,1.))*(.45-.28*k));
+    col=mix(col,hc,m);
+    float ms=exp(-pow((p.y-H-.03-.035*float(4-i)*.6)/.032,2.))*fb(vec2(p.x*2.+T*.022*(1.+k),float(i)*5.+T*.012));
+    col=mix(col,mix(C[1],vec3(1.),.35*(1.-V[3])),clamp(ms*1.25*V[2],0.,.8));
+  }
+  return col;
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/R;float ar=R.x/R.y;vec2 p=vec2(uv.x*ar,uv.y);
+  vec3 col;
+  if(p.y>=H)col=world(p,ar);
+  else{
+    float dp=(H-p.y)/H;
+    float w=ns(vec2(p.x*7./(dp+.12),T*.35+34./(dp*3.+.25)))-.5;
+    vec2 r=vec2(p.x+w*.022*(dp+.15),2.*H-p.y+w*.05*(dp+.08));
+    float ring=0.;
+    for(int i=0;i<8;i++){
+      float age=T-D[i].z;if(age<0.||age>7.)continue;
+      vec2 o=vec2(p.x-D[i].x*ar,(p.y-D[i].y)*3.1);
+      float dd=length(o),z=dd-age*.085;
+      ring+=sin(z*150.)*exp(-z*z*900.)*(1.-age/7.)*smoothstep(0.,.25,age);
+    }
+    r+=ring*vec2(.012,.022);
+    r.y=max(r.y,H+.001);
+    col=world(r,ar);
+    col=mix(col,C[0],.12+.18*dp);
+    col=mix(col,C[3],.10+.28*dp*dp);
+    col+=C[4]*max(ring,0.)*.16;
+  }
+  col+=(h1(gl_FragCoord.xy+fract(T))-.5)*.022;
+  gl_FragColor=vec4(col,1.);
+}`));
+  gl.linkProgram(p); gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a');
+  gl.vertexAttribPointer(gl.getAttribLocation(p, 'a'), 2, gl.FLOAT, false, 0, 0);
+  for (const n of ['R', 'T', 'C', 'V', 'D']) U[n] = gl.getUniformLocation(p, n);
+}
+const drops = new Float32Array(24).fill(-99); let di = 0, nextDrop = 0;
+const drop = (x, y) => { drops.set([x, y, t], di * 3); di = (di + 1) % 8; };
+
+const birds = Array.from({ length: 460 }, (_, i) => { const a = i * 2.399, r = Math.sqrt(i / 460); return { x: Math.cos(a) * r, y: Math.sin(a) * r, l: Math.random(), s: .7 + Math.random() }; });
+const flock = (amt) => {
+  const w = f.width, h = f.height; g.clearRect(0, 0, w, h);
+  if (amt < .01) return;
+  g.fillStyle = `rgba(20,56,60,${amt})`;
+  const u = Math.min(w, h * 1.3);
+  for (const b of birds) {
+    const q = t * .32 - b.l * .55;
+    const cx = w * .56 + Math.sin(q * .9) * u * .2, cy = h * .545 + Math.sin(q * 1.7) * h * .02;
+    const sq = .5 + .38 * Math.sin(q * 1.3), an = Math.sin(q * .7) * .9;
+    const x = b.x * (1.25 - sq * .5), y = b.y * sq + Math.sin(b.x * 3 + q * 3) * .22;
+    const X = cx + (x * Math.cos(an) - y * Math.sin(an) * .6) * u * .2, Y = cy + (x * Math.sin(an) * .35 + y) * u * .078;
+    const z = b.s * u * .00135;
+    g.beginPath(); g.ellipse(X, Y, z * 1.5, z * (.5 + .4 * Math.abs(Math.sin(t * 7 + b.l * 40))), an * .4, 0, 7); g.fill();
+  }
+};
+const draw = () => {
+  if (gl) {
+    gl.viewport(0, 0, c.width, c.height);
+    gl.uniform2f(U.R, c.width, c.height); gl.uniform1f(U.T, t);
+    gl.uniform3fv(U.C, now.slice(0, 15)); gl.uniform1fv(U.V, now.slice(15)); gl.uniform3fv(U.D, drops);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  flock(now[19]);
+};
+const size = () => { const s = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = $('.stage').clientHeight; for (const k of [c, f]) { k.width = w * s; k.height = h * s; } draw(); };
+addEventListener('resize', size);
+const still = () => calm || paused;
+const tick = (ms) => {
+  const dt = Math.min((ms - last) / 1000, .05); last = ms;
+  if (visible && !still()) {
+    t += dt;
+    now = now.map((v, i) => v + (goal[i] - v) * (1 - Math.exp(-dt * 2.2)));
+    if (state === 'writing' && t > nextDrop) { drop(.2 + Math.random() * .6, .07 + Math.random() * .2); nextDrop = t + 1.1; }
+    draw();
+  }
+  requestAnimationFrame(tick);
+};
+const set = (i) => {
+  const s = Object.keys(W)[i]; if (s === state) return;
+  state = s; goal = flat(s); $('.stage').dataset.state = s; $('#cue').setAttribute('state', s);
+  $('#words').textContent = $('#cue').getAttribute('label-' + s);
+  document.querySelectorAll('.panel').forEach((p, j) => p.classList.toggle('on', i === j));
+  if (still()) { now = goal.slice(); draw(); }
+};
+const scroll = () => { const y = scrollY / (innerHeight * 1.05); set(Math.max(0, Math.min(3, Math.floor(y + .55)))); visible = scrollY < $('.track').offsetHeight; };
+addEventListener('scroll', scroll, { passive: true });
+addEventListener('pausechange', (e) => { paused = e.detail; });
+c.addEventListener('pointerdown', (e) => { const y = 1 - e.clientY / c.clientHeight; if (y < .34 && !still()) drop(e.clientX / c.clientWidth, y); });
+size(); scroll(); requestAnimationFrame(tick);
+}</script>
+</body></html>

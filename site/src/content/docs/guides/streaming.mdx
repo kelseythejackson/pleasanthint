@@ -24,8 +24,8 @@ Each one is complete. It needs an endpoint that streams those events, and the JS
 <Tabs syncKey="framework">
 <TabItem label="HTML">
 ```html title="index.html"
-<script src="https://cdn.jsdelivr.net/npm/mulling@1/dist/mulling.umd.js"></script>
-<script>Mulling.defineElement();</script>
+<script src="https://cdn.jsdelivr.net/npm/pleasanthint@1/dist/pleasanthint.umd.js"></script>
+<script>PleasantHint.defineElement();</script>
 
 <form id="ask">
   <label>Your question <input name="question" required /></label>
@@ -33,12 +33,12 @@ Each one is complete. It needs an endpoint that streams those events, and the JS
 </form>
 <p>
   <!-- Hidden, so it stays quiet until the first question. -->
-  <mulling-status id="status" hidden
+  <pleasant-hint id="status" hidden
     label-thinking="Thinking about your question"
     label-searching="Searching the web"
     label-writing="Writing the answer"
     label-done="Answer ready"
-    label-error="Couldn't finish the answer. Try again"></mulling-status>
+    label-error="Couldn't finish the answer. Try again"></pleasant-hint>
   <!-- The same words for sighted readers; the loader already says them aloud. -->
   <span id="words" aria-hidden="true"></span>
 </p>
@@ -120,7 +120,7 @@ Each one is complete. It needs an endpoint that streams those events, and the JS
 ```
 
 ```js title="chat.js"
-import { mount } from 'mulling';
+import { mount } from 'pleasanthint';
 
 const labels = {
   thinking: 'Thinking about your question',
@@ -190,8 +190,8 @@ async function* events(res) {
 <TabItem label="React">
 ```tsx title="Ask.tsx"
 import { useRef, useState } from 'react';
-import { Mulling } from 'mulling/react';
-import type { LoaderState } from 'mulling';
+import { PleasantHint } from 'pleasanthint/react';
+import type { LoaderState } from 'pleasanthint';
 
 const labels: Record<LoaderState, string> = {
   thinking: 'Thinking about your question',
@@ -251,7 +251,7 @@ export function Ask() {
       {/* Rendered from the first question on, so nothing is announced before then. */}
       {status && (
         <p>
-          <Mulling state={status} labels={labels} />
+          <PleasantHint state={status} labels={labels} />
           {/* The same words for sighted readers; the loader already says them aloud. */}
           <span aria-hidden="true">{labels[status]}</span>
         </p>
@@ -280,8 +280,8 @@ async function* events(res: Response): AsyncGenerator<{ type: string; text?: str
 ```vue title="Ask.vue"
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Mulling } from 'mulling/vue';
-import type { LoaderState } from 'mulling';
+import { PleasantHint } from 'pleasanthint/vue';
+import type { LoaderState } from 'pleasanthint';
 
 const labels: Record<LoaderState, string> = {
   thinking: 'Thinking about your question',
@@ -350,7 +350,7 @@ async function* events(res: Response): AsyncGenerator<{ type: string; text?: str
   </form>
   <!-- Rendered from the first question on, so nothing is announced before then. -->
   <p v-if="status">
-    <Mulling :state="status" :labels="labels" />
+    <PleasantHint :state="status" :labels="labels" />
     <!-- The same words for sighted readers; the loader already says them aloud. -->
     <span aria-hidden="true">{{ labels[status] }}</span>
   </p>
@@ -376,7 +376,7 @@ If your stream is plain text, there are no tool events: skip `events()`, add eac
 
 ## Where screen readers find the answer
 
-Don't make the answer a live region, the part of a page screen readers read aloud when it changes. Streamed text arrives in pieces, and a live region would read out every piece. Mulling announces the stages instead, ending with your `done` words, and people then move to the answer as they would to any text. If your chat moves keyboard focus to new answers, do it on `done`, not while text is streaming. See [Accessibility](../../accessibility/#what-your-app-should-do) for the rest.
+Don't make the answer a live region, the part of a page screen readers read aloud when it changes. Streamed text arrives in pieces, and a live region would read out every piece. PleasantHint announces the stages instead, ending with your `done` words, and people then move to the answer as they would to any text. If your chat moves keyboard focus to new answers, do it on `done`, not while text is streaming. See [Accessibility](../../accessibility/#what-your-app-should-do) for the rest.
 
 ## After `done`
 

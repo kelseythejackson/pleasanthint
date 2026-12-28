@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: the crew</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* The loaders are the faces of twelve small workers. Ink outlines, flat color, a floor to stand on.
+   Each job has a tool: thinkers have a thought, searchers a magnifier, writers a pencil. */
+:root{--ink:#1a1140;--sun:#ffcf24;--red:#ff6240;--blue:#8fb4ff;--pink:#ffa9d0;--green:#3dc48a;--gut:clamp(20px,4vw,60px)}
+body{background:var(--sun);color:var(--ink);font:500 18px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:10px}
+h1,h2,h3,.say,.brand,.btn{font-family:Grandstander,"Comic Sans MS",sans-serif}
+h1{font-size:clamp(54px,10.4vw,164px);line-height:.88;font-weight:900;letter-spacing:-.045em}
+h2{font-size:clamp(42px,6vw,92px);line-height:.92;font-weight:900;letter-spacing:-.04em}
+h3{font-size:32px;line-height:1;font-weight:800;letter-spacing:-.02em}
+header{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;padding:12px var(--gut);font-weight:600}
+header a,header button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+header a:hover,header button:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.brand{font-weight:900;font-size:27px;letter-spacing:-.03em;margin-right:auto}
+.hero{display:flex;flex-direction:column;min-height:100svh;overflow:clip}
+.top{padding:clamp(16px,2.4vw,36px) var(--gut) 0;display:grid;grid-template-columns:1fr auto;gap:22px 50px;align-items:end}
+.top p{text-wrap:pretty;font-size:clamp(19px,1.6vw,23px);max-width:24em;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:5px 28px 0;background:var(--ink);color:#fff;border-radius:16px;font-weight:800;font-size:21px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:rotate(-2deg) scale(1.03)}
+.floor{margin-top:auto;padding:104px var(--gut) 0;display:flex;justify-content:space-between;align-items:flex-end;position:relative}
+.floor::after{content:"";position:absolute;inset:auto 0 0;height:46px;background:var(--red);border-top:5px solid var(--ink)}
+.floor .bot{z-index:1;margin-bottom:26px}
+
+.bot{--w:150px;position:relative;width:var(--w);flex:none;display:block;text-align:center}
+.bot svg{display:block;width:100%;overflow:visible}
+.bot .face{position:absolute;left:50%;top:var(--fy,38%);transform:translate(-50%,-50%);display:flex;color:var(--fc,var(--ink))}
+.bot .body{fill:var(--c);stroke:var(--ink);stroke-width:5}
+.bot .limb{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.bot .leg{transform-origin:50% 146px;transition:transform .3s}
+.bot .up{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+button.bot:hover .up{transform:translateY(-9px)}
+.say{position:absolute;z-index:3;bottom:calc(100% + 16px + var(--up,0)*var(--w)/160);left:50%;transform:translateX(-50%);background:#fff;border:4px solid var(--ink);border-radius:18px;padding:10px 16px 6px;font-weight:700;font-size:19px;line-height:1.15;width:max-content;max-width:210px}
+.say::after{content:"";position:absolute;left:50%;bottom:-13px;width:18px;height:18px;margin-left:-9px;background:#fff;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.say:empty{display:none}
+.floor .bot:first-child .say{left:-6px;transform:none}.floor .bot:first-child .say::after{left:75px}
+.floor .bot:last-child .say{left:auto;right:-6px;transform:none}.floor .bot:last-child .say::after{left:auto;right:75px}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.paused) .walk .bot{animation:enter 2.1s cubic-bezier(.25,.5,.3,1) both}
+  html:not(.paused) .walk .l1{animation:step .3s ease-in-out 7 alternate}
+  html:not(.paused) .walk .l2{animation:step .3s ease-in-out 7 alternate-reverse}
+}
+@keyframes enter{from{transform:translateX(105vw)}}
+@keyframes step{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+
+.jobs{background:#fff;border-top:5px solid var(--ink);padding:clamp(70px,8vw,130px) var(--gut)}
+.lead{font-size:21px;max-width:33em;margin-top:22px}
+.job{display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:20px 50px;align-items:end;border-bottom:5px solid var(--ink);padding-top:96px}
+.job>div:first-child{padding-bottom:36px}
+.job p{margin-top:8px;max-width:19em}
+.line{display:flex;justify-content:space-around;gap:clamp(12px,5vw,84px);margin-bottom:-5px}
+.bot b{display:block;font:800 21px/1 Grandstander,sans-serif}
+.hire{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:44px}
+.hire code{font:600 19px/1.5 ui-monospace,Menlo,monospace;background:var(--sun);border:4px solid var(--ink);border-radius:16px;padding:12px 20px;overflow-wrap:anywhere}
+
+.shift{background:var(--blue);border-top:5px solid var(--ink);padding:clamp(70px,8vw,130px) var(--gut)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.strip li{border:5px solid var(--ink);border-radius:8px;background:var(--bg);display:flex;flex-direction:column;overflow:clip}
+.strip .art{position:relative;aspect-ratio:1/1.12}
+.strip .art>svg{position:absolute;inset:0;width:100%;height:100%}
+.strip .bot{position:absolute;--w:50%;left:25%;bottom:7%}
+.strip p{background:#fff;border-top:5px solid var(--ink);padding:16px 18px 14px;min-height:92px;flex:1;line-height:1.35}
+.prop{stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;fill:#fff}
+
+.rest{background:var(--pink);border-top:5px solid var(--ink);padding:clamp(70px,8vw,130px) var(--gut) 0;overflow:clip}
+.rest .two{display:grid;grid-template-columns:1.1fr 1fr;gap:26px 70px;align-items:end}
+.rest .two .lead{margin:0 0 24px}
+.bench{position:relative;display:flex;justify-content:center;gap:clamp(20px,6vw,100px);margin:64px calc(-1*var(--gut)) 0;padding-bottom:26px}
+.bench::before{content:"";position:absolute;inset:auto 0 0;height:46px;background:var(--green);border-top:5px solid var(--ink)}
+.plank{position:absolute;left:12%;right:12%;bottom:78px;height:26px;background:#fff;border:5px solid var(--ink);border-radius:9px;transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.plank::before,.plank::after{content:"";position:absolute;top:21px;width:16px;height:46px;background:#fff;border:5px solid var(--ink);border-top:0}
+.plank::before{left:7%}.plank::after{right:7%}
+.bench.sit .plank{transform:none}
+.bench .leg{transition:transform .35s}
+.bench.sit .leg{transform:scaleY(.62)}
+.bench.sit .bot{transform:translateY(-6px)}
+.bench .bot{z-index:1;transition:transform .35s}
+@media (prefers-reduced-motion:no-preference){html:not(.paused) .bench:not(.sit) .up{animation:bob 1.3s ease-in-out infinite alternate}.bench .bot:nth-child(odd) .up{animation-delay:-.7s!important}}
+@keyframes bob{to{transform:translateY(-8px)}}
+footer{background:var(--ink);color:#fff;border-top:5px solid var(--ink);padding:clamp(64px,8vw,120px) var(--gut) 40px;display:grid;gap:36px;justify-items:start}
+footer h2{color:var(--sun)}
+footer .btn{background:var(--sun);color:var(--ink)}
+footer .row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+footer code{font:600 20px/1.4 ui-monospace,Menlo,monospace;border:3px solid #fff;border-radius:16px;padding:13px 20px}
+footer a:not(.btn){min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px}
+@media(max-width:1000px){.strip{grid-template-columns:1fr 1fr}.rest .two,.top{grid-template-columns:1fr;align-items:start}.job{grid-template-columns:1fr;padding-top:60px;gap:0}.job>div:first-child{padding-bottom:128px}}
+@media(max-width:700px){.floor{justify-content:space-around}.floor .bot:nth-child(n+4){display:none}.strip{gap:12px}.strip p{padding:12px;font-size:17px;min-height:118px}.job .line{justify-content:space-between}.bench .bot:nth-of-type(n+5){display:none}.line>div:first-child .say{left:-6px;transform:none}.line>div:first-child .say::after{left:50px}.line>div:last-child .say{left:auto;right:-6px;transform:none}.line>div:last-child .say::after{left:auto;right:50px}.plank{left:4%;right:4%}header{gap:0 12px;font-size:16px;flex-wrap:nowrap}header button{white-space:nowrap}}
+@media(max-width:420px){.strip{grid-template-columns:1fr}.strip p{min-height:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <header><span class="brand">QuietCue</span><a href="https://kelseythejackson.github.io/quietcue/">Docs</a><a href="https://github.com/kelseythejackson/quietcue">GitHub</a><button data-pause>Pause motion</button></header>
+  <div class="top"><h1>Someone’s<br>working on it</h1><div><p>Twelve small loaders that show what your AI is up to: thinking, searching or writing. Choose one to hear from it.</p><p style="margin-top:20px"><a class="btn" href="#jobs">Meet the crew</a></p></div></div>
+  <div class="floor walk" id="floor"></div>
+</div>
+
+<section class="jobs" id="jobs">
+  <h2>Pick who does the job</h2>
+  <p class="lead">Use one loader for everything, or give each job its own. The loaders come without legs.</p>
+  <div class="job"><div><h3>Thinkers</h3><p>For the moments before the first word.</p></div><div class="line" data-line="breath orbit ember"></div></div>
+  <div class="job"><div><h3>Searchers</h3><p>For opening sources and calling tools.</p></div><div class="line" data-line="murmur skim sweep"></div></div>
+  <div class="job"><div><h3>Writers</h3><p>For when the answer is arriving.</p></div><div class="line" data-line="tide scribble coil"></div></div>
+  <div class="job"><div><h3>All-rounders</h3><p>For apps with a bit of personality.</p></div><div class="line" data-line="blink pond hum"></div></div>
+  <div class="hire"><code id="tag">&lt;quiet-cue type="murmur"&gt;&lt;/quiet-cue&gt;</code><button class="btn" data-copy="#tag"><span class="word">Copy Murmur</span></button></div>
+</section>
+
+<section class="shift">
+  <h2>One shift, start to finish</h2>
+  <p class="lead">Your app says what the AI is doing. The loader changes to match, and a screen reader hears each change once.</p>
+  <ol class="strip" id="strip"></ol>
+</section>
+
+<section class="rest">
+  <div class="two"><h2>They know when to sit still</h2><div><p class="lead">Some people turn on reduced motion because movement on a screen makes them unwell. The crew notices, and settles.</p><button class="btn" id="sit" aria-pressed="false">Try reduced motion</button></div></div>
+  <div class="bench" id="bench"><div class="plank"></div></div>
+</section>
+
+<footer>
+  <h2>Put them to work</h2>
+  <div class="row"><code id="cmd">npm install quietcue</code><button class="btn" data-copy="#cmd">Copy</button></div>
+  <div class="row"><span>All twelve are 10.7 kB, with no dependencies.</span><a href="https://kelseythejackson.github.io/quietcue/start/quick-start/">Quick start</a><a href="https://kelseythejackson.github.io/quietcue/accessibility/">Accessibility</a><span>MIT license</span></div>
+</footer>
+</main>
+<script src="quietcue.umd.js"></script>
+<script>{
+const $ = (s) => document.querySelector(s);
+const petals = (n, r, b) => Array.from({ length: n * 12 }, (_, i) => { const a = i / (n * 12) * Math.PI * 2, d = r + b * Math.abs(Math.sin(a * n / 2)); return `${i ? 'L' : 'M'}${(80 + Math.cos(a) * d).toFixed(1)} ${(80 + Math.sin(a) * d).toFixed(1)}`; }).join('') + 'Z';
+const B = {
+  blob: ['M78 8C124 4 152 36 150 82C148 130 122 152 80 152C36 152 10 128 11 84C12 40 36 12 78 8Z', 82],
+  tall: ['M80 -34C116 -34 134 -8 134 26V112C134 140 116 152 80 152C44 152 26 140 26 112V26C26 -8 44 -34 80 -34Z', 52],
+  box: ['M34 16C70 10 100 11 128 17C143 20 148 28 149 44C151 74 150 100 147 126C145 143 137 150 122 151C92 153 62 153 34 150C18 148 13 140 12 124C9 96 10 68 13 40C15 25 20 18 34 16Z', 83],
+  wide: ['M46 38C70 33 98 34 120 39C148 45 164 66 163 98C162 134 142 152 108 152H50C16 152 -3 132 -3 98C-3 64 16 44 46 38Z', 95],
+  peak: ['M80 -14C94 -14 102 -4 110 14L154 118C162 138 152 152 132 152H28C8 152 -2 138 6 118L50 14C58 -4 66 -14 80 -14Z', 96],
+  bloom: [petals(7, 62, 17), 80],
+};
+const lens = '<g transform="translate(174 62)"><path class="limb" d="M0 36V16"/><circle class="prop" cx="0" cy="0" r="17"/></g>';
+const pencil = '<g transform="translate(174 78) rotate(12)"><path class="prop" d="M-7 26V-24L0 -40L7 -24V26Z" style="fill:var(--red)"/><path d="M-3 -31L0 -40L3 -31Z" fill="#1a1140"/></g>';
+const T = {
+  breath: ['blob', 'red', '', 'I’m for long, slow thoughts.'], orbit: ['wide', 'blue', '', 'I go round it a few times.'], ember: ['tall', 'pink', '', 'Give me a second. I’m warming up.'],
+  murmur: ['tall', 'green', lens, 'Looking through 14 sources.'], skim: ['box', 'white', lens, 'I read it line by line.'], sweep: ['peak', 'pink', lens, 'It’s in here somewhere.'],
+  tide: ['box', 'blue', pencil, 'Here come the words.'], scribble: ['blob', 'white', pencil, 'Let me write that down.'], coil: ['bloom', 'red', pencil, 'I’m winding up to the answer.'],
+  blink: ['wide', 'green', '', 'Yes? I’m paying attention.'], pond: ['peak', 'red', '', 'Drop a question in.'], hum: ['tall', 'white', '', 'Hm, hm, hm.'],
+};
+const name = (t) => t[0].toUpperCase() + t.slice(1);
+let n = 0;
+const bot = (t, w, o = {}) => {
+  let [shape, color, tool] = T[t]; shape = o.shape ?? shape; color = o.color ?? color; tool = o.tool ?? tool;
+  const [d, fy] = B[shape], i = n++, el = document.createElement(o.tap ? 'button' : 'div');
+  el.className = 'bot'; if (o.tap) { el.type = 'button'; el.dataset.t = t; el.setAttribute('aria-label', `${name(t)}: ${T[t][3]}`); }
+  if (w) el.style.setProperty('--w', w + 'px');
+  el.style.setProperty('--up', { tall: 34, peak: 14 }[shape] ?? 0);
+  el.style.setProperty('--c', color === 'white' ? '#fff' : `var(--${color})`);
+  const px = o.face ?? Math.round((w || 150) * .62), face = o.attrs ?? `type="${t}"`;
+  const arms = o.arms ?? (tool ? 'M50 92C6 96 -14 108 -9 130M110 100C146 122 168 118 173 100' : i % 3 === 1 ? 'M50 96C6 96 -16 80 -11 50M110 92C154 96 174 108 169 130' : 'M50 92C6 96 -14 108 -9 130M110 92C154 96 174 108 169 130');
+  el.innerHTML = `<span class="say" aria-hidden="true"></span><svg viewBox="0 0 160 214" aria-hidden="true"><path class="limb leg l1" d="M58 146V204H46"/><path class="limb leg l2" d="M102 146V204H114"/><g class="up"><path class="limb" d="${arms}"/>${tool}<path class="body" d="${d}"/><foreignObject x="${80 - 50}" y="${fy - 50}" width="100" height="100"></foreignObject></g></svg><span class="face" style="--fy:${fy / 214 * 100}%"><quiet-cue ${face} size="${px}" decorative ${o.more ?? ''}></quiet-cue></span>`;
+  el.querySelector('foreignObject').remove();
+  // The face rides inside a wrapper with the body, so a hop moves both.
+  const f = el.querySelector('.face'); f.classList.add('up-face');
+  return el;
+};
+const speak = (el) => { for (const s of document.querySelectorAll('button.bot .say')) s.textContent = ''; el.querySelector('.say').textContent = T[el.dataset.t][3]; };
+const W = innerWidth, unit = W < 700 ? (W - 40) / 3.5 : Math.min(172, W / 9);
+[['breath', 1.05], ['skim', .82], ['blink', 1.12], ['tide', .86], ['murmur', .95], ['coil', .9], ['pond', 1]].forEach(([t, k]) => { const b = bot(t, unit * k, { tap: 1 }); b.onclick = () => speak(b); $('#floor').append(b); });
+setTimeout(() => { if (![...document.querySelectorAll('#floor .say')].some((s) => s.textContent)) speak($('#floor').children[W < 700 ? 1 : 2]); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2200);
+
+for (const l of document.querySelectorAll('[data-line]')) for (const t of l.dataset.line.split(' ')) {
+  const cell = document.createElement('div'), b = bot(t, W < 700 ? (W - 80) / 3 : Math.min(150, W / 10), { tap: 1 });
+  cell.style.cssText = 'display:grid;gap:0;justify-items:center;position:relative';
+  const label = document.createElement('b'); label.textContent = name(t); label.className = 'nm'; b.append(label);
+  b.onclick = () => { speak(b); $('#tag').textContent = `<quiet-cue type="${t}"></quiet-cue>`; const w = $('.hire .word'); w.textContent = 'Copy ' + name(t); };
+  cell.append(b); l.append(cell);
+}
+const art = [
+  ['#ffcf24', 'thinking', 'You send a question. “Thinking about your question.”', '<path class="prop" d="M250 40C250 18 380 14 382 62C384 104 300 112 284 100C262 104 244 82 250 40Z"/><path class="limb" d="M296 50C298 34 326 36 324 54C322 66 310 64 310 76M310 88V89" fill="none" stroke="#1a1140" stroke-width="7" stroke-linecap="round"/><circle class="prop" cx="272" cy="124" r="9"/><circle class="prop" cx="256" cy="146" r="5"/>', '', 'M12 96C-8 104 -12 116 -8 130M148 96C172 92 170 60 146 50'],
+  ['#3dc48a', 'searching', 'It opens your documents. “Searching 14 sources.”', '<g class="prop"><path d="M22 398H128V424H22Z" style="fill:#ff6240"/><path d="M30 372H120V398H30Z"/><path d="M18 346H122V372H18Z" style="fill:#8fb4ff"/><path d="M34 320H114V346H34Z" style="fill:#ffcf24"/><path d="M288 398H386V424H288Z"/><path d="M296 372H378V398H296Z" style="fill:#ffa9d0"/></g><path d="M250 60L300 40L312 78L262 98ZM60 90L104 74L120 120L76 136Z" class="prop"/>', lens],
+  ['#ff6240', 'writing', 'The first words arrive. “Writing the answer.”', '<path class="prop" d="M34 60H148V214C130 226 112 202 92 214C72 226 54 204 34 214Z"/><path d="M54 90H128M54 114H120M54 138H128M54 162H100" stroke="#1a1140" stroke-width="6" stroke-linecap="round"/>', pencil],
+  ['#ffffff', 'done', 'The answer is in. “Answer ready.”', '<g fill="none" stroke-width="11" stroke-linecap="round"><path d="M52 90L74 70M92 180L68 192M320 74L340 92M340 190L362 178" stroke="#ff6240"/><path d="M120 60L112 34M280 58L292 32M42 140L22 136M366 136L384 128" stroke="#3dc48a"/><path d="M200 48V22" stroke="#8fb4ff"/></g>', '', 'M14 90C-8 76 -16 54 -12 32M146 90C168 76 176 54 172 32'],
+];
+for (const [bg, s, words, back, tool, arms] of art) {
+  const li = document.createElement('li'); li.style.setProperty('--bg', bg);
+  li.innerHTML = `<div class="art"><svg viewBox="0 0 400 448" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${back}<path d="M-20 424H420" stroke="#1a1140" stroke-width="5"/></svg></div><p>${words}</p>`;
+  $('#strip').append(li);
+  const w = li.querySelector('.art').clientWidth / 2;
+  li.querySelector('.art').append(bot('breath', 0, { shape: 'blob', color: 'pink', tool, arms, face: Math.round(w * .62), attrs: `state="${s}" loader-thinking="breath" loader-searching="murmur" loader-writing="tide"` }));
+}
+for (const t of ['orbit', 'coil', 'scribble', 'blink', 'hum']) $('#bench').append(bot(t, W < 700 ? W / 4.4 : Math.min(160, W / 9)));
+$('#sit').onclick = (e) => { const on = $('#bench').classList.toggle('sit'); e.target.textContent = on ? 'Let them move' : 'Try reduced motion'; e.target.removeAttribute('aria-pressed'); for (const q of $('#bench').querySelectorAll('quiet-cue')) q.setAttribute('reduced-motion', on ? 'true' : 'auto'); };
+$('#sit').removeAttribute('aria-pressed');
+}</script>
+<style>
+.up-face{transition:translate .35s cubic-bezier(.2,.7,.2,1)}
+button.bot:hover .up-face{translate:0 -6%}
+.nm{padding-top:0;position:absolute;left:0;right:0;top:calc(100% + 18px)}
+.job .line{margin-bottom:-6px}.job{margin-bottom:58px;padding-top:112px}@media(max-width:1000px){.job{padding-top:56px}}.hire{margin-top:100px}
+@media (prefers-reduced-motion:no-preference){html:not(.paused) .bench:not(.sit) .up-face{animation:bobf 1.3s ease-in-out infinite alternate}.bench .bot:nth-child(odd) .up-face{animation-delay:-.7s!important}}
+@keyframes bobf{to{translate:0 -8px}}
+</style>
+<script src="shared.js"></script>
+</body></html>

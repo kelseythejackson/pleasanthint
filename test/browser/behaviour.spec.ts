@@ -114,7 +114,7 @@ test.describe('canvas loaders', () => {
       const data = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
       return {
         inLoop: TL.getStats().canvasLoaders,
-        calm: c.classList.contains('mulling-calm'),
+        calm: c.classList.contains('pleasanthint-calm'),
         inked: data.some((v, i) => i % 4 === 3 && v > 0),
       };
     });
@@ -185,7 +185,7 @@ test.describe('CSS loaders', () => {
       const el = document.getElementById('scratch')!;
       (window as any).TL.mount(el, { type: 'orbit', size: 64, time: 1.5 });
       return el
-        .querySelector('.mulling-host')!
+        .querySelector('.pleasanthint-host')!
         .getAnimations({ subtree: true })
         .map((a) => ({ state: a.playState, t: Math.round(Number(a.currentTime)) }));
     });
@@ -200,23 +200,23 @@ test.describe('CSS loaders', () => {
       const h = (window as any).TL.mount(el, { type: 'tide', time: 1 });
       h.update({ time: undefined });
       return el
-        .querySelector('.mulling-host')!
+        .querySelector('.pleasanthint-host')!
         .getAnimations({ subtree: true })
         .map((a) => a.playState);
     });
     expect(states.every((s) => s === 'running')).toBe(true);
   });
 
-  test('blink draws its eyes in its own color unless --mulling-eye is set', async ({ page }) => {
+  test('blink draws its eyes in its own color unless --pleasanthint-eye is set', async ({ page }) => {
     await open(page);
     const eyes = await page.evaluate(() => {
       const TL = (window as any).TL;
       const pick = (color: string, eye?: string) => {
         const el = document.createElement('div');
-        if (eye) el.style.setProperty('--mulling-eye', eye);
+        if (eye) el.style.setProperty('--pleasanthint-eye', eye);
         document.getElementById('scratch')!.appendChild(el);
         TL.mount(el, { type: 'blink', size: 64, color });
-        return getComputedStyle(el.querySelector('.mulling-blink i')!).backgroundColor;
+        return getComputedStyle(el.querySelector('.pleasanthint-blink i')!).backgroundColor;
       };
       return { plain: pick('#1a237e'), set: pick('#1a237e', '#ff0000') };
     });
@@ -232,7 +232,7 @@ test.describe('CSS loaders', () => {
       const probe = document.createElement('span');
       probe.style.color = 'CanvasText';
       document.body.appendChild(probe);
-      return [getComputedStyle(el.querySelector('.mulling-breath i')!).backgroundColor, getComputedStyle(probe).color];
+      return [getComputedStyle(el.querySelector('.pleasanthint-breath i')!).backgroundColor, getComputedStyle(probe).color];
     });
     expect(shape).toBe(text);
     expect(shape).not.toBe('rgb(255, 0, 0)');
@@ -244,8 +244,8 @@ test.describe('web component', () => {
     await open(page);
     const result = await page.evaluate(() => {
       const scratch = document.getElementById('scratch')!;
-      for (let i = 0; i < 20; i++) scratch.appendChild(document.createElement('mulling-status'));
-      const roots = [...scratch.querySelectorAll('mulling-status')].map((e) => e.shadowRoot!);
+      for (let i = 0; i < 20; i++) scratch.appendChild(document.createElement('pleasant-hint'));
+      const roots = [...scratch.querySelectorAll('pleasant-hint')].map((e) => e.shadowRoot!);
       const first = roots[0].adoptedStyleSheets[0];
       return {
         styleTags: roots.reduce((n, r) => n + r.querySelectorAll('style').length, 0),
@@ -259,16 +259,16 @@ test.describe('web component', () => {
     await open(page);
     const backgrounds = await page.evaluate(() => {
       const scratch = document.getElementById('scratch')!;
-      const first = document.createElement('mulling-status');
+      const first = document.createElement('pleasant-hint');
       first.setAttribute('type', 'orbit');
       scratch.appendChild(first);
       // tide's styles are added to the shared sheet only now; the first element must still be styled.
-      const second = document.createElement('mulling-status');
+      const second = document.createElement('pleasant-hint');
       second.setAttribute('type', 'tide');
       scratch.appendChild(second);
       first.setAttribute('type', 'tide');
       const bg = (el: Element) =>
-        getComputedStyle(el.shadowRoot!.querySelector('.mulling-layer:last-child .mulling-tide i')!).backgroundColor;
+        getComputedStyle(el.shadowRoot!.querySelector('.pleasanthint-layer:last-child .pleasanthint-tide i')!).backgroundColor;
       return [bg(first), bg(second), first.shadowRoot!.adoptedStyleSheets[0] === second.shadowRoot!.adoptedStyleSheets[0]];
     });
     expect(backgrounds[0]).not.toBe('rgba(0, 0, 0, 0)');
@@ -279,12 +279,12 @@ test.describe('web component', () => {
 
 test.describe('hidden loaders', () => {
   // :host { display } overrides the browser's [hidden] rule, so the element needs its own. Without it,
-  // <mulling-status hidden> showed, and said "Loading" on page load.
-  test('<mulling-status hidden> is not shown, stays quiet, and speaks once shown', async ({ page }) => {
+  // <pleasant-hint hidden> showed, and said "Loading" on page load.
+  test('<pleasant-hint hidden> is not shown, stays quiet, and speaks once shown', async ({ page }) => {
     await open(page);
     const r = await page.evaluate(async () => {
-      const heard = () => [...document.querySelectorAll('[data-mulling-announcer]')].map((x) => x.textContent).join('');
-      const el = document.createElement('mulling-status');
+      const heard = () => [...document.querySelectorAll('[data-pleasanthint-announcer]')].map((x) => x.textContent).join('');
+      const el = document.createElement('pleasant-hint');
       el.hidden = true;
       el.setAttribute('label-thinking', 'Thinking about your question');
       document.body.append(el);

@@ -1,6 +1,6 @@
 import { beforeEach } from 'vitest';
 
-// happy-dom (from v18) has checkVisibility(), which Mulling uses to keep a hidden loader quiet, but two browser
+// happy-dom (from v18) has checkVisibility(), which PleasantHint uses to keep a hidden loader quiet, but two browser
 // behaviors it relies on are missing. Add them back so these tests see what a browser would.
 
 // 1. Browsers hide `[hidden]` elements with a built-in style rule, which checkVisibility() reads. Re-added before each

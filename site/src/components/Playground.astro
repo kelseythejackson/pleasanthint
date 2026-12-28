@@ -1,7 +1,8 @@
 ---
 // Try every option on a live loader. The snippet below it is always the code for what you see,
 // in the framework you picked (remembered with the rest of the site's framework tabs).
-import { allLoaders } from 'mulling';
+import { allLoaders } from 'pleasanthint';
+import Held from './Held.astro';
 import Loader from './Loader.astro';
 const states = [
   { id: '', label: 'None' },
@@ -13,12 +14,13 @@ const states = [
 ];
 const frameworks = ['HTML', 'JS', 'React', 'Vue'];
 ---
-<div class="not-content play site-card" data-play>
+<Held>
+<div class="play" data-play>
   <div class="view" data-view><Loader type="breath" size={96} /></div>
   <form class="ctrl" aria-label="Loader options">
     <fieldset class="field">
       <legend>State</legend>
-      <div class="site-seg" role="radiogroup" aria-label="State" data-state-group>
+      <div class="site-keys" role="radiogroup" aria-label="State" data-state-group>
         {states.map((s, i) => <button type="button" role="radio" data-state={s.id} aria-checked={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.label}</button>)}
       </div>
     </fieldset>
@@ -34,7 +36,7 @@ const frameworks = ['HTML', 'JS', 'React', 'Vue'];
       <span id="play-color-label">Color</span>
       <div class="color">
         <input type="color" name="color" value="#6366f1" aria-labelledby="play-color-label" />
-        <button type="button" class="link" data-color-reset>Use text color</button>
+        <button type="button" class="word" data-color-reset>Use text color</button>
       </div>
       <small class="help" data-contrast>Follows the text color around it.</small>
     </div>
@@ -57,59 +59,59 @@ const frameworks = ['HTML', 'JS', 'React', 'Vue'];
     <label class="check"><input type="checkbox" name="paused" /> Pause motion</label>
   </form>
   <div class="snippet">
-    <div class="tabs" role="tablist" aria-label="Code for">
+    <div class="site-keys" role="tablist" aria-label="Code for">
       {frameworks.map((f, i) => <button type="button" role="tab" id={`play-tab-${f.toLowerCase()}`} aria-controls="play-code" data-fw={f} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{f}</button>)}
     </div>
     <div class="code" role="tabpanel" id="play-code" aria-labelledby="play-tab-html">
-      <pre data-snippet-pre><code data-snippet>&lt;mulling-status type="breath" size="96"&gt;&lt;/mulling-status&gt;</code></pre>
-      <button type="button" class="copy" data-copy-snippet>Copy</button>
+      <pre data-snippet-pre><code data-snippet>&lt;pleasant-hint type="breath" size="96"&gt;&lt;/pleasant-hint&gt;</code></pre>
+      <button type="button" class="word copy" data-copy-snippet>Copy</button>
     </div>
   </div>
 </div>
+</Held>
 
 <style>
-  .play { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; overflow: hidden; margin-block: var(--site-space-24); }
-  .view { display: grid; place-items: center; min-height: 18rem; background: var(--sl-color-gray-6); color: var(--sl-color-accent); }
-  .ctrl { border-left: 1px solid var(--sl-color-hairline); padding: var(--site-space-16); display: flex; flex-direction: column; gap: var(--site-space-16); font-size: var(--sl-text-xs); }
-  .field { display: flex; flex-direction: column; gap: var(--site-space-6); border: 0; padding: 0; margin: 0; color: var(--sl-color-gray-3); }
-  .field > span, .field > label, legend { display: flex; justify-content: space-between; color: var(--sl-color-gray-3); padding: 0; }
-  .help { color: var(--sl-color-gray-3); font-size: var(--sl-text-2xs); line-height: 1.4; }
+  .play { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; }
+  .view { display: grid; place-items: center; min-height: 18rem; margin: 1.4rem 0 1.4rem 1.7rem; border: var(--line); border-radius: 16px; background: var(--pale); color: var(--live); }
+  .ctrl { display: flex; flex-direction: column; gap: 1rem; padding: 1.4rem 1.7rem 1.4rem 1.5rem; }
+  .field { display: flex; flex-direction: column; gap: .4rem; margin: 0; padding: 0; border: 0; color: var(--gray); }
+  .field > span, .field > label, legend { display: flex; justify-content: space-between; padding: 0; font: 600 var(--label)/1.1 var(--display); color: var(--ink); }
+  legend { margin-bottom: .4rem; }
+  .help { font-size: 1rem; line-height: 1.4; }
   .help:empty { display: none; }
-  .help[data-warn] { color: var(--sl-color-orange-high, var(--sl-color-white)); }
-  output { color: var(--sl-color-white); font-family: var(--__sl-font-mono); }
-  /* The browser's own arrow sat against the border: draw the design's 12px chevron, 12px in from the edge,
-     with room for it in the right padding (12 + 12 + 6). 12px at both ends keeps the text and arrow clear of
-     the pill's curve. Forced-colors mode keeps the native arrow, which follows the system colors. */
-  select { appearance: none; font: inherit; color: var(--sl-color-white); background: var(--sl-color-black) var(--site-chevron) no-repeat right var(--site-space-12) center / 12px; border: 1px solid var(--site-control-border); border-radius: var(--site-radius-sm); padding: var(--site-space-4) calc(var(--site-space-12) + 12px + var(--site-space-6)) var(--site-space-4) var(--site-space-12); }
-  @media (forced-colors: active) { select { appearance: auto; background-image: none; padding-right: var(--site-space-12); } }
-  select:disabled { opacity: var(--site-disabled-opacity); }
-  input[type='range'] { accent-color: var(--sl-color-accent); width: 100%; }
-  .color { display: flex; align-items: center; gap: var(--site-space-8); }
-  /* The swatch takes the input's shape, with an even 3px gap inside the border, so it stays round in a pill. */
-  input[type='color'] { inline-size: 2.75rem; block-size: 1.75rem; padding: 3px; box-sizing: border-box; border: 1px solid var(--site-control-border); border-radius: var(--site-radius-sm); background: none; cursor: pointer; }
+  .help[data-warn] { color: var(--ink); font-weight: 700; }
+  output { font: 600 1rem/1 var(--mono); }
+  /* The browser's own arrow sits against the border, so the site draws its own. Forced-colors mode keeps the native
+     one, which follows the system colors. */
+  select { appearance: none; min-height: 2.75rem; padding: .25rem 2rem .25rem .75rem; border: var(--line); border-radius: 0; background: var(--paper) var(--chevron) no-repeat right .75rem center / 12px; color: var(--ink); font: 600 var(--label)/1.1 var(--display); }
+  select:disabled { opacity: .5; }
+  @media (forced-colors: active) { select { appearance: auto; padding-right: .75rem; background-image: none; } }
+  input[type='range'] { width: 100%; }
+  input[type='checkbox'] { width: 1.25rem; height: 1.25rem; margin: 0; }
+  .color { display: flex; align-items: center; gap: .5rem; }
+  input[type='color'] { box-sizing: border-box; width: 3.2rem; height: 2.2rem; padding: 3px; border: var(--line); border-radius: 0; background: none; cursor: pointer; }
   input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
-  input[type='color']::-webkit-color-swatch { border: 0; border-radius: var(--site-radius-sm); }
-  input[type='color']::-moz-color-swatch { border: 0; border-radius: var(--site-radius-sm); }
-  .link { all: unset; cursor: pointer; color: var(--sl-color-accent-high); text-decoration: underline; text-underline-offset: 3px; }
-  .link[hidden] { display: none; }
-  .link:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
-  /* Six states don't fit on one line in the narrow panel. A wrapping pill row turned into a lopsided blob in
-     the round style, so they sit in an even 3 × 2 grid inside a card-shaped outline (the style's card radius). */
-  .site-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--site-space-2); padding: var(--site-space-4); border-radius: var(--site-radius); }
-  .site-seg button { text-align: center; padding-inline: var(--site-space-4); }
-  .check { display: flex; gap: var(--site-space-8); align-items: center; color: var(--sl-color-white); }
-  .check input { accent-color: var(--sl-color-accent); }
-  .snippet { grid-column: 1 / -1; border-top: 1px solid var(--sl-color-hairline); background: var(--sl-color-black); }
-  .tabs { display: flex; gap: var(--site-space-4); padding: var(--site-space-6) var(--site-space-8) 0; border-bottom: 1px solid var(--sl-color-hairline); }
-  .tabs button { all: unset; cursor: pointer; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); padding: var(--site-space-4) var(--site-space-8) var(--site-space-6); border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .tabs button[aria-selected='true'] { color: var(--sl-color-white); border-bottom-color: var(--sl-color-accent); }
-  .tabs button:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: -2px; }
-  .code { display: flex; align-items: center; gap: var(--site-space-12); padding: var(--site-space-8) var(--site-space-8) var(--site-space-8) var(--site-space-16); }
-  pre { margin: 0; flex: 1; min-width: 0; overflow-x: auto; font-family: var(--__sl-font-mono); font-size: var(--sl-text-xs); color: var(--sl-color-white); background: none; border: 0; padding: 0; }
-  .copy { all: unset; cursor: pointer; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); padding: var(--site-space-4) var(--site-space-8); border: 1px solid var(--site-control-border); border-radius: var(--site-radius-sm); }
-  .copy:hover { color: var(--sl-color-white); }
-  .copy:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 1px; }
-  @media (max-width: 50rem) { .play { grid-template-columns: minmax(0, 1fr); } .ctrl { border-left: 0; border-top: 1px solid var(--sl-color-hairline); } }
+  input[type='color']::-webkit-color-swatch { border: 0; border-radius: 0; }
+  input[type='color']::-moz-color-swatch { border: 0; border-radius: 0; }
+  /* Actions that are words: underlined, like links. */
+  .word { padding: 0; border: 0; background: none; color: var(--ink); font: 600 var(--label)/1.1 var(--display); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .word:hover { text-decoration-thickness: 3px; }
+  .word[hidden] { display: none; }
+  /* Six states don't fit on one line in the panel, so they sit in an even 3 × 2 grid. */
+  .ctrl .site-keys { display: grid; grid-template-columns: repeat(3, auto); }
+  .ctrl .site-keys button { padding: 0 .3rem; }
+  .check { display: flex; gap: .5rem; align-items: center; color: var(--ink); font: 600 var(--label)/1.1 var(--display); }
+  .snippet { grid-column: 1 / -1; padding: 1rem 1.7rem 1.1rem; border-top: var(--line); background: var(--pale); }
+  .code { display: flex; align-items: center; gap: .75rem; padding-top: .8rem; }
+  pre { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; overflow-x: auto; background: none; font: 600 1rem/1.4 var(--mono); color: var(--ink); }
+  .copy { min-height: 2.75rem; padding: 0 .5rem; font-size: var(--label); }
+  /* The controls go under the loader when the screen is too narrow for both, on phones and small windows. */
+  @container (max-width: 40rem) {
+    .play { grid-template-columns: minmax(0, 1fr); }
+    .view { margin: 1rem 1rem 0; min-height: 13rem; }
+    .ctrl { padding: 1.2rem 1rem; }
+    .snippet { padding-inline: 1rem; }
+  }
 </style>
 
 <script>
@@ -125,7 +127,7 @@ const frameworks = ['HTML', 'JS', 'React', 'Vue'];
   /** The same options, written for each framework. */
   const write: Record<string, (o: Opt[]) => string> = {
     HTML: (o) =>
-      `<mulling-status ${o
+      `<pleasant-hint ${o
         .map(({ name, value }) =>
           typeof value === 'object'
             ? Object.entries(value).map(([k, v]) => `loader-${k}="${v}"`).join(' ')
@@ -133,14 +135,14 @@ const frameworks = ['HTML', 'JS', 'React', 'Vue'];
               ? kebab(name)
               : `${kebab(name)}="${value}"`,
         )
-        .join(' ')}></mulling-status>`,
+        .join(' ')}></pleasant-hint>`,
     JS: (o) => `mount(el, { ${o.map(({ name, value }) => `${name}: ${js(value)}`).join(', ')} });`,
     React: (o) =>
-      `<Mulling ${o
+      `<PleasantHint ${o
         .map(({ name, value }) => (value === true ? name : typeof value === 'string' ? `${name}="${value}"` : `${name}={${js(value)}}`))
         .join(' ')} />`,
     Vue: (o) =>
-      `<Mulling ${o
+      `<PleasantHint ${o
         .map(({ name, value }) => (typeof value === 'string' ? `${kebab(name)}="${value}"` : `:${kebab(name)}="${js(value)}"`))
         .join(' ')} />`,
   };
@@ -157,7 +159,7 @@ const frameworks = ['HTML', 'JS', 'React', 'Vue'];
   };
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-play]')) {
-    const loader = root.querySelector('mulling-status')!;
+    const loader = root.querySelector('pleasant-hint')!;
     const view = root.querySelector<HTMLElement>('[data-view]')!;
     const form = root.querySelector('form')!;
     const code = root.querySelector('[data-snippet]')!;
@@ -267,7 +269,7 @@ const frameworks = ['HTML', 'JS', 'React', 'Vue'];
       contrastHint.toggleAttribute('data-warn', !ok);
     };
 
-    // Opened from a gallery tile (?loader=orbit): start with that loader.
+    // Opened from a link to one loader (?loader=orbit): start with that loader.
     const wanted = new URLSearchParams(location.search).get('loader');
     if (wanted && [...typeSelect.options].some((o) => o.value === wanted)) typeSelect.value = wanted;
     // Start in step with the site-wide pause button.

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue landing page mockups</title>
+<meta name="claude:search" content="Interactive landing page mockups for QuietCue, a library of calm loaders for AI interfaces: one robot with a loader for a face, drawn as a cartoon, a gig poster, a pixel factory and a technical manual. Earlier mockups are kept in their own tab.">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#fff;color:#111;font:15px/1.3 system-ui,sans-serif}
+nav{display:flex;border-bottom:1px solid #767676}
+button{flex:1;font:inherit;color:inherit;background:none;border:0;min-height:46px;padding:6px 10px;cursor:pointer}
+button+button{border-left:1px solid #ccc}
+button:hover{background:#eee}
+button[aria-pressed=true]{background:#111;color:#fff;font-weight:600}
+button:focus-visible{outline:3px solid #2f55c8;outline-offset:-5px}
+.takes[hidden]{display:none}.takes{background:#f1f1f1}@media(max-width:900px){.takes{flex-wrap:wrap}.takes button{flex:1 0 30%}nav{font-size:13px}}.takes button[aria-pressed=true]{background:#d9e0fb;color:#111}
+iframe{flex:1;width:100%;border:0}
+</style>
+</head>
+<body>
+<nav aria-label="Mockups"><button data-p="strut">The strut</button><button data-p="poster">Gig poster</button><button data-p="factory">Face factory</button><button data-p="manual">The manual</button><button data-p="unit">Earlier ones</button></nav>
+<nav aria-label="Earlier mockups" class="takes" hidden><button data-p="unit">The unit</button><button data-p="flip">Flip-dot</button><button data-p="metal">Liquid metal</button><button data-p="lake">The lake</button><button data-p="crew">The crew</button><button data-p="ask">Ask it</button><button data-p="seen-and-heard">Seen and heard</button><button data-p="loader-wall">Loader wall</button><button data-p="ten-combined">Ten seconds</button></nav>
+<iframe title="Landing page mockup"></iframe>
+<script>{
+const all = [...document.querySelectorAll('button')], frame = document.querySelector('iframe');
+const show = () => {
+  const b = all.find((x) => x.dataset.p === location.hash.slice(1)) ?? all[0];
+  const ten = !['strut', 'poster', 'factory', 'manual'].includes(b.dataset.p);
+  document.querySelector('.takes').hidden = !ten;
+  for (const x of all) x.setAttribute('aria-pressed', x.dataset.p === b.dataset.p || (ten && !x.closest('.takes') && x.dataset.p === 'unit'));
+  const src = b.dataset.p + '.html';
+  if (frame.getAttribute('src') !== src) frame.src = src;
+};
+for (const b of all) b.onclick = () => { location.hash = b.dataset.p; show(); };
+addEventListener('hashchange', show); show();
+}</script>
+</body></html>

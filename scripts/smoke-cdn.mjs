@@ -6,7 +6,7 @@ import { chromium } from '@playwright/test';
 
 const [version, expected] = process.argv.slice(2);
 if (!version) throw new Error('usage: node scripts/smoke-cdn.mjs <version> [integrity]');
-const url = `https://cdn.jsdelivr.net/npm/mulling@${version}/dist/mulling.umd.js`;
+const url = `https://cdn.jsdelivr.net/npm/pleasanthint@${version}/dist/pleasanthint.umd.js`;
 
 // jsDelivr can take a few minutes to see a new npm version: retry for up to 10 minutes.
 let res;
@@ -22,12 +22,12 @@ const type = res.headers.get('content-type') ?? '';
 if (!type.includes('javascript')) throw new Error(`${url} is served as "${type}", so browsers won't run it`);
 const body = Buffer.from(await res.arrayBuffer());
 
-// Every file from 1.1.1 on starts with "/*! mulling v<version> | MIT | …", so a CDN file says what it is.
-const banner = body.toString('utf8', 0, 200).match(/^\/\*! mulling v(\S+) /);
+// Every file from 1.1.1 on starts with "/*! pleasanthint v<version> | MIT | …", so a CDN file says what it is.
+const banner = body.toString('utf8', 0, 200).match(/^\/\*! pleasanthint v(\S+) /);
 const [major, minor, patch] = version.split(/[.-]/).map(Number);
 const needsBanner = major > 1 || (major === 1 && (minor > 1 || (minor === 1 && patch >= 1)));
 if (banner && banner[1] !== version) throw new Error(`the file's banner says v${banner[1]}, not v${version}`);
-if (!banner && needsBanner) throw new Error('the file has no "/*! mulling v…" banner on its first line');
+if (!banner && needsBanner) throw new Error('the file has no "/*! pleasanthint v…" banner on its first line');
 
 const integrity = `sha384-${createHash('sha384').update(body).digest('base64')}`;
 if (expected && expected !== integrity) {
@@ -43,13 +43,13 @@ try {
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   await page.setContent(`<!doctype html>
     <script src="${url}" integrity="${integrity}" crossorigin="anonymous"></script>
-    <script>Mulling.defineElement()</script>
-    <mulling-status state="thinking"></mulling-status>`);
-  await page.waitForFunction(() => !!document.querySelector('mulling-status')?.shadowRoot?.childElementCount, null, {
+    <script>PleasantHint.defineElement()</script>
+    <pleasant-hint state="thinking"></pleasant-hint>`);
+  await page.waitForFunction(() => !!document.querySelector('pleasant-hint')?.shadowRoot?.childElementCount, null, {
     timeout: 10_000,
   });
   if (errors.length) throw new Error(errors.join('\n'));
-  console.log(`✓ mulling@${version} runs from jsDelivr with ${integrity}`);
+  console.log(`✓ pleasanthint@${version} runs from jsDelivr with ${integrity}`);
 } finally {
   await browser.close();
 }

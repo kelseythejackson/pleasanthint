@@ -98,7 +98,7 @@ function tick(now: number): void {
     } catch (err) {
       broken.add(e.job);
       entries.delete(e.job);
-      console.error(`mulling: the "${e.job.name}" loader threw while drawing and was stopped. Other loaders keep running.`, err);
+      console.error(`pleasanthint: the "${e.job.name}" loader threw while drawing and was stopped. Other loaders keep running.`, err);
     }
     e.acc = 0;
     drawn++;

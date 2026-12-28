@@ -1,5 +1,5 @@
 // Builds llms.txt and llms-full.txt (https://llmstxt.org): the docs as plain Markdown, so coding agents and
-// language models can read Mulling's docs without rendering the site. Both are generated on every site build
+// language models can read PleasantHint's docs without rendering the site. Both are generated on every site build
 // from the same pages, sidebar order and data as the site, so they can't fall out of date.
 //
 // The pages are MDX. Their Markdown is kept as written; the parts that only work in a browser are turned into
@@ -7,7 +7,7 @@
 // live demos are replaced by the facts they show, or dropped. Anything else that can't become text stops the
 // build, so a new component gets a text version instead of leaking into the files.
 import { getCollection } from 'astro:content';
-import { allLoaders, defaultStateLoaders } from 'mulling';
+import { allLoaders, defaultStateLoaders } from 'pleasanthint';
 import pkg from '../../package.json';
 import { exactScriptTag } from './exact-script-tag';
 import { goodFor } from './data/loader-uses';
@@ -18,12 +18,12 @@ const base = new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}`, import.
 const pageUrl = (id: string) => new URL(id === 'index' ? '' : `${id}/`, base).href;
 
 const summary =
-  'Calm, accessible loaders for AI interfaces. Tell Mulling what the AI is doing (thinking, searching, writing, done or error) and it cross-fades to match, while screen readers hear each change once.';
+  'Calm, accessible loaders for AI interfaces. Tell PleasantHint what the AI is doing (thinking, searching, writing, done or error) and it cross-fades to match, while screen readers hear each change once.';
 
-const facts = `Mulling ${pkg.version}. ${sizes.everything} compressed, no dependencies. MIT license.
+const facts = `PleasantHint ${pkg.version}. ${sizes.everything} compressed, no dependencies. MIT license.
 
-- Install: \`npm install mulling\`, or with no build step: \`<script src="https://cdn.jsdelivr.net/npm/mulling@1/dist/mulling.umd.js"></script>\` then \`Mulling.defineElement();\`
-- Use: \`<mulling-status state="thinking"></mulling-status>\` (web component), \`<Mulling state={status} />\` from \`mulling/react\`, or \`<Mulling :state="status" />\` from \`mulling/vue\`
+- Install: \`npm install pleasanthint\`, or with no build step: \`<script src="https://cdn.jsdelivr.net/npm/pleasanthint@1/dist/pleasanthint.umd.js"></script>\` then \`PleasantHint.defineElement();\`
+- Use: \`<pleasant-hint state="thinking"></pleasant-hint>\` (web component), \`<PleasantHint state={status} />\` from \`pleasanthint/react\`, or \`<PleasantHint :state="status" />\` from \`pleasanthint/vue\`
 - States: \`thinking\`, \`searching\`, \`writing\` while the AI works; \`done\` and \`error\` when it ends. Set \`state\` as the AI moves on; each change cross-fades and is announced once (\`error\` assertively, the rest politely)
 - Accessible by default: one shared announcer per page, a calm version of every loader for reduced motion, forced-colors support, WCAG 2.1 AA
 - Use it for AI waits longer than about a second that move through stages. For known progress, use a progress bar; for content still loading into a page layout, use a skeleton
@@ -51,7 +51,7 @@ export async function llmsTxt() {
         .map((p) => `- [${p.data.title}](${pageUrl(p.id)})${p.data.description ? `: ${p.data.description}` : ''}`)
         .join('\n')}`,
   );
-  return `# Mulling
+  return `# PleasantHint
 
 > ${summary}
 
@@ -77,7 +77,7 @@ export async function llmsFullTxt() {
       const intro = p.data.description ? `\n> ${p.data.description}\n` : '';
       return `# ${p.data.title}\n\nSource: ${url}\n${intro}\n${toMarkdown(p.body ?? '', p.id, url).trim()}\n`;
     });
-  return `# Mulling: the full docs
+  return `# PleasantHint: the full docs
 
 > ${summary}
 
@@ -128,8 +128,6 @@ const components: Record<string, () => string> = {
   StreamDemo: () => '',
   Playground: () => '',
   IntroStepper: () => '',
-  Gallery: () => '',
-  Handoff: () => '',
   Loader: () => '',
 };
 
@@ -190,7 +188,7 @@ function toMarkdown(mdx: string, id: string, url: string) {
       .replace(/<code>(.*?)<\/code>/g, '`$1`')
       .replace(/\]\((?!https?:|mailto:)([^)\s]+)\)/g, (_m, href) => `](${new URL(href, url).href})`);
     // A line of HTML: a live demo (it holds a component) is dropped; simple text markup becomes Markdown.
-    if (/^<[a-z]/.test(text.trim()) && !/^<mulling-status\b/.test(text.trim())) {
+    if (/^<[a-z]/.test(text.trim()) && !/^<pleasant-hint\b/.test(text.trim())) {
       if (/<[A-Z]\w*/.test(text)) {
         out.push('*(A live example shows here on the docs page.)*');
         continue;

@@ -25,40 +25,40 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-describe('M7. <mulling-status> reports invalid attributes, like mount() does', () => {
+describe('M7. <pleasant-hint> reports invalid attributes, like mount() does', () => {
   it('a wrongly cased state warns, names the element and attribute, and suggests the fix', () => {
-    element('<mulling-status state="Thinking"></mulling-status>');
+    element('<pleasant-hint state="Thinking"></pleasant-hint>');
     const msg = warnings().find((m) => m.includes('state="Thinking"'));
-    expect(msg).toMatch(/<mulling-status state="Thinking">/);
+    expect(msg).toMatch(/<pleasant-hint state="Thinking">/);
     expect(msg).toMatch(/thinking, searching, writing, done or error/);
     expect(msg).toMatch(/Did you mean "thinking"\?/);
   });
 
   it('a size that isn’t a number warns and says to use pixels', () => {
-    element('<mulling-status size="large"></mulling-status>');
+    element('<pleasant-hint size="large"></pleasant-hint>');
     expect(warnings().find((m) => m.includes('size="large"'))).toMatch(/number of pixels/);
   });
 
   it('a size with units warns too', () => {
-    element('<mulling-status size="32px"></mulling-status>');
+    element('<pleasant-hint size="32px"></pleasant-hint>');
     expect(warnings().find((m) => m.includes('size="32px"'))).toMatch(/number of pixels, like 24/);
   });
 
   it('invalid announce and reduced-motion values warn instead of silently becoming defaults', () => {
-    element('<mulling-status announce="loud" reduced-motion="sometimes"></mulling-status>');
+    element('<pleasant-hint announce="loud" reduced-motion="sometimes"></pleasant-hint>');
     expect(warnings().find((m) => m.includes('announce="loud"'))).toMatch(/polite or off/);
     expect(warnings().find((m) => m.includes('reduced-motion="sometimes"'))).toMatch(/auto, true or false/);
   });
 
   it('a later attribute change is checked too', () => {
-    const el = element('<mulling-status></mulling-status>');
+    const el = element('<pleasant-hint></pleasant-hint>');
     el.setAttribute('speed', 'fast');
     expect(warnings().find((m) => m.includes('speed="fast"'))).toMatch(/positive number/);
   });
 
   it('valid attributes still produce no warnings', () => {
     element(
-      '<mulling-status state="writing" size="32" speed="1.5" announce="off" reduced-motion="" max-fps="none" time="2"></mulling-status>',
+      '<pleasant-hint state="writing" size="32" speed="1.5" announce="off" reduced-motion="" max-fps="none" time="2"></pleasant-hint>',
     );
     expect(warnings()).toEqual([]);
   });

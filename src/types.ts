@@ -14,7 +14,7 @@ export type CanvasLoaderType = 'murmur' | 'sweep' | 'coil' | 'scribble' | 'pond'
 export type LoaderType = BuiltInLoaderType | (string & {});
 
 interface LoaderBase {
-  /** Unique name, used as `type` in `mount()` and on `<mulling-status>`. Lowercase letters, digits and hyphens. */
+  /** Unique name, used as `type` in `mount()` and on `<pleasant-hint>`. Lowercase letters, digits and hyphens. */
   type: string;
   /** Display name for docs and pickers. */
   name: string;
@@ -26,8 +26,8 @@ interface LoaderBase {
 
 /**
  * A loader drawn with markup and CSS.
- * - Mark every animated element with the class `mulling-animate` (`tl-a` still works until 2.0), so reduced motion swaps its animation for a fade.
- * - Use `var(--mulling-color)` for color and `var(--mulling-duration)` for the cycle length, so `color` and `speed` work. (`--tl-c` and `--tl-dur` still work until 2.0.)
+ * - Mark every animated element with the class `pleasanthint-animate` (`mulling-animate` and `tl-a` still work until 2.0), so reduced motion swaps its animation for a fade.
+ * - Use `var(--pleasanthint-color)` for color and `var(--pleasanthint-duration)` for the cycle length, so `color` and `speed` work. (The same names starting `--mulling-`, and `--tl-c` and `--tl-dur`, still work until 2.0.)
  * - Prefix classes and keyframes with something unique to the loader.
  */
 export interface CssLoaderDef extends LoaderBase {

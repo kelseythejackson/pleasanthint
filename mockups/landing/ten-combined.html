@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: ten seconds</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="ten.css">
+<style>
+/* One 10-second wait, told three ways: seen all at once, tried on a ruler, then lived in three real interfaces.
+   Only the strip moves by itself, once. The ruler and the interfaces wait for the reader. */
+.top{display:grid;grid-template-columns:1fr auto;gap:0 48px;align-items:end;padding-block:clamp(32px,7vh,72px) 36px}
+.top h1{max-width:12em}
+.sheet{display:grid;grid-template-columns:repeat(10,1fr);border-block:1px solid var(--line)}
+.names{display:none}
+.frame{display:grid;grid-template-rows:auto 168px 168px;text-align:center;border-right:1px solid var(--line)}
+.frame:last-child{border-right:0}
+.frame>*{display:grid;place-items:center;place-content:center;gap:16px;font-size:.8125rem;color:var(--mute)}
+.frame time{padding:10px 0;font-size:.8125rem}
+.frame .a{background:var(--surf);border-block:1px solid var(--line)}
+.frame .b quiet-cue{color:var(--sig)}
+.frame.on .b{background:var(--low);color:var(--ink);font-weight:500}
+.frame.on time{background:var(--ink);color:var(--bg)}
+
+.part{padding-top:clamp(64px,9vw,112px)}
+.part>p{color:var(--mute);max-width:35rem;margin:12px 0 32px}
+.rig,.apps{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.views{display:grid;grid-template-columns:1fr 1fr;background:var(--surf)}
+.view{padding:22px 24px 26px;min-height:270px;display:grid;grid-template-rows:auto 1fr auto auto;gap:10px}
+.view+.view{border-left:1px solid var(--line)}
+.tag{font-weight:500;color:var(--mute)}
+.art{display:grid;place-items:center;color:var(--sig)}
+.view p{text-align:center;font-size:1.25rem;font-weight:500;color:var(--ink)}
+.said{color:var(--mute);font-size:.8125rem;text-align:center}
+.tape{border-top:1px solid var(--line);padding:20px 24px 16px}
+.lane{position:relative;height:38px;margin-bottom:8px;display:flex;gap:2px;font-size:.8125rem}
+.lane span{background:var(--well);border:1px solid var(--line);border-radius:6px;padding:0 10px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;color:var(--mute)}
+.lane span.on{background:var(--low);border-color:var(--sig);color:var(--ink);font-weight:500}
+.ruler{position:relative;height:58px}
+.ticks{position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,var(--edge) 0 1px,transparent 1px 10%);border-right:1px solid var(--edge)}
+.nums{position:absolute;inset:18px 0 auto;font:.8125rem "Geist Mono",monospace;color:var(--mute)}
+.nums i{position:absolute;white-space:nowrap;font-style:normal;transform:translateX(-50%)}
+.nums i:first-child{transform:none}.nums i:last-child{transform:translateX(-100%)}
+.track{position:relative}
+.needle{position:absolute;top:-6px;height:112px;width:2px;margin-left:-1px;background:var(--sig);pointer-events:none;z-index:1}
+.needle::after{content:"";position:absolute;bottom:-9px;left:-8px;width:18px;height:18px;border-radius:50%;background:var(--sig)}
+.track input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:2}
+.track:has(:focus-visible){outline:2px solid var(--sig);outline-offset:6px;border-radius:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:18px}
+.ctl output{font:.84rem "Geist Mono",monospace;color:var(--ink);margin-left:auto}
+.pick{display:flex;border:1px solid var(--edge);border-radius:8px;padding:2px;font-size:.8125rem}
+.pick button{min-height:38px;padding:4px 12px;border-radius:6px;color:var(--mute);line-height:1.25}
+.pick button:hover{color:var(--ink)}
+.pick [aria-checked=true],.pick [aria-checked=true]:hover{background:var(--ink);color:var(--bg)}
+.play{min-width:92px;justify-content:center}
+.log li{display:grid;grid-template-columns:4.5em 1.1fr 1.7fr 1fr;gap:6px 24px;padding:14px 24px;border-top:1px solid var(--line);align-items:center;color:var(--mute)}
+.log li.on{background:var(--low);color:var(--ink)}
+
+.apps{display:grid;grid-template-columns:5fr 4.4fr 3.4fr}
+.app{display:grid;grid-template-rows:auto 1fr auto;border-right:1px solid var(--line)}
+.app:last-of-type{border-right:0}
+.app h3{font-size:1rem;letter-spacing:0;padding:14px 24px;border-bottom:1px solid var(--line)}
+.body{padding:24px;min-height:350px;background:var(--surf);display:flex;flex-direction:column;gap:18px}
+.size{padding:12px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:.8125rem}
+.app quiet-cue{color:var(--sig)}
+.ask{align-self:flex-end;background:var(--well);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;max-width:88%}
+.now{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500}
+.reply{color:var(--ink)}.reply i{font-style:normal;opacity:0}.reply i.in{opacity:1}
+.steps li{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);color:var(--mute)}
+.steps li.on{color:var(--ink);font-weight:500}
+.steps span:first-child{width:20px;height:20px;flex:none;display:grid;place-items:center}
+.steps .dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--edge)}
+.steps small{margin-left:auto;font-size:.8125rem;font-weight:400;color:var(--mute);text-align:right}
+.voice{align-items:center;justify-content:center;text-align:center;gap:22px}
+.voice .now{font-size:1.25rem}
+.voice p:last-child{min-height:4.8em;max-width:15rem}
+.bar{grid-column:1/-1;border-top:1px solid var(--line);padding:14px 24px;display:flex;gap:22px;align-items:center}
+.bar input{flex:1;accent-color:var(--sig);height:44px;margin:0}
+.bar output{font:.84rem "Geist Mono",monospace;color:var(--ink);min-width:3.5em;text-align:right}
+
+.fw{display:grid;grid-template-columns:4fr 7fr;gap:28px clamp(28px,6vw,80px);align-items:start;padding-block:clamp(64px,9vw,112px)}
+.fw p{color:var(--mute);margin-top:12px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);font-size:.8125rem}
+.tabs button{min-height:44px;color:var(--mute);border-bottom:2px solid transparent}
+.tabs [aria-checked=true]{color:var(--ink);border-color:var(--sig);font-weight:500}
+.fw pre{line-height:1.75;background:var(--well);color:var(--ink);padding:20px;border-radius:0 0 12px 12px;min-height:246px}
+
+@media(max-width:900px){
+ .top,.fw{grid-template-columns:1fr}
+ .names{display:grid;grid-template-columns:52px 1fr 1fr;text-align:center;font-size:.8125rem;font-weight:500;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line)}
+ .sheet{grid-template-columns:1fr;border-top:0}
+ .frame{grid-template-columns:52px 1fr 1fr;grid-template-rows:58px;border-right:0;border-bottom:1px solid var(--line)}
+ .frame:last-child{border-bottom:0}
+ .frame>*{grid-auto-flow:column;gap:12px;place-content:center start;padding-left:clamp(14px,8vw,90px)}
+ .frame time{padding:0;place-content:center}.frame .a{border-block:0;border-inline:1px solid var(--line)}
+ .apps{grid-template-columns:1fr}.app{border-right:0;border-bottom:1px solid var(--line)}.app:last-of-type{border-bottom:0}
+ .body{min-height:0}.chat{min-height:290px}.voice{min-height:240px}.bar{border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}
+ .apps{overflow:clip}
+}
+@media(max-width:760px){
+ .view{padding:14px 10px 18px;min-height:206px}.view p{font-size:1rem;min-height:3.2em}
+ .tape{padding:18px 14px 14px}.lane span{padding:0 4px;font-size:.75rem}
+ .ctl output{order:-1;margin:0}.ctl{justify-content:space-between}.pick{width:100%}.pick button{flex:1;text-align:center;padding:4px 6px}
+ .log li{grid-template-columns:4em 1fr;padding:14px}.log li>:nth-child(n+3){grid-column:2}
+ .body,.app h3,.size,.bar{padding-inline:16px}
+}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="brand" href="#">QuietCue</a><a href="https://kelseythejackson.github.io/quietcue/">Docs</a><a href="https://github.com/kelseythejackson/quietcue">GitHub</a><button data-pause>Pause motion</button></div></header>
+<main>
+<div class="w top">
+  <div><h1>A spinner looks the same at every second.</h1><p class="lede">QuietCue shows what the AI is working on: thinking, searching, writing, done. Calm, accessible loaders for AI interfaces.</p></div>
+  <div class="acts"><a class="btn" href="https://kelseythejackson.github.io/quietcue/start/quick-start/">Read the quick start</a><button class="btn ghost" data-copy="npm install quietcue">Copy install command</button></div>
+</div>
+<div class="names" aria-hidden="true"><span></span><span>A spinner</span><span>QuietCue</span></div>
+<p class="sr">One 10-second answer, second by second. A spinner says “Loading” at every second. QuietCue shows thinking at 0 and 1 seconds, searching from 2 to 4, writing from 5 to 8, and done at 9.</p>
+<div class="sheet" id="sheet" aria-hidden="true"></div>
+
+<section class="w part">
+  <h2>Try it on your kind of wait</h2>
+  <p>Drag the needle to any moment and compare what people are told. The highlighted row shows the line of code behind it.</p>
+  <div class="rig">
+    <div class="views">
+      <div class="view"><span class="tag">A spinner</span><div class="art"><span class="spin go" style="--s:64px"></span></div><p>Loading…</p><span class="said">Screen reader: “Loading”, then nothing more</span></div>
+      <div class="view"><span class="tag">QuietCue</span><div class="art"><quiet-cue id="live" decorative size="104" state="searching"></quiet-cue></div><p id="words"></p><span class="said" id="said"></span></div>
+    </div>
+    <div class="tape">
+      <div class="track"><div class="needle" id="needle"></div><div class="lane" id="lane" aria-hidden="true"></div><div class="ruler" aria-hidden="true"><div class="ticks"></div><div class="nums" id="nums"></div></div><input type="range" id="t" min="0" max="10" step="0.1" value="3" aria-label="Seconds into the answer"></div>
+      <div class="ctl"><button class="btn ghost play" id="play">Play</button><div class="pick" role="radiogroup" aria-label="Kind of answer" id="pick"><button role="radio" aria-checked="true" data-k="ask">A question</button><button role="radio" aria-checked="false" tabindex="-1" data-k="agent">An agent with tools</button><button role="radio" aria-checked="false" tabindex="-1" data-k="lost">A lost connection</button></div><output id="clock" for="t"></output></div>
+    </div>
+    <ol class="log" id="log"></ol>
+  </div>
+</section>
+
+<section class="w part">
+  <h2>The same 10 seconds, in three interfaces</h2>
+  <p>Loaders are small in real products. These are at true size, beside the words that say what’s happening.</p>
+  <div class="apps" id="apps">
+    <article class="app"><h3>Chat</h3><div class="body chat"><p class="ask">Which plan includes single sign-on?</p><p class="now"><quiet-cue id="c-cue" decorative size="20" state="thinking"></quiet-cue><span id="c-words"></span></p><p class="reply" id="c-reply"></p></div><p class="size">20px, beside body text</p></article>
+    <article class="app"><h3>Agent</h3><div class="body"><p class="ask">Plan a weekend in Lisbon</p><ul class="steps" id="steps"></ul></div><p class="size">16px, one for each step</p></article>
+    <article class="app"><h3>Voice assistant</h3><div class="body voice"><quiet-cue id="v-cue" decorative size="48" type="pond"></quiet-cue><p class="now" id="v-words"></p><p id="v-text"></p></div><p class="size">48px, on its own</p></article>
+    <div class="bar"><button class="btn ghost play" id="play2">Play</button><input type="range" id="t2" min="0" max="10" step="0.1" value="4.2" aria-label="Seconds into all three"><output id="clock2" for="t2"></output></div>
+  </div>
+</section>
+
+<section class="w fw">
+  <div><h2>Your app already knows</h2><p>Set the state when the AI starts, calls a tool, writes and finishes. QuietCue does the cross-fade, and screen readers hear each change once.</p><p>All twelve loaders are 10.7 kB gzipped, with no dependencies. Each has a calm version for people who turn on reduced motion.</p><div class="acts"><a class="btn" href="https://kelseythejackson.github.io/quietcue/guides/streaming/">Stream a response</a><a class="btn ghost" href="https://kelseythejackson.github.io/quietcue/guides/choosing/">Choose a loader</a></div></div>
+  <div><div class="tabs" role="radiogroup" aria-label="Framework" id="tabs"><button role="radio" aria-checked="true" data-f="html">HTML</button><button role="radio" aria-checked="false" tabindex="-1" data-f="react">React</button><button role="radio" aria-checked="false" tabindex="-1" data-f="vue">Vue</button></div><pre id="code"></pre></div>
+</section>
+</main>
+<footer><div class="w"><code>npm install quietcue</code><button class="btn ghost" data-copy="npm install quietcue">Copy</button><span>MIT license. Built to meet WCAG 2.1 AA.</span><a href="https://github.com/kelseythejackson/quietcue">Source on GitHub</a></div></footer>
+
+<script src="quietcue.umd.js"></script><script src="shared.js"></script><script>{
+const $ = (i) => document.getElementById(i);
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const setAll = (el, o) => { for (const [k, v] of Object.entries(o)) if (el.getAttribute(k) !== String(v)) el.setAttribute(k, v); };
+
+// ---- A 10-second clock: a range input, a play button and a function that draws time t. One plays at a time. ----
+const clocks = [];
+const clock = (range, button, out, at) => {
+  let frame = 0;
+  const show = (t) => { range.value = t; out.value = t.toFixed(1) + ' s'; at(t); };
+  const stop = () => { cancelAnimationFrame(frame); frame = 0; button.textContent = +range.value >= 10 ? 'Play again' : 'Play'; };
+  const play = (start) => {
+    for (const c of clocks) c.stop();
+    const from = start ?? (+range.value >= 10 ? 0 : +range.value), t0 = performance.now();
+    button.textContent = 'Stop';
+    const tick = (n) => { const t = Math.min(10, from + Math.max(0, n - t0) / 1000); show(t); if (t < 10) frame = requestAnimationFrame(tick); else stop(); };
+    frame = requestAnimationFrame(tick);
+  };
+  button.onclick = () => (frame ? stop() : play());
+  range.oninput = () => { stop(); show(+range.value); };
+  addEventListener('pausechange', (e) => e.detail && stop());
+  const c = { show, stop, play };
+  clocks.push(c);
+  return c;
+};
+
+// ---- 1. The strip: still frames, and one pass across them on load ----
+const seconds = ['thinking', 'thinking', 'searching', 'searching', 'searching', 'writing', 'writing', 'writing', 'writing', 'done'];
+const still = (i) => (0.35 + i * 0.62).toFixed(2);
+$('sheet').innerHTML = seconds.map((s, i) => `<div class="frame"><time>${i} s</time><span class="a"><span class="spin" style="--s:var(--f);transform:rotate(${(i * 97) % 360}deg)"></span>Loading…</span><span class="b"><quiet-cue decorative state="${s}" size="60" time="${still(i)}"></quiet-cue>${cap(s)}</span></div>`).join('');
+const frames = [...$('sheet').children], narrow = matchMedia('(max-width:900px)');
+const fit = () => { $('sheet').style.setProperty('--f', narrow.matches ? '26px' : '44px'); for (const f of frames) f.querySelector('quiet-cue').setAttribute('size', narrow.matches ? 34 : 60); };
+narrow.addEventListener('change', fit); fit();
+let sweep = 0;
+const light = (i) => frames.forEach((f, k) => {
+  f.classList.toggle('on', k === i);
+  const q = f.querySelector('quiet-cue');
+  if (k === i) q.removeAttribute('time'); else setAll(q, { time: still(k) });
+});
+const pass = (i) => { light(i); if (i < 9) sweep = setTimeout(() => pass(i + 1), 1000); };
+if (!calm) pass(0);
+addEventListener('pausechange', (e) => e.detail && clearTimeout(sweep));
+
+// ---- 2. The ruler ----
+const kinds = {
+  ask: [[0, 'thinking', 'You send the question', 'Thinking about your question'], [1.8, 'searching', 'The model calls a tool', 'Searching 14 sources'], [4.6, 'writing', 'The first words arrive', 'Writing the answer'], [8.6, 'done', 'The stream ends', 'Answer ready']],
+  agent: [[0, 'thinking', 'You give it a task', 'Planning the steps'], [1.8, 'searching', 'It calls the calendar tool', 'Checking your calendar'], [3.8, 'searching', 'It calls the flights tool', 'Comparing 9 flights'], [6.2, 'writing', 'It drafts the trip', 'Writing your itinerary'], [9, 'done', 'The task ends', 'Itinerary ready']],
+  lost: [[0, 'thinking', 'You send the question', 'Thinking about your question'], [1.8, 'searching', 'The model calls a tool', 'Searching 14 sources'], [4.6, 'writing', 'The first words arrive', 'Writing the answer'], [6, 'error', 'The connection drops', 'Connection lost. Try again']],
+};
+const live = $('live');
+let rows = kinds.ask, last = -1;
+$('nums').innerHTML = [0, 2, 4, 6, 8, 10].map((n) => `<i style="left:${n * 10}%">${n}${n === 10 ? ' s' : ''}</i>`).join('');
+const ruler = clock($('t'), $('play'), $('clock'), (t) => {
+  $('needle').style.left = t * 10 + '%';
+  const i = rows.findLastIndex(([a]) => a <= t + 1e-6);
+  const [, s, , say] = rows[i];
+  $('t').setAttribute('aria-valuetext', `${t.toFixed(1)} seconds, ${say}`);
+  if (i === last) return;
+  last = i;
+  setAll(live, { ['label-' + s]: say, state: s });
+  $('words').textContent = say;
+  $('said').textContent = `Screen reader: “${say}”${s === 'error' ? ', straight away' : ''}`;
+  for (const list of [$('lane'), $('log')]) [...list.children].forEach((c, k) => c.classList.toggle('on', k === i));
+});
+const build = (t) => {
+  $('lane').innerHTML = rows.map(([a, s], i) => `<span style="flex:${(rows[i + 1]?.[0] ?? 10) - a} 0 0">${cap(s)}</span>`).join('');
+  $('log').innerHTML = rows.map(([a, s, w, say]) => `<li><time>${a.toFixed(1)} s</time><span>${w}</span><code>status.setAttribute("state", "${s}")</code><span>“${say}”</span></li>`).join('');
+  last = -1; ruler.show(t);
+};
+radios($('pick'), (b) => { ruler.stop(); rows = kinds[b.dataset.k]; build(0); if (!calm) ruler.play(0); });
+build(3);
+// Silent until the reader uses the ruler, so the page doesn't speak on load.
+for (const e of ['pointerdown', 'keydown']) document.querySelector('.tape').addEventListener(e, () => live.removeAttribute('decorative'), { once: true });
+
+// ---- 3. Three interfaces on one clock, each with its own loaders and words ----
+const at = (list, t) => list.findLast(([a]) => a <= t + 1e-6);
+const split = (el, text) => { el.innerHTML = text.split(' ').map((w) => `<i>${w} </i>`).join(''); return [...el.children]; };
+const reply = split($('c-reply'), 'Single sign-on comes with the Team plan. An admin can turn it on under Settings, then Security. People already signed in stay signed in until their session ends.');
+const jobs = [[0, 1.8, 'Plan the steps', 'orbit', '3 steps'], [1.8, 3.8, 'Check your calendar', 'skim', 'Free 14–16 May'], [3.8, 6.2, 'Compare flights', 'skim', '9 found'], [6.2, 9, 'Write the itinerary', 'tide', 'Ready']];
+$('steps').innerHTML = jobs.map(([, , n]) => `<li><span></span><span>${n}</span><small></small></li>`).join('');
+const talk = [[0, 'pond', 'Listening', '“When’s my next meeting?”'], [2.8, 'breath', 'Thinking', '“When’s my next meeting?”'], [5, 'hum', 'Speaking', 'Your next meeting is at 2:30, with the design team.'], [9, 'pond', 'Listening', 'Ask something else, or say “stop”.']];
+const phase = jobs.map(() => '');
+const apps = clock($('t2'), $('play2'), $('clock2'), (t) => {
+  const [, s, , say] = at(kinds.ask, t);
+  setAll($('c-cue'), { state: s });
+  $('c-words').textContent = say;
+  const shown = ((t - 4.6) / 3.9) * reply.length;
+  reply.forEach((w, i) => w.classList.toggle('in', i < shown));
+  jobs.forEach(([a, b, , type, result], i) => {
+    const p = t < a ? 'wait' : t < b ? 'on' : 'done';
+    if (p === phase[i]) return;
+    phase[i] = p;
+    const li = $('steps').children[i];
+    li.className = p;
+    li.firstElementChild.innerHTML = p === 'wait' ? '<span class="dot"></span>' : `<quiet-cue decorative size="16" ${p === 'on' ? `type="${type}"` : 'state="done"'}></quiet-cue>`;
+    li.lastElementChild.textContent = p === 'done' ? result : p === 'on' ? 'Working' : '';
+    if (document.documentElement.classList.contains('paused')) li.querySelector('quiet-cue')?.setAttribute('paused', '');
+  });
+  const [, type, words, text] = at(talk, t);
+  setAll($('v-cue'), { type });
+  $('v-words').textContent = words; $('v-text').textContent = text;
+});
+apps.show(4.2);
+
+const code = {
+  html: `<quiet-cue state="thinking"></quiet-cue>\n\n<script type="module">\n  import { defineElement } from "quietcue";\n  defineElement();\n\n  const status = document.querySelector("quiet-cue");\n  status.setAttribute("state", "searching");\n<\/script>`,
+  react: `import { QuietCue } from "quietcue/react";\n\nexport function Status({ status }) {\n  return <QuietCue state={status} />;\n}`,
+  vue: `<script setup>\nimport { QuietCue } from "quietcue/vue";\ndefineProps(["status"]);\n<\/script>\n\n<template>\n  <QuietCue :state="status" />\n</template>`,
+};
+const tab = (b) => ($('code').textContent = code[b.dataset.f]);
+radios($('tabs'), tab); tab($('tabs').children[0]);
+}</script>
+</body></html>

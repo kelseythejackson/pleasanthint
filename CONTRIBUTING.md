@@ -8,7 +8,7 @@ Follow [Running locally](README.md#running-locally) in the README: Node 22.23.4 
 
 ```sh
 npm run setup
-npm run dev   # http://localhost:4321/mulling/
+npm run dev   # http://localhost:4321/pleasanthint/
 ```
 
 The docs site opens with hot reload. Its demos import straight from `src/`, so you see your changes as you make them. The pages are in `site/src/content/docs/`; the API reference is generated from the source's doc comments on every build.
@@ -25,10 +25,10 @@ Every loader must:
 Steps:
 
 1. Add one file to `src/loaders/`, named after the loader. It exports one object: copy `breath.ts` for a CSS loader or `coil.ts` for a canvas loader. The object is the whole loader: name, description, reduced-motion note, and its markup and styles or its paint function.
-   - **CSS:** add the class `tl-a` to every animated element, so the calm version applies. Use `var(--tl-c)` for color and `var(--tl-dur)` for timing, and prefix classes and keyframes with `tl-<name>`.
+   - **CSS:** add the class `pleasanthint-animate` to every animated element, so the calm version applies. Use `var(--pleasanthint-color)` for color and `var(--pleasanthint-duration)` for timing, and prefix classes and keyframes with `pleasanthint-<name>`.
    - **Canvas:** the paint function draws one frame from `(ctx, size, seconds, color)`. Don't call `requestAnimationFrame` yourself; the shared loop handles timing and pausing.
 2. Export it from `src/loaders/index.ts` and add it to `allLoaders`.
-3. Add it to the table in `README.md`. The docs site's gallery, playground and loader list read `allLoaders`, so they pick it up by themselves.
+3. Add it to the table in `README.md`. The docs site's playground and loader list read `allLoaders`, so they pick it up by themselves.
 
 A loader built for your own app doesn't need to be in this repo: pass the same object to `use()`.
 
@@ -56,7 +56,7 @@ Write the summary as the changelog will read, following [VOICE.md](VOICE.md): wh
 
 ```md
 ---
-'mulling': minor
+'pleasanthint': minor
 ---
 
 **Ripple** (`ripple`, CSS), for listening: three rings widening from a dot. Its calm version is the dot alone
@@ -68,13 +68,13 @@ The changelog groups entries under Added, Changed, Deprecated, Removed, Fixed an
 
 ```md
 ---
-'mulling': minor
+'pleasanthint': minor
 ---
 
-Changed: **Tide's bars are rounded.** Set `--mulling-radius: 0` for square ones
+Changed: **Tide's bars are rounded.** Set `--pleasanthint-radius: 0` for square ones
 ```
 
-A change is breaking if it removes or renames an export, a loader type, a CSS custom property, a `mulling-*` class or the `Mulling` global; renames `dist/mulling.umd.js`; changes a default loader; or raises `engines` or a peer dependency's minimum. Start its summary with **Breaking:** and add a section to [MIGRATING.md](MIGRATING.md) with code before and after.
+A change is breaking if it removes or renames an export, a loader type, a CSS custom property, a `pleasanthint-*` class or the `PleasantHint` global; renames `dist/pleasanthint.umd.js`; changes a default loader; or raises `engines` or a peer dependency's minimum. Start its summary with **Breaking:** and add a section to [MIGRATING.md](MIGRATING.md) with code before and after.
 
 For a change users can't see, such as a refactor or a new test, add an empty changeset instead: `npx changeset add --empty`.
 
@@ -111,7 +111,7 @@ For maintainers. Releases run from `main`, in four steps:
 1. **Merge the Version Packages pull request.** While changesets are waiting on `main`, the release workflow keeps this pull request up to date. It holds the next version and its changelog entry, dated the day it was last updated. Check the entry, fix the date if needed, and add a short summary paragraph under the heading for a bigger release.
 2. **Approve the staged version on npm.** Merging stages the version on npm, where users can't install it yet, then tags it and drafts a GitHub Release. Approve it with 2FA:
    ```sh
-   npm stage list mulling
+   npm stage list pleasanthint
    npm stage approve <stage-id>
    ```
 3. **Let the post-release workflow finish.** Within the hour, it installs the new version with npm, pnpm and both Yarns, and loads the script-tag file from jsDelivr with its SRI hash. Then it publishes the GitHub Release and deploys the docs. To start it right away, run `gh workflow run post-release.yml`.

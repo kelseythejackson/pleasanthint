@@ -9,12 +9,12 @@
     "noEmit": true,
     "skipLibCheck": false,
     "paths": {
-      "mulling": ["../../src/index.ts"],
-      "mulling/jsx": ["../../types/jsx.d.ts"],
-      "mulling/core": ["../../src/core.ts"],
-      "mulling/loaders": ["../../src/loaders/index.ts"],
-      "mulling/react": ["../../src/react/index.ts"],
-      "mulling/react/core": ["../../src/react/core.ts"]
+      "pleasanthint": ["../../src/index.ts"],
+      "pleasanthint/jsx": ["../../types/jsx.d.ts"],
+      "pleasanthint/core": ["../../src/core.ts"],
+      "pleasanthint/loaders": ["../../src/loaders/index.ts"],
+      "pleasanthint/react": ["../../src/react/index.ts"],
+      "pleasanthint/react/core": ["../../src/react/core.ts"]
     }
   },
   "files": ["jsx-check.tsx", "react-check.tsx"]

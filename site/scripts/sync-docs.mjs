@@ -1,4 +1,4 @@
-// The site's "Upgrade to 1.0" page is generated from MIGRATING.md, so the repo's copy (read on GitHub)
+// The site's "Upgrade to PleasantHint" page is generated from MIGRATING.md, so the repo's copy (read on GitHub)
 // and the site's can't drift apart. Runs before every site build and dev server start.
 // Links in MIGRATING.md point at the published site (package.json "homepage"); on the site they become
 // relative, so they also work in local builds and previews.
@@ -13,7 +13,7 @@ if (!title) throw new Error('MIGRATING.md must start with a "# " heading');
 const page = `---
 # Generated from MIGRATING.md by site/scripts/sync-docs.mjs. Edit that file, not this one.
 title: ${title}
-description: The rename to Mulling, and what changed in 1.0.
+description: The rename to PleasantHint from Mulling and thinking-loaders, and what changed in 1.0.
 ---
 ${body.replaceAll(`(${homepage}`, '(../../')}`;
 

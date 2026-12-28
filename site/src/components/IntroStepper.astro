@@ -1,8 +1,9 @@
 ---
-// One loader stepping through the AI states, for "Is Mulling right for you?": it shows the cross-fade the page
+// One loader stepping through the AI states, for "Is PleasantHint right for you?": it shows the cross-fade the page
 // describes, with what's on screen and what a screen reader hears side by side, as the home page's stage does,
 // in the same words. The demo itself is silent (decorative loaders), so it never talks over someone reading.
 // The controls come first, so after picking a state, the change is what a screen reader meets next.
+import Held from './Held.astro';
 import Loader from './Loader.astro';
 const SIZE = 56;
 const states = [
@@ -13,9 +14,10 @@ const states = [
   { id: 'error', label: 'Error', words: 'Couldn’t reach the sources. Try again' },
 ];
 ---
-<div class="not-content stepper site-card" data-stepper role="group" aria-label="Demo: one loader stepping through the states">
+<Held>
+<div class="stepper" data-stepper role="group" aria-label="Demo: one loader stepping through the states">
   <div class="bar">
-    <div class="site-seg" role="radiogroup" aria-label="AI state" data-group>
+    <div class="site-keys" role="radiogroup" aria-label="AI state" data-group>
       {states.map((s, i) => <button type="button" role="radio" data-state={s.id} data-words={s.words} aria-checked={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.label}</button>)}
     </div>
     <p class="note" data-note>Steps through on its own. Pick a state to stop on it.</p>
@@ -35,39 +37,38 @@ const states = [
   </div>
   <p class="caption">One loader for each working state, and a mark for each ending. Twelve loaders in all are on <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/guides/loaders/`}>Loaders and playground</a>.</p>
 </div>
+</Held>
 
 <style>
-  .stepper { margin-block: var(--site-space-24); overflow: hidden; }
-  .bar { display: flex; flex-direction: column; align-items: flex-start; gap: var(--site-space-8); padding: var(--site-space-12) var(--site-space-20); border-bottom: 1px solid var(--sl-color-hairline); background: var(--sl-color-gray-6); }
-  /* 32px overall, on the control scale. */
-  .site-seg button { box-sizing: border-box; display: inline-flex; align-items: center; height: calc(var(--site-control-md) - 6px); }
-  .note { margin: 0; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
-  .row { display: flex; align-items: center; gap: var(--site-space-24); padding: var(--site-space-20); }
-  .art { flex: none; display: grid; place-items: center; width: 5rem; height: 5rem; color: var(--sl-color-accent); }
-  .outputs { flex: 1; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--site-space-16); row-gap: var(--site-space-6); margin: 0; font-size: var(--sl-text-sm); line-height: 1.5; }
+  .bar { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; padding: 1.1rem 1.7rem 1rem; }
+  .note { margin: 0; font-size: 1rem; color: var(--gray); }
+  .row { display: flex; align-items: center; gap: 1.5rem; margin: 0 1.7rem; padding: 1.2rem 1.4rem; border: var(--line); border-radius: 16px; background: var(--pale); }
+  .art { flex: none; display: grid; place-items: center; width: 5rem; height: 5rem; }
+  .outputs { flex: 1; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 1rem; row-gap: .4rem; margin: 0; font-size: 1rem; line-height: 1.5; }
   .out { display: contents; }
-  dt { color: var(--sl-color-gray-3); }
-  dd { margin: 0; color: var(--sl-color-white); }
+  dt { font: 600 var(--label)/1.3 var(--display); color: var(--ink); }
+  dd { margin: 0; color: var(--text); }
   /* The real in-app pattern: a small loader beside its words. */
-  .seen { display: flex; align-items: center; gap: var(--site-space-8); }
-  .seen :global(mulling-status) { color: var(--sl-color-accent); flex: none; }
+  .seen { display: flex; align-items: center; gap: .5rem; }
+  .seen :global(pleasant-hint) { flex: none; }
   /* Room for the longest message: the words, then how they're spoken. The card never changes height. */
   .heard { min-height: 3em; }
-  .how { display: block; color: var(--sl-color-gray-3); }
-  .caption { margin: 0; padding: var(--site-space-12) var(--site-space-20); border-top: 1px solid var(--sl-color-hairline); font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
-  .caption a { color: var(--sl-color-accent-high); text-underline-offset: 3px; }
+  .how { display: block; color: var(--gray); }
+  .caption { margin: 0; padding: .9rem 1.7rem 1.4rem; font-size: 1rem; line-height: 1.5; color: var(--gray); }
+  .caption a { color: var(--ink); text-underline-offset: 4px; }
+  @media (max-width: 50rem) {
+    .bar, .caption { padding-inline: 1rem; }
+    .row { margin-inline: 1rem; }
+  }
   @media (max-width: 30rem) {
-    .row { align-items: flex-start; gap: var(--site-space-16); padding: var(--site-space-16); }
+    .row { align-items: flex-start; gap: 1rem; padding: 1rem; }
     .art { width: 3.5rem; height: 3.5rem; }
     .outputs { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-    dt { font-size: var(--sl-text-2xs); }
     /* Two lines reserved here too: the error's words wrap on a narrow card. */
-    .seen { align-items: flex-start; min-height: 3em; margin-bottom: var(--site-space-8); }
-    .seen :global(mulling-status) { margin-top: 3px; }
+    .seen { align-items: flex-start; min-height: 3em; margin-bottom: .5rem; }
+    .seen :global(pleasant-hint) { margin-top: 5px; }
     /* On a narrow card the error's words take two lines, plus one for how they're spoken. */
     .heard { min-height: 4.5em; }
-    .site-seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; box-sizing: border-box; }
-    .site-seg button { justify-content: center; height: var(--site-control-lg); padding: 0 var(--site-space-4); font-size: var(--sl-text-2xs); }
   }
 </style>
 
@@ -77,7 +78,7 @@ const states = [
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-stepper]')) {
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-state]')];
-    const loaders = root.querySelectorAll('mulling-status');
+    const loaders = root.querySelectorAll('pleasant-hint');
     const seen = root.querySelector('[data-seen]')!;
     const heard = root.querySelector('[data-heard]')!;
     const how = root.querySelector('[data-how]')!;

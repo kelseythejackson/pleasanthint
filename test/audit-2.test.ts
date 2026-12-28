@@ -7,14 +7,14 @@ import { resetAnnouncer } from '../src/announcer';
 import { coil } from '../src/loaders/coil';
 import { orbit } from '../src/loaders/orbit';
 import { calmCss, coreCss, resetStyles } from '../src/styles';
-import { Mulling as VueLoader } from '../src/vue';
+import { PleasantHint as VueLoader } from '../src/vue';
 
 // Regression tests for the second round of audit findings. Each one failed before its fix.
 
 defineElement();
 
 const box = () => document.body.appendChild(document.createElement('div'));
-const docTag = () => document.head.querySelector<HTMLStyleElement>('style[data-mulling]');
+const docTag = () => document.head.querySelector<HTMLStyleElement>('style[data-pleasanthint]');
 
 beforeEach(() => resetStyles());
 afterEach(() => {
@@ -39,8 +39,8 @@ describe('1. strict Content Security Policy', () => {
     expect(docTag()!.nonce).toBe('n1');
   });
 
-  it('reads the nonce from <mulling-status nonce>', () => {
-    const el = document.createElement('mulling-status');
+  it('reads the nonce from <pleasant-hint nonce>', () => {
+    const el = document.createElement('pleasant-hint');
     el.setAttribute('nonce', 'from-element');
     document.body.appendChild(el);
     docTag()?.remove();
@@ -58,33 +58,33 @@ describe('1. strict Content Security Policy', () => {
   });
 });
 
-describe('2. moving <mulling-status> keeps it', () => {
+describe('2. moving <pleasant-hint> keeps it', () => {
   it('keeps the same rendered loader when moved, and does not announce again', async () => {
     vi.useFakeTimers();
     const a = box();
     const b = box();
-    const el = document.createElement('mulling-status');
+    const el = document.createElement('pleasant-hint');
     el.setAttribute('state', 'thinking');
     a.appendChild(el);
-    const before = el.shadowRoot!.querySelector('.mulling-host');
+    const before = el.shadowRoot!.querySelector('.pleasanthint-host');
     vi.advanceTimersByTime(400);
-    const region = document.querySelector('[data-mulling-announcer]')!;
+    const region = document.querySelector('[data-pleasanthint-announcer]')!;
     region.textContent = '';
 
     b.appendChild(el); // a keyed list reorder does exactly this
     await Promise.resolve();
     vi.advanceTimersByTime(400);
-    expect(el.shadowRoot!.querySelector('.mulling-host')).toBe(before);
+    expect(el.shadowRoot!.querySelector('.pleasanthint-host')).toBe(before);
     expect(region.textContent).toBe('');
   });
 
   it('still cleans up when removed for good', async () => {
-    const el = document.createElement('mulling-status');
+    const el = document.createElement('pleasant-hint');
     box().appendChild(el);
     el.remove();
     await Promise.resolve();
     await Promise.resolve();
-    expect(el.shadowRoot!.querySelector('.mulling-host')).toBeNull();
+    expect(el.shadowRoot!.querySelector('.pleasanthint-host')).toBeNull();
   });
 });
 
@@ -94,7 +94,7 @@ describe('3. styles that were removed come back', () => {
     docTag()!.remove();
     mount(box(), { type: 'breath' });
     expect(docTag()).not.toBeNull();
-    expect(docTag()!.textContent).toContain('.mulling-orbit');
+    expect(docTag()!.textContent).toContain('.pleasanthint-orbit');
   });
 
   it('re-adopts the shared sheet when a shadow root’s sheets were reset', () => {
@@ -109,7 +109,7 @@ describe('3. styles that were removed come back', () => {
 
 describe('4. reduced motion keeps enough contrast', () => {
   const minOpacity = () => {
-    const frames = calmCss.match(/@keyframes mulling-calm\{([^}]*\}[^}]*)\}/)![1];
+    const frames = calmCss.match(/@keyframes pleasanthint-calm\{([^}]*\}[^}]*)\}/)![1];
     return Math.min(...[...frames.matchAll(/opacity:([\d.]+)/g)].map((m) => Number(m[1])));
   };
 
@@ -130,7 +130,7 @@ describe('4. reduced motion keeps enough contrast', () => {
     vi.advanceTimersByTime(400);
     handle.update({ state: 'error' });
     vi.advanceTimersByTime(400);
-    const urgent = document.querySelector('[data-mulling-announcer][aria-live="assertive"]');
+    const urgent = document.querySelector('[data-pleasanthint-announcer][aria-live="assertive"]');
     expect(urgent?.textContent).toBe('Something went wrong');
   });
 
@@ -138,7 +138,7 @@ describe('4. reduced motion keeps enough contrast', () => {
     vi.useFakeTimers();
     mount(box(), { state: 'done' });
     vi.advanceTimersByTime(400);
-    const polite = document.querySelector('[data-mulling-announcer][aria-live="polite"]');
+    const polite = document.querySelector('[data-pleasanthint-announcer][aria-live="polite"]');
     expect(polite?.textContent).toBe('Done');
   });
 });
@@ -165,7 +165,7 @@ describe('5. paths that had no tests', () => {
       contrastVar: '--eyed-eye',
     });
     const light = mount(box(), { type: 'eyed', color: '#ffffff' });
-    const eye = () => light.element.querySelector<HTMLElement>('.mulling-wrap')!.style.getPropertyValue('--eyed-eye');
+    const eye = () => light.element.querySelector<HTMLElement>('.pleasanthint-wrap')!.style.getPropertyValue('--eyed-eye');
     const onLight = eye();
     light.update({ color: '#000000' });
     expect(onLight).not.toBe('');
@@ -193,7 +193,7 @@ describe('runner-up: labels and states merge in update()', () => {
     const el = box();
     const handle = mount(el, { state: 'writing', states: { writing: 'coil' } });
     handle.update({ states: { searching: 'pond' } });
-    expect(el.querySelector('.mulling-layer:not(.mulling-out) canvas')).not.toBeNull(); // still coil (canvas), not tide
+    expect(el.querySelector('.pleasanthint-layer:not(.pleasanthint-out) canvas')).not.toBeNull(); // still coil (canvas), not tide
   });
 
   it('a key set to undefined goes back to its default; labels: undefined resets them all', () => {
@@ -206,13 +206,13 @@ describe('runner-up: labels and states merge in update()', () => {
     expect(label(handle)).toBe('Done');
   });
 
-  it('<mulling-status> still drops a label when its attribute is removed', () => {
-    const el = document.createElement('mulling-status');
+  it('<pleasant-hint> still drops a label when its attribute is removed', () => {
+    const el = document.createElement('pleasant-hint');
     el.setAttribute('state', 'thinking');
     el.setAttribute('label-thinking', 'Reading');
     document.body.appendChild(el);
     el.removeAttribute('label-thinking');
-    expect(el.shadowRoot!.querySelector('.mulling-host')!.getAttribute('aria-label')).toBe('Thinking');
+    expect(el.shadowRoot!.querySelector('.pleasanthint-host')!.getAttribute('aria-label')).toBe('Thinking');
   });
 
   it('the Vue component still drops a label when it’s removed from the prop', async () => {
@@ -223,7 +223,7 @@ describe('runner-up: labels and states merge in update()', () => {
     app.mount(root);
     props.labels = {};
     await nextTick();
-    expect(root.querySelector('.mulling-host')!.getAttribute('aria-label')).toBe('Thinking');
+    expect(root.querySelector('.pleasanthint-host')!.getAttribute('aria-label')).toBe('Thinking');
     app.unmount();
   });
 });

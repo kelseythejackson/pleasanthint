@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: the gig poster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@600&family=Sofia+Sans+Condensed:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="story.css">
+<style>
+/* A two-color gig poster: cut paper, halftone dots and print specks. Each object around the robot belongs to one state,
+   and it moves when the example chat reaches that state. */
+:root{--mono:"Sometype Mono",monospace;--k:#1b1918;--w:#f2ede1;--ink:#1b1918;--card:#f2ede1;--soft:#dcd5c4;--on:#1b1918;--onink:#f2ede1;--face:#1b1918;--faceink:#f2ede1;--codebg:#f2ede1;--codeink:#1b1918;--rule:#1b1918;--bd:5px solid #1b1918;--sw:#4a4541}
+body{background:var(--k);color:var(--w);font:600 22px/1.35 "Sofia Sans Condensed",sans-serif;position:relative}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);z-index:9}
+:focus-visible{outline:4px solid var(--w);outline-offset:4px}.demo :focus-visible,.end :focus-visible,.types :focus-visible,.cmd :focus-visible,.code :focus-visible{outline-color:#4a4541;outline-offset:-5px}
+h1,h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+h1{font-size:min(calc(8.05*var(--vw)),14.6svh);line-height:.86}h2{font-size:clamp(48px,calc(6.6*var(--vw)),104px);line-height:.86}h3{font-weight:800;font-size:31px;line-height:1.05}
+header{font:800 23px/1 "Sofia Sans Condensed",sans-serif}.brand{font-weight:900;font-size:36px}
+.hero{padding:2px var(--gut) 0!important}
+.stage{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:26px clamp(24px,calc(3.4*var(--vw)),54px);margin-top:16px}
+.art{position:relative;grid-row:1/3;border-block:5px solid var(--w)}.copy{grid-column:2}
+.copy .cmd{border-color:var(--w)}.copy .btn{background:var(--w);color:var(--k)}.copy .btn:hover{background:#fff}
+.lead{font-size:24px;line-height:1.28}.btn,.cmd{font-size:24px;font-weight:800}
+.art{height:max(540px,calc(min(100svh,960px) - calc(13.9*var(--vw)) - 104px))}.art svg{display:block;width:100%;height:100%}
+.art .on{position:absolute;left:0;top:0;color:var(--w);width:0;height:0}.art .on quiet-cue{position:absolute;translate:-50% -50%}
+.demo{align-self:end}.demo,table,.code{position:relative;z-index:10}.chat{min-height:240px;padding-block:18px 12px}.ctl{padding-block:8px 16px}.now b{font-weight:800;font-size:27px}.me{font-weight:700}
+.ctl{background:var(--dots) var(--w)}.ctl p,#play{background:var(--w);justify-self:start;padding:0 8px;margin-left:-8px}
+.zing{visibility:hidden}[data-o].live .zing{visibility:visible}
+.wob{transform-box:fill-box;transform-origin:50% 60%}.live .wob{animation:wob .9s steps(1) infinite}
+@keyframes wob{0%{rotate:0deg}25%{rotate:-2.5deg}50%{rotate:1deg}75%{rotate:3deg}}
+@media(prefers-reduced-motion:reduce){.live .wob{animation:none}}.paused .live .wob{animation-play-state:paused}
+.how>ol>li{border-color:var(--w)}.how>ol{border-color:var(--w)}
+.keys button{font-weight:800}.how .keys [aria-checked=true]{outline:4px solid var(--w);outline-offset:-4px;background:var(--k)!important}
+.types [aria-checked=true]{outline:5px solid var(--w)}.types [aria-checked=true] .face{background:var(--w);color:var(--k)}
+.types button{font-size:26px;font-weight:900;text-transform:uppercase}
+.pic{height:clamp(200px,calc(21*var(--vw)),310px);display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:22px;border:5px solid var(--w)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}.pic quiet-cue{position:relative;color:var(--w)}
+.fit li{border-color:var(--w)}
+.end{margin:clamp(76px,calc(8.5*var(--vw)),130px) var(--gut) 90px;background:var(--w);color:var(--k);padding:46px clamp(36px,calc(5*var(--vw)),76px) 40px!important;--r:16px;-webkit-mask:radial-gradient(circle var(--r) at 0 50%,#0000 98%,#000) 0 0/51% 48px repeat-y,radial-gradient(circle var(--r) at 100% 50%,#0000 98%,#000) 100% 0/51% 48px repeat-y;mask:radial-gradient(circle var(--r) at 0 50%,#0000 98%,#000) 0 0/51% 48px repeat-y,radial-gradient(circle var(--r) at 100% 50%,#0000 98%,#000) 100% 0/51% 48px repeat-y}
+.end .btn:hover{background:#4a4541}
+@media(min-width:901px){.end .links{grid-template-columns:auto auto;justify-content:start;column-gap:50px}}
+@media(max-width:900px){h1{font-size:calc(13.6*var(--vw))}h1 br{display:none}header{font-size:20px}.brand{font-size:29px}.stage{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:16px}.art{grid-row:auto;order:3;height:auto;aspect-ratio:8/7.4}.copy{grid-column:auto}.lead{font-size:22px}.types button{font-size:22px}}
+</style>
+</head>
+<body id="top">
+<header></header>
+<main>
+<section class="hero">
+  <h1>Loading animations that<br> show what your AI is doing</h1>
+  <div class="stage"><div class="art"><svg id="art" viewBox="0 0 800 740" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="on"><quiet-cue id="face" state="thinking" size="180" decorative></quiet-cue></div></div>
+  <div class="copy"></div><div class="demo"></div></div>
+</section>
+</main>
+<script src="quietcue.umd.js"></script><script src="story.js"></script><script src="shared.js"></script><script src="kit.js"></script>
+<script>{
+const $ = (s) => document.querySelector(s), K = '#1b1918', W = '#f2ede1';
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, R = (a, b) => a + rnd() * (b - a);
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+// Print textures. Each is a small tile, used in the drawing and behind the cards.
+const tile = (n, inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}">${inner}</svg>`, uri = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const DOT = `<circle cx="2" cy="2" r="1.35" fill="${K}"/><circle cx="6" cy="6" r="1.35" fill="${K}"/>`;
+const TICK = many(46, () => `<path d="M${R(3, 67)} ${R(3, 67)}l${R(-6, 6)} ${R(-6, 6)}" stroke="${K}" stroke-width="${R(1.6, 2.6)}" stroke-linecap="round"/>`);
+const BLOB = many(24, () => { const x = R(8, 82), y = R(8, 82), a = R(0, 360); return `<path transform="translate(${x} ${y}) rotate(${a})" d="M-7 0q7-${R(3, 8)} 14 0q-7 ${R(-1, 3)}-14 0" fill="${K}"/>`; });
+document.body.style.setProperty('--dots', uri(tile(8, DOT))); document.body.style.setProperty('--ticks', uri(tile(70, TICK)));
+document.body.style.setProperty('--grain', uri(tile(420, many(150, () => `<circle cx="${R(0, 420)}" cy="${R(0, 420)}" r="${R(.3, 1.05)}" fill="${K}"/>`) + many(230, () => `<circle cx="${R(0, 420)}" cy="${R(0, 420)}" r="${R(.25, .85)}" fill="${W}" opacity=".6"/>`))));
+const pat = (id, n, inner, bg = W) => `<pattern id="${id}" width="${n}" height="${n}" patternUnits="userSpaceOnUse"><rect width="${n}" height="${n}" fill="${bg}"/>${inner}</pattern>`;
+const DEFS = `<defs>${pat('dot', 8, DOT)}${pat('tick', 70, TICK)}${pat('blob', 90, BLOB)}${pat('grid', 26, `<path d="M0 0H26M0 0V26" stroke="${W}" stroke-width="4.4"/>`, 'none')}${pat('gridk', 24, `<path d="M0 0H24M0 0V24" stroke="${K}" stroke-width="4"/>`)}${pat('chk', 44, `<path d="M0 0h22v22H0zM22 22h22v22H22z" fill="${W}"/>`, 'none')}</defs>`;
+const st = (w = 5) => `stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const f = (d, fill = W, w) => `<path d="${d}" fill="${fill === 'dot' || fill === 'tick' || fill === 'blob' || fill === 'gridk' ? `url(#${fill})` : fill}" ${st(w)}/>`;
+const line = (d, w = 5) => `<path d="${d}" fill="none" ${st(w)}/>`;
+const zing = (r1, r2, n = 14, cy = 0) => `<g class="zing" stroke="${W}" stroke-width="9" stroke-linecap="round">${many(n, (i) => { const a = i / n * 2 * Math.PI + .2, c = Math.cos(a), s = Math.sin(a); return `<path d="M${c * r1} ${s * r1 + cy}L${c * r2} ${s * r2 + cy}"/>`; })}</g>`;
+
+// The robot: a box seen from above and to its left. P turns width, height and depth into a point on the paper.
+const SK = .13, P = (x, y, z = 0) => [x - .5 * z, y + SK * x - .34 * z].map((n) => n.toFixed(1)).join(' ');
+const quad = (...p) => 'M' + p.map((a) => P(...a)).join('L') + 'Z';
+const rq = (x, y, w, h, r, z = 0) => `M${P(x + r, y, z)}L${P(x + w - r, y, z)}Q${P(x + w, y, z)} ${P(x + w, y + r, z)}L${P(x + w, y + h - r, z)}Q${P(x + w, y + h, z)} ${P(x + w - r, y + h, z)}L${P(x + r, y + h, z)}Q${P(x, y + h, z)} ${P(x, y + h - r, z)}L${P(x, y + r, z)}Q${P(x, y, z)} ${P(x + r, y, z)}Z`;
+const ROBOT = `
+ <g transform="translate(-10 330)">
+  ${f('M-250 330V214C-250 116-190 70-70 62H120C240 70 304 126 304 230V330Z')}
+  ${f('M-250 330V214C-250 116-190 70-70 62C-130 110-140 200-128 330Z', 'tick')}
+  ${line('M200 78C226 120 232 220 226 330')}
+  <ellipse cx="30" cy="66" rx="112" ry="30" fill="${K}"/>${many(4, (i) => `<ellipse cx="30" cy="${48 - i * 21}" rx="${88 - i * 3}" ry="21" fill="${i % 2 ? 'url(#dot)' : W}" ${st()}/>`)}
+  ${f('M-60 156H156V262H-60Z')}${many(9, (i) => line(`M${-40 + i * 13} 176V242`, 5))}<circle cx="104" cy="209" r="28" fill="${W}" ${st()}/>${line('M104 209L120 190', 6)}
+  <circle cx="-184" cy="196" r="18" fill="${K}"/><circle cx="262" cy="196" r="14" fill="${K}"/><circle cx="262" cy="246" r="14" fill="${K}"/>
+ </g>
+ <g transform="translate(-170 -34)">
+  <path d="M${P(66, 0, 70)}c-18-26 26-28 6-54s26-26 8-54 22-24 10-48" fill="none" stroke="${W}" stroke-width="9" stroke-linecap="round"/>
+  <g transform="translate(66 -190)"><circle r="26" fill="${W}"/><circle r="26" fill="url(#dot)" clip-path="inset(0 0 0 50%)"/></g>
+  ${f(rq(388, 70, 34, 150, 14, 80), 'dot')}
+  ${f(quad([0, 0], [380, 0], [380, 0, 170], [0, 0, 170]))}${f(quad([0, 0], [0, 270], [0, 270, 170], [0, 0, 170]), 'dot')}
+  ${f(quad([150, 0, 40], [330, 0, 40], [330, 0, 130], [150, 0, 130]), K)}${many(6, (i) => `<path d="M${P(172 + i * 28, 0, 56)}L${P(172 + i * 28, 0, 114)}" stroke="${W}" stroke-width="6" stroke-linecap="round"/>`)}
+  <ellipse cx="${-44}" cy="${108}" rx="30" ry="56" fill="${W}" ${st()}/><ellipse cx="-52" cy="106" rx="18" ry="36" fill="${K}"/>
+  ${f(rq(0, 0, 380, 270, 18))}${f(rq(26, 24, 328, 196, 46), K)}
+  <path d="M${P(52, 86)}Q${P(54, 52)} ${P(88, 50)}" stroke="${W}" stroke-width="8" fill="none" stroke-linecap="round"/>
+  ${line(`M${P(120, 244)}L${P(180, 244)}M${P(200, 244)}L${P(260, 244)}`, 8)}<circle cx="334" cy="288" r="8" fill="${K}"/><circle cx="46" cy="250" r="8" fill="${K}"/>
+ </g>`;
+
+const O = {
+  thinking: `${zing(160, 205, 16, -36)}<g class="wob"><path d="M0-250V-170" stroke="${W}" stroke-width="10"/>${f('M-30-172H30L38-104H-38Z', 'tick')}${line('M-34-150H34M-36-128H36')}
+   ${f('M-38-104C-52-60-104-40-104 26A104 104 0 0 0 104 26C104-40 52-60 38-104Z')}<path d="M38-104C52-60 104-40 104 26A104 104 0 0 1 0 130C70 90 74 10 38-104Z" fill="url(#dot)" ${st()}/>${line('M-14-100V-20L-40 24-14 8 0 40 14 8 40 24 14-20V-100', 6)}</g>`,
+  searching: `<g transform="rotate(24)"><path d="M88-60L390-190V190L88 60Z" fill="url(#grid)" stroke="${W}" stroke-width="5" stroke-linejoin="round"/><circle class="zing" cx="300" cy="0" r="58" fill="${W}"/><circle class="zing" cx="300" cy="0" r="26" fill="${K}"/>
+   <g class="wob">${f('M-230-38H4L60-76H88V76H60L4 38H-230Q-252 0-230-38Z')}${f('M-230 4H4L60 20H88V76H60L4 38H-230Q-240 24-240 4Z', 'dot')}${line('M4-38V38M60-76V76M-196-38V38')}${f('M-120-52h58v24h-58Z', K)}<ellipse cx="88" cy="0" rx="18" ry="76" fill="${W}" ${st()}/></g></g>`,
+  writing: `${zing(214, 256, 18, -10)}<g class="wob">${f('M-112-36V-206Q-112-226-92-226H92Q118-226 112-200V-36Z')}<g class="type" stroke="${K}" stroke-width="8" stroke-linecap="round"><path d="M-80-184H72"/><path d="M-80-156H54"/><path d="M-80-128H76"/><path d="M-80-100H20"/></g>
+   ${f('M-176-66H176V-26H-176Z', 'tick')}${f('M-206-78h30v64h-30ZM176-78h30v64h-30Z', K)}${f('M-160-26H160L198 82H-198Z')}${f('M-198 82H198V122H-198Z', 'dot')}${many(3, (r) => many(9, (i) => `<ellipse cx="${(-132 + i * 33) * (1 + r * .09)}" cy="${-4 + r * 26}" rx="11.5" ry="9" fill="${W}" ${st(4.5)}/>`))}</g>`,
+  done: `${zing(150, 196, 9, 0).replace('<g class="zing"', '<g class="zing" transform="rotate(-90) scale(1 1)"')}<g class="wob"><rect x="-13" y="-118" width="26" height="30" rx="6" fill="${W}" ${st()}/>${f('M-122 34C-122-52-70-94 0-94S122-52 122 34Z')}${f('M40-88C96-72 122-28 122 34H56C74-4 72-50 40-88Z', 'dot')}<path d="M-92 10C-88-26-68-50-40-60" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>${f('M-146 34H146V64H-146Z', K)}<path d="M-138 40H138V62H-138Z" fill="url(#tick)"/></g>`,
+  error: `<path class="zing" d="M0-128 18-54 78-104 52-34 128-46 66 6 126 48 50 44 66 118 10 62-28 128-34 56-104 86-62 22-130 2-58-20-98-84-30-52Z" fill="${W}" transform="translate(-34 0)"/>
+   <path d="M130 40c70 20 40 90-20 80s-60 60-120 50-60 40-130 34" fill="none" stroke="${W}" stroke-width="12" stroke-linecap="round"/>
+   <g class="wob" transform="rotate(-18)">${f('M36-44H120Q152-44 152-10V14Q152 48 120 48H36Z')}${f('M36 14H152Q152 48 120 48H36Z', 'tick')}${f('M-26-30H36V-12H-26ZM-26 14H36V32H-26Z', K)}<path d="M-20-21H30M-20 23H30" stroke="${W}" stroke-width="7"/></g>
+   <g transform="translate(-150 -46) rotate(-18)">${f('M-62-62H62V62H-62Z')}${f('M-62-62H62V62H-62Z', 'dot')}${f('M-42-42H42V42H-42Z')}<circle cx="0" cy="-16" r="8" fill="${K}"/><circle cx="0" cy="16" r="8" fill="${K}"/></g>`,
+};
+const shard = (x, y, d, fill = W) => `<path transform="translate(${x} ${y})" d="${d}" fill="${fill}"/>`;
+const arcs = many(4, (i) => `<path d="M${-60 - i * 62} 0A${60 + i * 62} ${60 + i * 62} 0 0 1 ${60 + i * 62} 0" fill="none" stroke="${W}" stroke-width="24"/>`);
+const cloud = 'M-150 40c-60 0-70-70-16-84 0-60 80-76 104-30 30-50 116-34 112 26 60-10 84 70 30 88Z';
+
+// Where each cut-out sits: x, y, scale.
+const LAY = { robot: [416, 206, .94], thinking: [122, 256, .86], searching: [560, 72, .74], writing: [150, 634, .78], done: [672, 684, .76], error: [672, 496, .62] };
+const BACK = `<circle cx="410" cy="350" r="300" fill="url(#grid)"/><g transform="translate(700 740)">${arcs}</g><rect x="0" y="476" width="264" height="264" fill="url(#chk)"/><path transform="translate(170 420) scale(.9)" d="${cloud}" fill="url(#blob)"/>
+ ${shard(250, 40, 'M0 0 90 26 34 92Z')}${shard(16, 40, 'M0 40 40 0V70Z')}${shard(640, 330, 'M0 0 60 18 10 60Z')}${shard(738, 420, 'M0 60 44 0 60 74Z')}`;
+const art = $('#art'), on = $('.art .on'), face = $('#face');
+const at = (n, s) => `<g transform="translate(${LAY[n][0]} ${LAY[n][1]}) scale(${LAY[n][2]})">${s}</g>`;
+art.innerHTML = DEFS + BACK + at('robot', ROBOT) + STATES.map((s) => at(s, `<g data-o="${s}">${O[s]}</g>`)).join('');
+const lay = () => { // keeps the live loader in the middle of the robot's screen
+  const b = $('.art'), w = b.clientWidth, h = b.clientHeight, u = Math.max(w / 800, h / 740), [x, y, s] = LAY.robot, z = u * s;
+  on.style.transform = `translate(${w / 2 + (x - 400) * u + 20 * z}px,${h / 2 + (y - 370) * u + (-34 + 122 + 190 * SK) * z}px) matrix(1,${SK},0,1,0,0)`;
+  face.setAttribute('size', Math.round(165 * z));
+};
+const mot = $('.mot'), snd = $('.snd');
+mot.insertAdjacentHTML('afterbegin', `<div class="pic"><svg viewBox="0 0 600 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="310" fill="url(#blob)"/><circle cx="300" cy="155" r="124" fill="${K}"/></svg></div>`);
+mot.querySelector('.pic').append($('#calm')); $('#calm').setAttribute('size', 150);
+snd.insertAdjacentHTML('afterbegin', `<div class="pic"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="340" fill="url(#grid)"/><g transform="translate(270 170)">${f('M-120-46H-50L70-130V130L-50 46H-120Z')}${f('M-120 6H-50L70 40V130L-50 46H-120Z', 'dot')}${line('M-50-46V46')}<path d="M116-60Q146 0 116 60" fill="none" stroke="${K}" stroke-width="42" stroke-linecap="round"/><path d="M116-60Q146 0 116 60" fill="none" stroke="${W}" stroke-width="22" stroke-linecap="round"/></g></svg></div>`);
+new ResizeObserver(lay).observe($('.art')); lay();
+startStory((s) => { face.setAttribute('state', s); for (const g of art.querySelectorAll('[data-o]')) g.classList.toggle('live', g.dataset.o === s); });
+}</script>
+</body></html>

@@ -1,6 +1,6 @@
 # README comparison GIF
 
-A generic spinner next to Mulling, through the same 10-second answer. It loops every 12.5 seconds: 10 seconds of answer, then a pause on the finished one.
+A generic spinner next to PleasantHint, through the same 10-second answer. It loops every 12.5 seconds: 10 seconds of answer, then a pause on the finished one.
 
 ## Record it
 
@@ -18,8 +18,8 @@ To show the right one in each GitHub theme:
 
 ```html
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kelseythejackson/mulling/main/.github/readme-comparison-light.gif">
-  <img src="https://raw.githubusercontent.com/kelseythejackson/mulling/main/.github/readme-comparison.gif" width="960" alt="A generic spinner and Mulling answer the same question in 10 seconds. The spinner gives no sign of progress; Mulling shows thinking, then searching, then writing, then a check mark.">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kelseythejackson/pleasanthint/main/.github/readme-comparison-light.gif">
+  <img src="https://raw.githubusercontent.com/kelseythejackson/pleasanthint/main/.github/readme-comparison.gif" width="960" alt="A generic spinner and PleasantHint answer the same question in 10 seconds. The spinner gives no sign of progress; PleasantHint shows thinking, then searching, then writing, then a check mark.">
 </picture>
 ```
 

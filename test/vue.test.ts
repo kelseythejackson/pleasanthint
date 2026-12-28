@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { createApp, h, nextTick, reactive, ref, type App } from 'vue';
-import { Mulling } from '../src/vue';
+import { PleasantHint } from '../src/vue';
 
 let app: App | null = null;
 
@@ -10,22 +10,22 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-/** Mounts <Mulling v-bind="props" /> with reactive props, and returns the container and a template ref. */
+/** Mounts <PleasantHint v-bind="props" /> with reactive props, and returns the container and a template ref. */
 function render(initial: Record<string, unknown>) {
   const props = reactive({ ...initial });
-  const loaderRef = ref<InstanceType<typeof Mulling> | null>(null);
+  const loaderRef = ref<InstanceType<typeof PleasantHint> | null>(null);
   const container = document.createElement('div');
   document.body.appendChild(container);
-  app = createApp({ render: () => h(Mulling, { ...props, ref: loaderRef }) });
+  app = createApp({ render: () => h(PleasantHint, { ...props, ref: loaderRef }) });
   app.mount(container);
-  return { container, props, loaderRef, host: () => container.querySelector('.mulling-host') as HTMLElement | null };
+  return { container, props, loaderRef, host: () => container.querySelector('.pleasanthint-host') as HTMLElement | null };
 }
 
-describe('<Mulling> (Vue)', () => {
+describe('<PleasantHint> (Vue)', () => {
   it('mounts a loader', () => {
     const { container, host } = render({ type: 'orbit', label: 'Thinking' });
     expect(host()!.getAttribute('aria-label')).toBe('Thinking');
-    expect(container.querySelector('.mulling-orbit')).not.toBeNull();
+    expect(container.querySelector('.pleasanthint-orbit')).not.toBeNull();
   });
 
   it('follows prop changes, including state', async () => {
@@ -34,14 +34,14 @@ describe('<Mulling> (Vue)', () => {
     props.size = 32;
     await nextTick();
     expect(host()!.getAttribute('aria-label')).toBe('Writing');
-    expect(host()!.style.getPropertyValue('--mulling-size')).toBe('32px');
+    expect(host()!.style.getPropertyValue('--pleasanthint-size')).toBe('32px');
   });
 
   it('leaves absent options at the library defaults (reducedMotion is not cast to false)', async () => {
     const { host, loaderRef } = render({ type: 'breath' });
     await nextTick();
     expect(host()!.getAttribute('aria-label')).toBe('Loading');
-    expect(host()!.style.getPropertyValue('--mulling-size')).toBe('20px');
+    expect(host()!.style.getPropertyValue('--pleasanthint-size')).toBe('20px');
     // Vue casts an absent Boolean prop to false, which would mean "always animate" and ignore the user's setting.
     expect((loaderRef.value as unknown as { $props: Record<string, unknown> }).$props.reducedMotion).toBeUndefined();
   });
@@ -62,7 +62,7 @@ describe('<Mulling> (Vue)', () => {
     expect(container.querySelector('canvas')).not.toBeNull();
     app!.unmount();
     app = null;
-    expect(container.querySelector('.mulling-host')).toBeNull();
+    expect(container.querySelector('.pleasanthint-host')).toBeNull();
   });
 
   it('exposes update and the element through a template ref', async () => {
@@ -82,7 +82,7 @@ describe('<Mulling> (Vue)', () => {
   });
 });
 
-describe('<Mulling> (Vue): pass-through attributes', () => {
+describe('<PleasantHint> (Vue): pass-through attributes', () => {
   it('puts data-* on its wrapper and aria-* on the labeled loader element', () => {
     const { container, host } = render({ state: 'thinking', 'data-testid': 'loader', 'aria-describedby': 'help' });
     expect(container.querySelector('[data-testid="loader"]')).not.toBeNull();

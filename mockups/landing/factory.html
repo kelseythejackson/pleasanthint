@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: the face factory</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Jersey+25&display=swap">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="story.css">
+<style>
+/* A pixel-art factory at night. Blank robots ride in on the left, the big machine gives them a face, and they ride out
+   on the right. The machine follows the example chat, and its screen is the real loader. */
+:root{--n:#160b33;--d:#2b1660;--m:#53289e;--v:#8d4fe0;--c:#ff5c7c;--p:#ffa56e;--l:#ffe6c2;--ink:#160b33;--card:#ffe6c2;--soft:#ffd09c;--on:#53289e;--onink:#fff;--face:#160b33;--codebg:#160b33;--codeink:#ffe6c2;--rule:#d79a78;--win:#ffc08a;--sw:#53289e;--bd:4px solid #160b33;--mono:"Jersey 25",monospace;--monosm:22px}
+body{background:var(--n);color:var(--l);font:400 20px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+:focus-visible{outline:4px solid #fff;outline-offset:4px}.demo :focus-visible,.types :focus-visible,.cmd :focus-visible,.how :focus-visible{outline-color:var(--on);outline-offset:-6px}.how .code :focus-visible,.pick .code :focus-visible,.keys [aria-checked=true]:focus-visible,.types [aria-checked=true]:focus-visible{outline-color:#fff}
+h1,h2,h3,.brand,.btn,.cmd,.keys button,.code code,.types b,.now b,.said,#ask{font-family:"Jersey 25","Courier New",monospace;font-weight:400}
+canvas{image-rendering:pixelated;display:block}
+h1{font-size:clamp(52px,calc(6.9*var(--vw)),118px);line-height:.8;color:#fff;text-shadow:0 .045em 0 var(--c)}
+h2{font-size:clamp(50px,calc(5.9*var(--vw)),96px);line-height:.82;color:#fff;text-shadow:0 .05em 0 var(--c)}h3{font-size:36px;line-height:1}
+header{font-weight:600}.brand{font-size:36px;color:#fff}
+.hero{padding:0!important;min-height:max(calc(min(100svh,960px) - 34px),866px);display:flex;flex-direction:column;overflow:clip}
+#scene{position:absolute;left:0;top:-68px}
+.on{position:absolute;left:0;top:-68px;width:0;height:0;color:#fff}.on quiet-cue{position:absolute;translate:-50% -50%}
+.top{position:relative;text-align:center;padding:4px var(--gut) 0;display:grid;justify-items:center;gap:16px}
+.copy{display:grid;justify-items:center}.copy .go{justify-content:center;margin-top:16px}.lead{max-width:41em;text-wrap:balance}
+.demo{width:min(calc(43*var(--vw)),620px);margin:auto calc(var(--gut) + 6px) 172px auto;box-shadow:0 0 0 4px var(--v)}
+.chat{min-height:217px;padding-block:16px 8px;gap:8px}.ctl{padding-block:6px 16px;background:var(--p)}#ask,.now b{font-size:29px;line-height:1.1}.keys button{font-size:27px;padding-bottom:3px}.me{font-weight:600}
+.btn,.cmd{font-size:30px}.btn{background:var(--c);color:var(--n);box-shadow:inset 0 -6px 0 #b9345c}.btn:hover{background:#ff8198}.btn:active{box-shadow:inset 0 6px 0 #b9345c}
+.why{background:var(--c);color:var(--n);padding-bottom:clamp(76px,calc(8.5*var(--vw)),130px)!important}.why h2{color:var(--n);text-shadow:none}
+.how{background:var(--d);padding-bottom:clamp(76px,calc(8.5*var(--vw)),130px)!important}.how>ol,.how>ol>li{border-color:var(--m)}.code pre,.code code{font-weight:400;font-size:27px;line-height:1.15}.code button{font-weight:600}
+.pick{background:var(--d);padding-top:0!important;padding-bottom:clamp(76px,calc(8.5*var(--vw)),130px)!important}.how .keys [aria-checked=true]{background:var(--c)!important;color:var(--n)}
+.types{row-gap:40px}.types button{background:none;border:0;padding:10px 0 0;gap:0;color:var(--n)}.types button:hover,.types [aria-checked=true]{background:none!important}.grp>div{gap:0}
+.types .face{position:relative;aspect-ratio:42/36;width:min(148px,100%);background:none;border-radius:0}.types canvas{width:100%;height:100%}.types .face quiet-cue{position:absolute;left:50%;top:57%;translate:-50% -50%;color:#fff}
+.types b{font-size:30px;line-height:1;width:100%;text-align:center;background:var(--p);padding:7px 0 9px;border-bottom:8px solid #b4506a}.types [aria-checked=true] b{background:#fff;color:var(--n)}.types button:hover .face{transform:translateY(-8px)}.types [aria-checked=true] .face{transform:translateY(-14px)}.types :focus-visible{outline-color:#fff!important}
+.all{display:grid;grid-template-columns:1fr 1.5fr;gap:0 clamp(30px,calc(5*var(--vw)),80px);align-items:center}.all .hd{grid-column:1/-1}.all [data-slot]{order:-1;grid-column:1}.all .hd{order:-2}#sleep{width:100%}.all .pair{grid-template-columns:1fr}
+.fit{padding-bottom:clamp(76px,calc(8.5*var(--vw)),130px)!important}
+.end{background:var(--c);color:var(--n);padding-bottom:46px!important;padding-top:clamp(60px,calc(6*var(--vw)),96px)!important}.end h2{color:var(--n);text-shadow:none}.end .btn{background:var(--n);color:#fff;box-shadow:inset 0 -6px 0 var(--m)}.end .btn:hover{background:var(--d)}.end :focus-visible{outline-color:var(--n)}
+#road{background:var(--c);max-width:none}main{overflow:clip}
+@media(min-width:901px){.end .links{grid-template-columns:auto auto;justify-content:start;column-gap:60px}}
+@media(max-width:900px){h1{font-size:calc(13.4*var(--vw))}header{font-size:17px}.brand{font-size:30px}.lead{font-size:18px}.top{text-align:left;justify-items:start;gap:14px}.copy{justify-items:start}.copy .go{justify-content:flex-start}.demo{width:auto;margin:24px var(--gut) 330px}.keys button{font-size:25px}.cmd{font-size:27px}.code pre,.code code{font-size:22px}.all{grid-template-columns:minmax(0,1fr);gap:30px}.all .hd{margin:0}}
+</style>
+</head>
+<body id="top">
+<header></header>
+<main>
+<section class="hero" id="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="on" aria-hidden="true"><quiet-cue id="face" state="thinking" size="150" decorative></quiet-cue></div>
+  <div class="top"><h1>Loading animations that<br> show what your AI is doing</h1><div class="copy"></div></div>
+  <div class="demo"></div>
+</section>
+</main>
+<script src="quietcue.umd.js"></script><script src="story.js"></script><script src="shared.js"></script><script src="kit.js"></script>
+<script>{
+document.querySelector('[data-slot=still]').innerHTML = '<canvas id="sleep" width="190" height="130" aria-hidden="true"></canvas>';
+document.querySelector('main').insertAdjacentHTML('beforeend', '<canvas id="road" aria-hidden="true"></canvas>');
+for (const f of document.querySelectorAll('.types .face')) f.insertAdjacentHTML('afterbegin', '<canvas width="42" height="36"></canvas>');
+const $ = (s) => document.querySelector(s);
+// Eight colours, dark to light.
+const C = ['#160b33', '#2b1660', '#53289e', '#8d4fe0', '#ff5c7c', '#ffa56e', '#ffe6c2', '#ffffff'], DK = '#0c0520', WINE = '#a81f4b';
+let g; const pen = (c) => (g = c.getContext('2d'));
+const r = (x, y, w, h, c) => { g.fillStyle = typeof c === 'number' ? C[c] : c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const dith = (x, y, w, h, c, n = 2) => { for (let j = 0; j < h; j++) for (let i = (j % 2) * (n / 2); i < w; i += n) r(x + i, y + j, 1, 1, c); };
+// A raised panel: dark outline, light top and left, shaded bottom and right.
+const box = (x, y, w, h, a, hi, lo) => { r(x + 1, y, w - 2, h, DK); r(x, y + 1, w, h - 2, DK); r(x + 1, y + 1, w - 2, h - 2, a); r(x + 1, y + 1, w - 2, 2, hi); r(x + 1, y + 1, 1, h - 2, hi); r(x + 1, y + h - 4, w - 2, 3, lo); r(x + w - 3, y + 2, 2, h - 3, lo); };
+const pipeH = (x, y, w, t = 9) => { r(x, y, w, t, DK); r(x, y + 1, w, t - 2, 2); r(x, y + 2, w, 2, 5); r(x, y + 4, w, 1, 4); r(x, y + t - 3, w, 2, 1); for (let i = x + 12; i < x + w - 4; i += 26) box(i, y - 1, 6, t + 2, 3, 5, 2); };
+const pipeV = (x, y, h, t = 9) => { r(x, y, t, h, DK); r(x + 1, y, t - 2, h, 2); r(x + 2, y, 2, h, 5); r(x + 4, y, 1, h, 4); r(x + t - 3, y, 2, h, 1); for (let j = y + 10; j < y + h - 6; j += 24) box(x - 1, j, t + 2, 6, 3, 5, 2); };
+const disc = (x, y, R, c) => { for (let j = -R; j <= R; j++) { const w = Math.round(Math.sqrt(R * R + R * .8 - j * j)); r(x - w, y + j, w * 2 + 1, 1, c); } };
+const gear = (x, y, R, a) => { for (let i = 0; i < 8; i++) { const t = a + i * Math.PI / 4; r(x + Math.cos(t) * (R + 1) - 2, y + Math.sin(t) * (R + 1) - 2, 5, 5, DK); r(x + Math.cos(t) * R - 1, y + Math.sin(t) * R - 1, 4, 4, 5); } disc(x, y, R, DK); disc(x, y, R - 1, 5); disc(x, y, R - 3, 4); disc(x, y, Math.max(2, R - 7), DK); };
+// The twelve little faces, 11 wide and 5 tall.
+const FACES = ['..##...##../..##...##..', '.#.......#./###.....###', '.##.....##./#..#...#..#', '...........' + '/.#.#.#.#.#', '#########../........../######.....', '.....#...../....#......', '.#..#..#..#/##.##.##.##', '...###...../.#...#...#./......###..', '...###...../..#...#..../...###.....', '..#.....#../..#.....#../...#####...', '....###..../..#..#..#../....###....', '....#....../.#.#.#.#.#./......#....'];
+const mini = (x, y, face, lit, hop = 0) => { // a small robot, 24 wide, standing on y
+  y -= hop; r(x + 6, y - 6, 4, 6, DK); r(x + 14, y - 6, 4, 6, DK); r(x + 7, y - 5, 2, 4, 3); r(x + 15, y - 5, 2, 4, 3);
+  box(x + 4, y - 15, 16, 10, 5, 6, 4); r(x + 10, y - 11, 4, 2, lit ? 7 : 1);
+  r(x + 1, y - 13, 3, 7, DK); r(x + 20, y - 13, 3, 7, DK); r(x + 2, y - 12, 1, 5, 6); r(x + 21, y - 12, 1, 5, 6);
+  box(x + 1, y - 33, 22, 19, 6, 7, 5); r(x + 4, y - 29, 16, 11, DK); r(x + 11, y - 38, 1, 5, 6); r(x + 10, y - 40, 3, 3, lit ? 4 : 2);
+  if (lit) FACES[face % 12].split('/').forEach((l, j) => [...l].forEach((c, i) => c === '#' && r(x + 6 + i, y - 25 + j, 1, 1, 7)));
+};
+// The big one. cx is its middle, y its chin.
+const giant = (cx, y, lamp, k = 0) => {
+  r(cx - 2, y - 98, 4, 10, DK); r(cx - 1, y - 98, 2, 10, 6); disc(cx, y - 99, 6, DK); disc(cx, y - 99, 5, lamp > .5 ? 4 : WINE); r(cx - 3, y - 102, 2, 2, 7);
+  for (const s of [-1, 1]) { const x = s < 0 ? cx - 82 : cx + 66; box(x, y - 66, 16, 40, 3, 5, 2); box(s < 0 ? x - 7 : x + 15, y - 57, 8, 22, 4, 5, WINE); }
+  box(cx - 14, y - 94, 28, 8, 3, 5, 2);
+  r(cx - 64, y - 88, 128, 88, DK); r(cx - 68, y - 84, 136, 80, DK); r(cx - 63, y - 87, 126, 86, 6); r(cx - 67, y - 83, 134, 78, 6);
+  r(cx - 60, y - 87, 120, 3, 7); r(cx - 67, y - 80, 3, 62, 7); dith(cx + 58, y - 82, 9, 76, 5); r(cx - 62, y - 8, 124, 7, 5); dith(cx - 62, y - 12, 124, 4, 5);
+  r(cx - 48, y - 76, 96, 60, DK); r(cx - 52, y - 72, 104, 52, DK); r(cx - 50, y - 72, 100, 52, 0); r(cx - 47, y - 75, 94, 58, 0);
+  r(cx - 44, y - 70, 14, 3, 2); r(cx - 47, y - 67, 3, 10, 2);
+  for (const i of [-20, -8, 4, 16]) r(cx + i, y - 7, 8, 2, DK); for (const s of [-61, 58]) for (const j of [-80, -10]) { r(cx + s, y + j, 3, 3, DK); r(cx + s, y + j, 1, 1, 7); }
+  for (let i = 0; i < 1; i++) { r(cx - 24 + i, y + i * 5, 48 - i * 2, 5, DK); r(cx - 23 + i, y + i * 5, 46 - i * 2, 4, i % 2 ? 3 : 2); r(cx - 20, y + i * 5, 6, 4, 5); }
+};
+const blit = (el, s, draw) => { el.style.width = el.width * s + 'px'; el.style.height = el.height * s + 'px'; pen(el); g.clearRect(0, 0, el.width, el.height); draw(); };
+
+let state = 'thinking', since = 0, T = 0, belt = 0, W = 480, H = 300, s = 3, cx = 240, B = 240, chin = 200, bg = null;
+const hero = $('#hero'), cv = $('#scene'), face = $('#face'), on = $('.on');
+let seed = 5; const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + seed / 2147483647 * (b - a); };
+const lights = [];
+// Everything that never moves is drawn once.
+const back = () => {
+  bg = document.createElement('canvas'); bg.width = W; bg.height = H; pen(bg); seed = 5; lights.length = 0;
+  r(0, 0, W, H, 0);
+  for (let i = 0; i < W / 4; i++) r(rnd(0, W), rnd(0, B - 90), 1, 1, rnd() < .25 ? 6 : 3);
+  // Two rows of towers.
+  for (const [n, lo, hi, c, w2] of [[0, 100, 175, 1, 0], [1, 60, 125, 2, 1]]) for (let x = -8; x < W;) {
+    const w = Math.round(rnd(16, 34)), mid = Math.abs(x + w / 2 - cx) / (W / 2), h = Math.round(rnd(lo, hi) * (.5 + mid * .62)), y = B - h;
+    r(x, y, w, h, c); r(x, y, 2, h, n ? 3 : 2); dith(x + w * .55, y, w * .45, h, n ? 1 : 0);
+    const t = Math.floor(rnd(0, 4)); if (t === 0) { r(x + w / 2 - 1, y - 14, 2, 14, c); r(x + w / 2 - 1, y - 15, 2, 2, 4); } if (t === 1) { disc(x + w / 2, y, Math.floor(w / 2) - 1, c); r(x + w / 2 - 5, y - w / 2 + 4, 3, 3, n ? 5 : 3); } if (t === 2) { r(x + 3, y - 5, w - 6, 5, c); r(x + 6, y - 9, w - 12, 4, c); }
+    for (let j = y + 7; j < B - 8; j += 7) for (let i = x + 5; i < x + w - 4; i += 5) if (rnd() < .5) r(i, j, 2, 3, n ? (rnd() < .3 ? 5 : 1) : 2);
+    x += w + Math.round(rnd(-3, 6));
+  }
+  dith(0, B - 46, W, 46, 0);
+  // Pipes into the back of the head.
+  for (const d of [-1, 1]) {
+    const e = d < 0 ? 0 : cx + 60, w = d < 0 ? cx - 60 : W - cx - 60;
+    pipeH(e, chin - 26, w, 10); pipeH(e, chin - 76, w, 9);
+    // Tank, cabinet, tape machine, working outwards.
+    const at = (o, w2) => (d < 0 ? cx - o - w2 : cx + o);
+    let x = at(98, 40); box(x - 3, B - 88, 46, 10, 3, 5, 2); r(x, B - 78, 40, 70, DK); r(x + 1, B - 78, 38, 70, 2); dith(x + 1, B - 78, 38, 24, 1); r(x + 4, B - 76, 2, 60, 5); r(x + 35, B - 74, 1, 50, 3); box(x - 3, B - 14, 46, 14, 3, 5, 2);
+    x = at(148, 46); box(x, B - 108, 46, 108, 3, 5, 2); r(x + 5, B - 102, 36, 28, DK); r(x + 5, B - 70, 36, 1, DK); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) lights.push([x + 6 + i * 6, B - 64 + j * 7, rnd(0, 9)]); for (let j = 0; j < 6; j++) r(x + 6, B - 32 + j * 4, 34, 2, 1);
+    x = at(200, 54); box(x, B - 64, 54, 64, 2, 3, 1); box(x + 4, B - 24, 46, 18, 3, 5, 2); for (let i = 0; i < 5; i++) { r(x + 8 + i * 8, B - 19, 5, 5, DK); r(x + 9 + i * 8, B - 19, 3, 3, i % 2 ? 4 : 6); }
+    pipeV(at(166, 9), chin - 68, B - 108 - chin + 68);
+  }
+  // Chest of the machine, with a mouth for the belt to run through.
+  box(cx - 62, chin + 5, 124, B - chin - 5 + 2, 6, 7, 5); dith(cx + 46, chin + 8, 14, B - chin - 10, 5); r(cx - 40, B - 40, 80, 40, DK); r(cx - 37, B - 43, 74, 4, DK); for (let i = 0; i < 9; i++) r(cx - 36 + i * 8, B - 38, 7, 12, i % 2 ? 1 : 2);
+  for (const d of [-1, 1]) box(d < 0 ? cx - 82 : cx + 60, chin + 8, 22, 26, 3, 5, 2);
+  // Belt and control desk.
+  r(0, B, W, 15, DK); r(0, B + 1, W, 3, 5); r(0, B + 4, W, 1, 4); r(0, B + 13, W, H, 1); r(0, B + 13, W, 2, 3); dith(0, B + 15, W, 6, 2); for (let x = 6; x < W; x += 40) { r(x, B + 19, 2, 2, 5); r(x, H - 6, 2, 2, 5); }
+};
+const frame = () => {
+  pen(cv); g.drawImage(bg, 0, 0); const a = T - since, bad = state === 'error', at = (d, o, w) => (d < 0 ? cx - o - w : cx + o);
+  if (state === 'searching') for (const d of [-1, 1]) { // searchlights over the roofs
+    const top = W > 300 ? 134 : B - 200, ox = cx + d * Math.min(212, W / 2 - 10), y0 = B - 104, k = Math.sin(a * .9 + d) * .5; g.fillStyle = C[3]; for (let y = y0; y > top; y--) { const i = y0 - y, w = 3 + i * .16, m = ox + k * i; for (let x = Math.round(m - w); x < m + w; x++) if ((x + y) % 2) g.fillRect(x, y, 1, 1); } disc(ox, y0, 6, DK); disc(ox, y0, 4, 7);
+  }
+  for (const d of [-1, 1]) {
+    let x = at(d, 98, 40); // bubbles, and a spare antenna bobbing in the tank
+    for (let i = 0; i < 7; i++) { const u = ((T * (state === 'thinking' ? 20 : 7) + i * 23 + d * 9) % 60); r(x + 8 + (i * 11) % 26 + Math.sin(T * 2 + i) * 1.5, B - 18 - u, i % 3 ? 2 : 3, i % 3 ? 2 : 3, i % 2 ? 5 : 6); }
+    const by = B - 46 + Math.sin(T * 1.2 + d) * 4; r(x + 19, by, 2, 14, 6); disc(x + 20, by - 3, 4, 4); r(x + 18, by - 6, 2, 2, 7);
+    x = at(d, 148, 46); // screen
+    const n = state === 'writing' ? Math.floor(a * 16) : bad ? 0 : 60; for (let i = 0; i < 6; i++) { const len = [28, 22, 30, 16, 26, 12][i], w = state === 'writing' ? Math.max(0, Math.min(len, (n % 160) - i * 24)) : len; if (!bad) r(x + 8, B - 99 + i * 4, w, 2, state === 'writing' ? 7 : 3); }
+    if (bad) { r(x + 21, B - 98, 4, 13, 4); r(x + 21, B - 82, 4, 4, 4); } if (state === 'done') { r(x + 5, B - 102, 36, 28, DK); for (let i = 0; i < 12; i++) r(x + 12 + i * 2, B - 87 + (i < 4 ? i * 2 : 8 - (i - 4) * 2), 3, 3, 7); }
+    x = at(d, 200, 54); gear(x + 16, B - 45, 13, T * (bad ? 0 : .9)); gear(x + 40, B - 41, 9, -T * (bad ? 0 : 1.3) + .3);
+  }
+  for (const [x, y, o] of lights) { const f = bad ? 4 : [2, 6, 1, 5][Math.floor(T * 1.4 + o) % 4]; r(x, y, 4, 4, DK); r(x, y, 3, 3, bad ? (Math.floor(T) % 2 ? 4 : 1) : f); }
+  // Riders. They're blank until they've been through the machine.
+  const gap = 58, N = Math.ceil(W / gap) + 2, sh = belt % gap, num = Math.floor(belt / gap);
+  for (let i = -1; i < N; i++) { const x = i * gap + sh - 24, id = ((num - i) % 12 + 12) % 12, hop = state === 'done' ? Math.max(0, Math.sin(T * 6 + i)) * 7 : 0; if (x > cx - 64 && x + 24 < cx + 64) continue; mini(x, B, id, x > cx, hop); }
+  // The front of the machine covers them while it works.
+  g.drawImage(bg, cx - 64, chin + 4, 128, B - chin - 4, cx - 64, chin + 4, 128, B - chin - 4);
+  if (!bad) { const gl = .5 + .5 * Math.sin(T * 5); dith(cx - 36, B - 25, 72, 24, gl > .5 ? 4 : WINE, 2); r(cx - 36, B - 3, 72, 2, 5); }
+  for (let x = -12 + Math.floor(belt) % 12; x < W; x += 12) { r(x, B + 6, 8, 5, 2); r(x, B + 6, 8, 1, 3); }
+  // Arms, moving up and down over the belt.
+  for (const d of [-1, 1]) { const y = bad ? 2 : Math.sin(T * 2.4 + (d > 0 ? 1.6 : 0)) * 5 + (state === 'done' ? -20 : 0), x = cx + d * 71; r(x - 5, chin + 30, 10, 10 + y + 4, DK); for (let j = 0; j < 10 + y + 2; j += 3) r(x - 4, chin + 30 + j, 8, 2, j % 2 ? 5 : 6); box(x - 9, chin + 40 + y, 18, 8, 4, 5, WINE); r(x - 9, chin + 48 + y, 4, 7, DK); r(x + 5, chin + 48 + y, 4, 7, DK); r(x - 8, chin + 48 + y, 2, 6, 6); r(x + 6, chin + 48 + y, 2, 6, 6); }
+  const nod = state === 'done' ? Math.round(Math.abs(Math.sin(a * 5)) * -4 * Math.max(0, 1 - a / 2)) : state === 'thinking' ? Math.round(Math.sin(T * 1.4)) : bad ? 3 : 0;
+  giant(cx, chin + nod, bad ? Math.floor(T) % 2 : .5 + .5 * Math.sin(T * 3)); 
+  if (state === 'done') for (let i = 0; i < 46; i++) { const u = (a * 34 + i * 37) % 118 + chin - 98; r((i * 53 + Math.sin(a * 2 + i) * 6) % W, u, 2, 2, [4, 5, 6, 7, 3][i % 5]); }
+  if (bad) for (let i = 0; i < 9; i++) { const u = (T * 14 + i * 9) % 60, q = 2 + u / 12; disc(cx + 78 + Math.sin(u / 9 + i) * 3 + u * 1.1, chin - 64 - u * .34, Math.round(q), i % 2 ? 2 : 3); }
+  on.style.transform = `translate(${cx * s}px,${(chin - 46 + nod) * s}px)`;
+};
+const size = () => {
+  s = innerWidth > 900 ? 3 : 2; const b = { width: hero.offsetWidth, height: hero.offsetHeight + 68 };
+  W = Math.ceil(b.width / s); H = Math.ceil(b.height / s); cx = Math.round(innerWidth > 900 ? (W - Math.min(W, 480)) / 2 + Math.min(W, 480) * .295 : W / 2); cv.width = W; cv.height = H; cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px';
+  B = H - 24; chin = B - (innerWidth > 900 ? 44 : 50); face.setAttribute('size', 50 * s); back(); frame();
+  const road = $('#road'), rs = innerWidth > 900 ? 4 : 2; road.width = Math.ceil(innerWidth / rs); road.height = 74; blit(road, rs, () => drive(road.width));
+};
+const crate = (x, y) => { box(x, y - 26, 30, 26, 5, 6, 4); r(x + 4, y - 14, 22, 2, 4); r(x + 12, y - 25, 6, 11, 6); };
+let off = 0;
+const drive = (w) => { // the delivery truck
+  r(0, 56, w, 18, 0); for (let x = -20 + Math.floor(-off * 40) % 24 + 24; x < w; x += 24) r(x, 64, 12, 2, 5);
+  const x = Math.round(w * (w > 260 ? .5 : .1)), y = Math.floor(off * 3) % 2; for (let i = 0; i < 3; i++) if (x - 60 - i * 44 > 0) crate(x - 60 - i * 44, 56);
+  box(x, 6 + y, 96, 44, 2, 3, 1); mini(x + 8, 46 + y, 0, true); mini(x + 36, 46 + y, 9, true); mini(x + 64, 46 + y, 6, true);
+  box(x + 95, 18 + y, 32, 32, 6, 7, 5); r(x + 106, 23 + y, 18, 13, DK); r(x + 108, 25 + y, 5, 2, 3); r(x + 122, 42 + y, 5, 4, 4); r(x, 48 + y, 128, 4, DK);
+  for (const o of [16, 34, 106]) { disc(x + o, 54, 8, DK); disc(x + o, 54, 4, 5); disc(x + o, 54, 2, DK); }
+};
+const act = (v) => { state = v; since = T; face.setAttribute('state', v); if (calm || document.documentElement.classList.contains('paused')) { since = T - .3; frame(); } };
+
+let acc = 0, speed = 24;
+size(); startStory(act); size(); addEventListener('resize', size); document.fonts.ready.then(size);
+run(hero, (dt) => {
+  T += dt; speed += ((state === 'error' ? 0 : state === 'done' ? 34 : 24) - speed) * Math.min(1, dt * 4); belt += speed * dt;
+  if ((acc += dt) > 1 / 20) { acc = 0; frame(); }
+});
+let ra = 0; run($('#road'), (dt) => { off += dt; if ((ra += dt) > 1 / 12) { ra = 0; const c = $('#road'); pen(c); g.clearRect(0, 0, c.width, c.height); drive(c.width); } });
+
+for (const c of document.querySelectorAll('#types canvas')) { pen(c); r(20, 2, 2, 6, 6); r(19, 0, 4, 4, 4); box(0, 14, 5, 12, 4, 5, WINE); box(37, 14, 5, 12, 4, 5, WINE); box(3, 6, 36, 30, 6, 7, 5); r(8, 11, 26, 19, DK); r(7, 12, 28, 17, DK); r(9, 12, 24, 17, 0); r(11, 13, 4, 1, 2); r(15, 32, 5, 1, 4); r(22, 32, 5, 1, 4); }
+{ // Asleep on a crate under a window.
+  pen($('#sleep')); r(0, 0, 190, 130, 1); r(0, 104, 190, 26, 2); r(0, 104, 190, 2, 3); dith(0, 106, 190, 6, 1);
+  box(16, 12, 62, 56, 2, 3, 1); r(21, 17, 52, 46, 0); disc(56, 33, 9, 6); disc(52, 31, 8, 0); for (const [x, y] of [[28, 24], [36, 44], [64, 52], [30, 56], [44, 26]]) r(x, y, 1, 1, 7); r(46, 17, 2, 46, 2);
+  dith(24, 106, 74, 22, 3); crate(150, 110); crate(134, 126); 
+  box(84, 74, 62, 42, 6, 7, 5); r(98, 86, 34, 14, 4); r(100, 88, 30, 10, WINE); r(113, 92, 4, 2, 6); r(92, 112, 14, 12, DK); r(93, 112, 12, 10, 3); r(124, 112, 14, 12, DK); r(125, 112, 12, 10, 3); box(88, 120, 22, 9, 4, 5, WINE); box(120, 120, 22, 9, 4, 5, WINE);
+  r(104, 68, 22, 8, DK); r(105, 69, 20, 2, 3); r(105, 72, 20, 2, 3);
+  r(112, 8, 2, 10, 6); disc(113, 7, 3, WINE); box(74, 36, 8, 18, 4, 5, WINE); box(146, 36, 8, 18, 4, 5, WINE);
+  r(80, 17, 68, 52, DK); r(78, 20, 72, 46, DK); r(81, 18, 66, 50, 6); r(79, 21, 70, 44, 6); r(82, 18, 64, 2, 7); r(80, 62, 68, 5, 5); dith(80, 59, 68, 3, 5); r(86, 26, 56, 32, DK); r(88, 28, 52, 28, 0);
+  for (const x of [100, 120]) { r(x, 42, 9, 2, 7); r(x - 1, 41, 1, 2, 7); r(x + 9, 41, 1, 2, 7); }
+  const Z = (x, y, n) => { r(x, y, n, 1 + n / 6, 7); r(x, y + n - 1, n, 1 + n / 6, 7); for (let i = 0; i < n; i++) r(x + n - 1 - i, y + i, 1 + n / 6, 1, 7); }; Z(156, 26, 6); Z(166, 12, 9);
+}
+}</script>
+</body></html>

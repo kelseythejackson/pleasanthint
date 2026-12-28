@@ -1,6 +1,6 @@
 # Voice and style
 
-How Mulling's docs, README and console messages are written. The readers are designers and developers, so every page should make sense to both.
+How PleasantHint's docs, README and console messages are written. The readers are designers and developers, so every page should make sense to both.
 
 ## Voice
 
@@ -34,7 +34,7 @@ After: *You choose which loaders to include. Any you don't import are left out o
 ## Style
 
 - **Spelling:** American English (color, behavior, customize), in prose, code comments and console messages.
-- **The name:** "Mulling" for the library. `mulling` only for the package name in code.
+- **The name:** "PleasantHint" for the library. `pleasanthint` only for the package name in code.
 - **Quotation marks:** curly (“ ”) in prose; straight quotes only inside code.
 - **Lists:** a bold lead-in only when each item defines something ("**Props:** every option is a prop"). Otherwise plain items.
 - **Numbers:** numerals for every number with a unit (20px, 5 seconds, 3:1).
@@ -48,9 +48,9 @@ Use the same name wherever a page is mentioned, linked or listed:
 | --- | --- |
 | `guides/loaders` | Loaders and playground |
 | `guides/csp` | Content Security Policy |
-| `reference/migrating` | Upgrade to 1.0 |
+| `reference/migrating` | Upgrade to PleasantHint |
 | `guides/choosing` | Choosing a loader |
-| `start/introduction` | Is Mulling right for you? |
+| `start/introduction` | Is PleasantHint right for you? |
 
 ## Glossary
 
@@ -59,10 +59,10 @@ Explain a term in these words the first time a page uses it.
 | Term | Plain explanation |
 | --- | --- |
 | live region | a hidden part of the page that screen readers read aloud when it changes |
-| announcer | Mulling's one live region for the whole page, so loaders never talk over each other |
+| announcer | PleasantHint's one live region for the whole page, so loaders never talk over each other |
 | polite / assertive | polite waits until the screen reader finishes speaking; assertive interrupts it |
-| registry, register | the list of loaders Mulling can show; `use()` adds to it |
-| entry point | a path you can import from, such as `mulling/core` |
+| registry, register | the list of loaders PleasantHint can show; `use()` adds to it |
+| entry point | a path you can import from, such as `pleasanthint/core` |
 | bundler | the build tool that packages your app's code, such as Vite or webpack |
 | tree-shaking | a bundler leaving out code your app never imports |
 | reduced motion | the system setting people turn on when movement on screen is uncomfortable for them |

@@ -1,18 +1,18 @@
 ---
 title: Web component
-description: <mulling-status> works in plain HTML and every framework.
+description: <pleasant-hint> works in plain HTML and every framework.
 ---
 
 Register the element once, then use it anywhere: plain HTML, Svelte, Angular, Solid, server-rendered templates.
 
 ```js
-import { defineElement } from 'mulling';
-defineElement(); // registers <mulling-status>; pass a name to use a different tag
+import { defineElement } from 'pleasanthint';
+defineElement(); // registers <pleasant-hint>; pass a name to use a different tag
 ```
 
 ```html
-<mulling-status type="coil" label="Thinking"></mulling-status>
-<mulling-status state="searching" label-searching="Searching 14 sources"></mulling-status>
+<pleasant-hint type="coil" label="Thinking"></pleasant-hint>
+<pleasant-hint state="searching" label-searching="Searching 14 sources"></pleasant-hint>
 ```
 
 Every option is an attribute; see [Options](../../reference/options/). Removing an attribute resets that option to its default.

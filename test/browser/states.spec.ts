@@ -13,9 +13,9 @@ test('changing state cross-fades: both loaders overlap, then the old one is gone
     await new Promise((r) => setTimeout(r, 100));
     h.update({ state: 'searching' });
     await new Promise((r) => setTimeout(r, 100));
-    const mid = [...el.querySelectorAll('.mulling-layer')].map((l) => Number(getComputedStyle(l).opacity));
+    const mid = [...el.querySelectorAll('.pleasanthint-layer')].map((l) => Number(getComputedStyle(l).opacity));
     await new Promise((r) => setTimeout(r, 300));
-    return { mid, after: el.querySelectorAll('.mulling-layer').length, canvasesAnimating: TL.getStats().canvasLoaders };
+    return { mid, after: el.querySelectorAll('.pleasanthint-layer').length, canvasesAnimating: TL.getStats().canvasLoaders };
   });
   expect(result.mid.length).toBe(2);
   // Halfway through, the old layer is fading out and the new one fading in.
@@ -44,10 +44,11 @@ test('the done mark draws itself on, then holds still', async ({ page }) => {
     const TL = (window as any).TL;
     const el = document.getElementById('scratch')!;
     TL.mount(el, { state: 'done', size: 64 });
-    const stroke = () => Number(getComputedStyle(el.querySelector('.mulling-done .mulling-stroke')!).strokeDashoffset.replace('px', ''));
+    const stroke = () =>
+      Number(getComputedStyle(el.querySelector('.pleasanthint-done .pleasanthint-stroke')!).strokeDashoffset.replace('px', ''));
     const start = stroke();
     await new Promise((r) => setTimeout(r, 900));
-    const anims = el.querySelector('.mulling-host')!.getAnimations({ subtree: true });
+    const anims = el.querySelector('.pleasanthint-host')!.getAnimations({ subtree: true });
     return { start, end: stroke(), stillRunning: anims.filter((a) => a.playState === 'running').length };
   });
   expect(offsets.start).toBeGreaterThan(0.5);
@@ -60,7 +61,7 @@ test('with reduced motion, endings appear fully drawn', async ({ page }) => {
   const offset = await page.evaluate(() => {
     const el = document.getElementById('scratch')!;
     (window as any).TL.mount(el, { state: 'error', size: 64 });
-    return getComputedStyle(el.querySelector('.mulling-error .mulling-stroke')!).strokeDashoffset;
+    return getComputedStyle(el.querySelector('.pleasanthint-error .pleasanthint-stroke')!).strokeDashoffset;
   });
   expect(offset).toMatch(/^0(px)?$/);
 });
@@ -71,7 +72,7 @@ test('the shared announcer speaks state changes once, in one live region', async
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
     const h = TL.mount(document.getElementById('scratch'), { state: 'thinking', announce: 'polite' });
     await wait(350);
-    const region = document.querySelector('[data-mulling-announcer]')!;
+    const region = document.querySelector('[data-pleasanthint-announcer]')!;
     const first = region.textContent;
     h.update({ state: 'searching' });
     h.update({ state: 'writing' });
@@ -79,7 +80,7 @@ test('the shared announcer speaks state changes once, in one live region', async
     const second = region.textContent;
     h.update({ state: 'done', labels: { done: 'Answer ready' } });
     await wait(350);
-    return { first, second, third: region.textContent, regions: document.querySelectorAll('[data-mulling-announcer]').length };
+    return { first, second, third: region.textContent, regions: document.querySelectorAll('[data-pleasanthint-announcer]').length };
   });
   expect(spoken).toEqual({ first: 'Thinking', second: 'Writing', third: 'Answer ready', regions: 1 });
 });

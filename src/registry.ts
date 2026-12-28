@@ -15,26 +15,26 @@ function check(def: LoaderDef): void {
     (def.tech === 'css'
       ? typeof def.html === 'string' && typeof def.css === 'string' && def.base > 0
       : def.tech === 'canvas' && typeof def.paint === 'function');
-  if (!ok) throw new TypeError(`mulling: invalid loader "${def?.type}". See the LoaderDef type for the fields it needs.`);
+  if (!ok) throw new TypeError(`pleasanthint: invalid loader "${def?.type}". See the LoaderDef type for the fields it needs.`);
 }
 
 /**
- * Register loaders so `mount()` and `<mulling-status>` can show them. Safe to call more than once;
+ * Register loaders so `mount()` and `<pleasant-hint>` can show them. Safe to call more than once;
  * registering a type again replaces the earlier definition, so you can override a built-in.
  *
  * ```js
- * import { use } from 'mulling/core';
- * import { coil } from 'mulling/loaders';
+ * import { use } from 'pleasanthint/core';
+ * import { coil } from 'pleasanthint/loaders';
  * use(coil, myCustomLoader);
  * ```
  */
 export function use(...defs: LoaderDef[]): void {
   for (const def of defs) {
     check(def);
-    // Loaders written before 1.0 used the old "tl" names. They still work until 2.0.
-    if (def.tech === 'css' && (/\btl-a\b/.test(def.html) || /--tl-(c|dur)\b/.test(def.css)))
+    // Loaders written for the library's earlier names used "mulling" or "tl". They still work until 2.0.
+    if (def.tech === 'css' && (/\b(mulling-animate|tl-a)\b/.test(def.html) || /--(mulling-(color|duration)|tl-(c|dur))\b/.test(def.css)))
       warnOnce(
-        'custom loaders now use the mulling-animate class, --mulling-color and --mulling-duration. tl-a, --tl-c and --tl-dur work until 2.0.',
+        'custom loaders now use the pleasanthint-animate class, --pleasanthint-color and --pleasanthint-duration. The old mulling and tl names work until 2.0.',
       );
     if (registry.get(def.type) === def) continue;
     registry.set(def.type, def);
@@ -80,7 +80,7 @@ export function resolveLoader(type: string): LoaderDef | undefined {
     const hint =
       didYouMean(type, known) ||
       ` Import it and pass it to use()${known.length ? `, or use one that's registered: ${either(known)}` : ''}.`;
-    console.warn(`mulling: "${type}" isn't registered.${hint}${fallback ? ` Showing "${fallback.type}".` : ''}`);
+    console.warn(`pleasanthint: "${type}" isn't registered.${hint}${fallback ? ` Showing "${fallback.type}".` : ''}`);
   }
   return fallback;
 }

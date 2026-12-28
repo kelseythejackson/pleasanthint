@@ -10,7 +10,7 @@ defineElement();
 let warn: MockInstance<typeof console.warn>;
 const warnings = () => warn.mock.calls.map((c) => String(c[0]));
 const box = () => document.body.appendChild(document.createElement('div'));
-const region = () => document.querySelector('[data-mulling-announcer][aria-live="polite"]');
+const region = () => document.querySelector('[data-pleasanthint-announcer][aria-live="polite"]');
 
 beforeEach(() => {
   warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -61,9 +61,9 @@ describe('1.1: a hidden loader stays quiet until it is shown', () => {
     expect(region()!.textContent).toBe('Searching');
   });
 
-  it('<mulling-status hidden>: quiet on load, speaks when its hidden attribute is removed', async () => {
+  it('<pleasant-hint hidden>: quiet on load, speaks when its hidden attribute is removed', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame'] });
-    const el = document.createElement('mulling-status');
+    const el = document.createElement('pleasant-hint');
     el.hidden = true;
     document.body.appendChild(el);
     vi.advanceTimersByTime(300);
@@ -76,7 +76,7 @@ describe('1.1: a hidden loader stays quiet until it is shown', () => {
 
   it('is unchanged for a visible loader without a state: it still says "Loading"', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame'] });
-    document.body.appendChild(document.createElement('mulling-status'));
+    document.body.appendChild(document.createElement('pleasant-hint'));
     vi.advanceTimersByTime(300);
     expect(region()!.textContent).toBe('Loading');
   });
@@ -88,9 +88,9 @@ describe('C1. label with a state warns, instead of silently doing nothing', () =
     expect(warnings().find((m) => m.includes('ignored while state is set'))).toMatch(/use labels: \{ searching: '…' \}/);
   });
 
-  it('from <mulling-status>, naming the attribute to use', () => {
-    box().innerHTML = '<mulling-status state="writing" label="Typing"></mulling-status>';
-    expect(warnings().find((m) => m.includes('<mulling-status label>'))).toMatch(/label-writing/);
+  it('from <pleasant-hint>, naming the attribute to use', () => {
+    box().innerHTML = '<pleasant-hint state="writing" label="Typing"></pleasant-hint>';
+    expect(warnings().find((m) => m.includes('<pleasant-hint label>'))).toMatch(/label-writing/);
   });
 
   it('not for decorative loaders or loaders without a state', () => {

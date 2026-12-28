@@ -1,15 +1,15 @@
 ---
 title: React
-description: The Mulling component, for React 17 and later.
+description: The PleasantHint component, for React 17 and later.
 ---
 
 import sizes from '../../../data/sizes.json';
 
 ```tsx
-import { Mulling } from 'mulling/react';
+import { PleasantHint } from 'pleasanthint/react';
 
 export function Status({ status }) {
-  return <Mulling state={status} />;
+  return <PleasantHint state={status} />;
 }
 ```
 
@@ -25,12 +25,12 @@ Two complete Next.js examples show the loader following `useChat`: [a chat](../.
 
 ## Smaller bundles
 
-`mulling/react` registers every loader. For the smallest bundle, use `mulling/react/core` and register the loaders you need with `use()`: {sizes.reactCore} plus your loaders, not counting React.
+`pleasanthint/react` registers every loader. For the smallest bundle, use `pleasanthint/react/core` and register the loaders you need with `use()`: {sizes.reactCore} plus your loaders, not counting React.
 
 ```tsx
-import { Mulling } from 'mulling/react/core';
-import { use } from 'mulling/core';
-import { stateLoaders } from 'mulling/loaders';
+import { PleasantHint } from 'pleasanthint/react/core';
+import { use } from 'pleasanthint/core';
+import { stateLoaders } from 'pleasanthint/loaders';
 
 use(...stateLoaders);
 ```

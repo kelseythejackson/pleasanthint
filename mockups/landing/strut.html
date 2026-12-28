@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: the strut</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Gasoek+One&family=DM+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="story.css">
+<style>
+/* A rubber-hose cartoon robot acts out whatever the example chat is doing. Flat pink and red, thick ink lines. */
+:root{--pink:#ffb0d5;--red:#a80a23;--ink:#160709;--mono:"DM Mono",monospace;--rad:18px;--soft:#ffe1ef;--rule:#160709;--sw:#ffb0d5}
+body{background:var(--pink);color:var(--ink);font:500 20px/1.45 "Familjen Grotesk",system-ui,sans-serif}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+h1,h2{font-family:"Gasoek One","Arial Black",sans-serif;font-weight:400;color:var(--red);text-transform:uppercase}
+h1{font-size:min(calc(7*var(--vw)),11.2svh);line-height:.98}h2{font-size:clamp(34px,calc(4.6*var(--vw)),72px);line-height:1}h3{font-size:26px;line-height:1.15}
+header{font-weight:600}.brand{font-size:27px;font-weight:700}
+.btn{border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);background:var(--red)}.btn:hover{background:#7f0418}.btn:active{transform:translateY(6px);box-shadow:none}
+.hero{padding:4px 0 0!important;min-height:calc(min(100svh,960px) - 68px);display:flex;flex-direction:column}
+.hero h1{padding:0 var(--gut)}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.16fr);gap:0 14px;padding:26px var(--gut) 34px;align-items:start}
+.lead{font-size:21px}.stage .go{display:grid;justify-items:start}
+.bot{position:relative;aspect-ratio:700/760}
+.bot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bot .on{position:absolute;left:50%;top:92.1%;width:0;height:0;color:#fff}.bot .on quiet-cue{position:absolute;translate:-50% -50%}
+#star{align-self:end;margin:0 -7% -62px -13%;z-index:2}
+.floor{height:62px;background:var(--red);border-top:6px solid var(--ink);position:relative}
+.track{position:absolute;left:0;top:-26px;height:24px;width:100%;overflow:visible}
+.demo{box-shadow:0 9px 0 var(--ink);margin-bottom:8px}
+.why{background:var(--red);color:#fff;padding-top:60px!important;padding-bottom:clamp(76px,calc(8.5*var(--vw)),130px)!important}.why h2{color:var(--pink)}table{border-radius:0}
+.types .face{background:none;position:relative;aspect-ratio:330/262;width:min(128px,92%);margin-top:14px}.types .face svg{width:100%;height:100%;overflow:visible}.types .face quiet-cue{position:absolute;left:54%;top:58%;translate:-50% -50%}
+.types [aria-checked=true]{background:var(--red)!important}
+.all{margin-top:clamp(76px,calc(8.5*var(--vw)),130px);background:#fff;padding-bottom:0!important;overflow:clip}.all .pair{padding-bottom:0}
+#sitter{width:min(calc(76*var(--vw)),430px);margin:26px auto 0}
+.fit{padding-bottom:clamp(76px,calc(8.5*var(--vw)),130px)!important}
+.end{background:var(--ink);color:#fff;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;padding:50px var(--gut) 0!important;overflow:clip;align-items:end}.end h2{color:var(--pink)}.end .last{padding:40px 0 80px;align-self:center}.end .btn{box-shadow:none;border-color:#fff}
+.end :focus-visible,.why :focus-visible{outline-color:#fff}
+#waver{width:min(100%,470px);margin-bottom:-10px}
+.floor2{position:absolute;inset:auto 0 0;height:26px;background:var(--red)}
+@media(max-width:900px){h1{font-size:calc(11.6*var(--vw))}header{font-size:17px}.brand{font-size:23px}.stage{grid-template-columns:1fr;gap:26px;padding-top:16px}#star{order:3;width:min(calc(74*var(--vw)),330px);margin:-10px auto -62px;justify-self:center}.lead{font-size:19px}.end{grid-template-columns:1fr;gap:0}.end .last{order:-1;padding-bottom:0}#waver{width:min(calc(80*var(--vw)),360px);justify-self:center}h1 br{display:none}}
+@media(min-width:901px) and (max-width:1150px){.stage{grid-template-columns:1fr 1.2fr}#star{display:none}}
+</style>
+</head>
+<body id="top">
+<header></header>
+<main>
+<section class="hero">
+  <h1>Loading animations<br> that show what<br> your AI is doing</h1>
+  <div class="stage"><div class="copy"></div><div class="bot" id="star" aria-hidden="true"></div><div class="demo"></div></div>
+  <div class="floor"><svg class="track" aria-hidden="true"></svg></div>
+</section>
+</main>
+<script src="quietcue.umd.js"></script><script src="story.js"></script><script src="shared.js"></script><script src="kit.js"></script>
+<script>{
+const $ = (s, r = document) => r.querySelector(s), K = '#160709', RED = '#e3223f';
+const O = `stroke="${K}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"`;
+// The head, drawn around 0,0 and turned a little to the right.
+const HEAD = `
+ <g ${O}><path d="M-52-112v-34" fill="none" stroke-width="13"/><path d="M-80-108q4-20 28-20t28 20z" fill="${K}"/><circle class="ball" cx="-52" cy="-166" r="22" fill="${RED}"/>
+ <rect x="-186" y="-46" width="46" height="86" rx="20" fill="${RED}"/><rect x="-168" y="-62" width="40" height="118" rx="18" fill="#fff"/>
+ <path d="M-92-118H84c50 0 78 30 78 78V46c0 46-30 74-78 74H-92c-44 0-70-28-70-74V-40c0-50 28-78 70-78Z" fill="#fff"/>
+ <path d="M-108-117c-22 20-30 46-30 78V44c0 32 8 58 28 75" fill="none" stroke-width="6"/>
+ <rect x="-98" y="-82" width="234" height="164" rx="58" fill="${K}"/></g>
+ <path d="M-72-28c2-20 14-32 34-34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-40 101h36M10 101h36" stroke="${K}" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="-150" cy="-2" r="0"/>`;
+const BOOT = `<path d="M-28-66h54c2 22 26 22 48 32 26 12 32 34 14 34h-114c-16 0-14-32-2-66Z" fill="${K}" ${O}/><path d="M38-26c12 2 22 6 30 12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M-32-66h62" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;
+const HAND = (() => { const f = ['M6-14 40-22', 'M10 2 48 2', 'M6 16 40 24', 'M-6-14 8-40'].map((d) => `<path d="${d}"/>`).join(''); return `<g fill="none" stroke-linecap="round"><g stroke="${K}" stroke-width="30">${f}</g></g><circle r="26" fill="#fff" ${O}/><g fill="none" stroke-linecap="round" stroke="#fff" stroke-width="13">${f}</g><rect x="-40" y="-20" width="20" height="40" rx="9" fill="${RED}" ${O}/>`; })();
+const GLASS = `<g transform="translate(34 0)"><path d="M0 40V-30" stroke="${K}" stroke-width="22" stroke-linecap="round"/><circle cy="-82" r="50" fill="#ffffff" fill-opacity=".45" ${O} stroke-width="14"/><path d="M-26-92q6-20 24-24" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+const PENCIL = `<g transform="translate(30 34) rotate(24)"><path d="M-14-70h28V34L0 62-14 34Z" fill="${RED}" ${O}/><path d="M-6 47 0 62 6 47Z" fill="${K}"/><path d="M-14-52h28" ${O}/></g>`;
+const PAD = `<g transform="translate(6 -34) rotate(-10) scale(1.12)"><rect x="-22" y="-96" width="122" height="146" rx="10" fill="#fff" ${O}/><path d="M-22-68h122" ${O}/><path class="ink" d="M0-42h74M0-18h58M0 6h70" pathLength="100" fill="none" stroke="${RED}" stroke-width="7" stroke-linecap="round" stroke-dasharray="100"/></g>`;
+const limb = (n) => `<g fill="none" stroke-linecap="butt"><path class="${n}" stroke="${K}" stroke-width="40"/><path class="${n}" stroke="#fff" stroke-width="23"/><path class="${n}" stroke="${K}" stroke-width="24" stroke-dasharray="5 12"/></g>`;
+const lerp = (a, b, k) => a + (b - a) * k;
+
+function Bot(el, act) {
+  el.innerHTML = `<svg viewBox="-350 -700 700 760"><ellipse class="sh" cy="4" rx="150" ry="14" fill="${K}" opacity=".9"/>
+   ${act === 'sit' ? `<path d="M-120 0v-104H96V0Z" fill="${RED}" ${O}/><path d="M-120-74H96M-60-74V0M36-74V0" fill="none" ${O}/>` : ''}
+   ${limb('a2')}<g class="h2"><g class="pad">${PAD}</g>${HAND}</g>${limb('l2')}<g class="f2">${BOOT}</g>
+   ${limb('n')}
+   <g class="body"><path d="M-54-142H46c22 0 30 12 32 32l10 78c4 32-10 46-40 46H-56c-30 0-44-14-40-46l10-78c2-20 10-32 32-32Z" fill="#fff" ${O}/><rect x="-30" y="-104" width="84" height="56" rx="14" fill="${RED}" ${O}/><circle class="lamp" cx="12" cy="-76" r="10" fill="#fff"/><path d="M-92-22H86" ${O} stroke-width="6"/></g>
+   ${limb('l1')}<g class="f1">${BOOT}</g>
+   <g class="hd">${HEAD}</g>
+   ${limb('a1')}<g class="h1"><g class="gl">${GLASS}</g><g class="pn">${PENCIL}</g>${HAND}</g></svg>
+   <div class="on"><quiet-cue decorative size="100"></quiet-cue></div>`;
+  const q = {}, all = (c) => [...el.querySelectorAll('.' + c)];
+  for (const c of ['a1', 'a2', 'l1', 'l2', 'n']) q[c] = all(c);
+  for (const c of ['h1', 'h2', 'f1', 'f2', 'body', 'hd', 'gl', 'pn', 'pad', 'ink', 'lamp', 'sh', 'ball', 'on']) q[c] = all(c)[0];
+  const cue = $('quiet-cue', el), S = { s: act, at: 0, x: 0, v: 0, px: 0 };
+  let p = null, ph = 0;
+  // Where everything should be. y is negative upwards; the floor is 0.
+  const want = (t) => {
+    const a = t - S.at, w = { hx: 0, hy: -172, lean: 0, dx: 6, dy: 0, dr: 0, f1x: 50, f1y: 0, f1r: 0, f2x: -50, f2y: 0, f2r: 0, h1x: 120, h1y: -180, h1r: 70, h2x: -120, h2y: -180, h2r: 110, gl: 0, pn: 0, pad: 0, v: 0 };
+    const walk = (reach, lift, v) => {
+      w.v = v;
+      for (const [k, o] of [['f1', 0], ['f2', .5]]) {
+        const u = (ph + o) % 1;
+        if (u < .5) { w[k + 'x'] = lerp(reach, -reach, u * 2); w[k + 'r'] = u < .08 ? -14 : u > .4 ? 22 : 0; }
+        else { const z = (u - .5) * 2; w[k + 'x'] = lerp(-reach, reach, z); w[k + 'y'] = -Math.sin(z * Math.PI) * lift; w[k + 'r'] = lerp(50, -24, z); }
+      }
+      w.hy += Math.cos(ph * 4 * Math.PI) * 9;
+    };
+    const sw = Math.sin(ph * 2 * Math.PI);
+    if (S.s === 'thinking') { walk(92, 46, 210); w.lean = 3; w.dr = -7 + sw * 2; w.h1x = 92; w.h1y = -322; w.h1r = -100; w.h2x = -100 - sw * 60; w.h2y = -190; w.h2r = 100; }
+    if (S.s === 'searching') { walk(120, 74, 120); w.hy += 18; w.lean = 10; w.dx = 36; w.dy = 22; w.dr = 6 + Math.sin(a * 2) * 5; w.h1x = 236; w.h1y = -330 + Math.sin(a * 2) * 26; w.h1r = 4; w.gl = 1; w.h2x = -150; w.h2y = -250; w.h2r = 200; }
+    if (S.s === 'writing') { w.lean = 2; w.dr = 9; w.dy = 6; w.f2r = 0; w.f1r = -Math.max(0, Math.sin(a * 7)) * 16; w.h2x = 176; w.h2y = -196; w.h2r = 0; w.h1x = 196 + Math.sin(a * 9) * 26; w.h1y = -330 + Math.sin(a * 2.4) * 16; w.h1r = 14; w.pad = 1; w.pn = 1; }
+    if (S.s === 'done') { const j = Math.max(0, Math.sin(a * 4.4)) * (a < 2.2 ? 1 : 0); w.hy -= j * 92; w.f1y = -j * 108; w.f2y = -j * 96; w.f1x = 84; w.f2x = -84; w.f1r = j * 30; w.f2r = j * 40; w.h1x = 226; w.h1y = -470 - j * 80; w.h1r = -70 + Math.sin(a * 9) * 12; w.h2x = -232; w.h2y = -460 - j * 80; w.h2r = -110 - Math.sin(a * 9) * 12; w.dr = Math.sin(a * 4.4) * 4; }
+    if (S.s === 'error') { const b = Math.exp(-a * 1.6) * Math.sin(a * 13); w.dy = -60 - b * 70; w.dx = 34; w.dr = 24 + b * 16; w.h1x = 126; w.h1y = -112; w.h1r = 88; w.h2x = -122; w.h2y = -112; w.h2r = 92; w.hy = -160; w.lean = -5; }
+    if (S.s === 'sit') { w.hx = -14; w.hy = -122; w.f1x = 176; w.f1y = -4; w.f2x = 120; w.f2y = -4; w.h1x = 118; w.h1y = -150; w.h1r = 40; w.h2x = -118; w.h2y = -118; w.h2r = 90; w.dr = -3; }
+    return w;
+  };
+  const hose = (els, ax, ay, bx, by, len, side) => {
+    const dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1, b = Math.sqrt(Math.max(len * len - d * d, 0)) * .75 * side;
+    const s = `M${ax} ${ay}Q${(ax + bx) / 2 - dy / d * b} ${(ay + by) / 2 + dx / d * b} ${bx} ${by}`;
+    for (const e of els) e.setAttribute('d', s);
+  };
+  const draw = () => {
+    const r = p.lean * Math.PI / 180, up = (x, y) => [p.hx + x * Math.cos(r) - y * Math.sin(r), p.hy + x * Math.sin(r) + y * Math.cos(r)];
+    const T = (e, x, y, a) => e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`);
+    const [nx, ny] = up(0, -138), [hx, hy] = up(p.dx, -280 + p.dy);
+    T(q.body, p.hx, p.hy, p.lean); T(q.hd, hx, hy, p.dr + p.lean * .4);
+    hose(q.n, nx, ny + 8, hx, hy + 100, 40, 1);
+    const [s1x, s1y] = up(58, -112), [s2x, s2y] = up(-60, -112);
+    hose(q.a1, s1x, s1y, p.h1x, p.h1y, 170, S.s === 'done' ? 1 : 1); hose(q.a2, s2x, s2y, p.h2x, p.h2y, 170, p.h2x > 0 ? 1 : -1);
+    for (const [k, o] of [['1', 34], ['2', -34]]) {
+      const fx = p[`f${k}x`], fy = p[`f${k}y`], a = p[`f${k}r`], c = a * Math.PI / 180;
+      T(q['f' + k], fx, fy, a); hose(q['l' + k], p.hx + o, p.hy + 6, fx + Math.sin(c) * 62, fy - Math.cos(c) * 62, 146, -1);
+      T(q['h' + k], p[`h${k}x`], p[`h${k}y`], p[`h${k}r`]);
+    }
+    for (const k of ['gl', 'pn', 'pad']) { q[k].style.opacity = p[k] > .5 ? 1 : 0; q[k].style.scale = Math.max(p[k], .01); }
+    q.sh.setAttribute('rx', 170 + (p.hy + 172) * .7); q.sh.setAttribute('cx', p.hx);
+    const u = el.clientWidth / 700, ang = p.dr + p.lean * .4, c = ang * Math.PI / 180, vx = hx + 19 * Math.cos(c), vy = hy + 19 * Math.sin(c);
+    q.on.style.transform = `translate(${vx * u}px,${vy * u}px) rotate(${ang}deg)`;
+  };
+  const step = (dt, t) => {
+    const w = want(t); S.v = lerp(S.v, w.v, Math.min(1, dt * 6)); ph = (ph + dt * S.v / 340) % 1; S.x += S.v * dt * 1.08;
+    p ??= w; for (const k in w) p[k] = lerp(p[k], w[k], Math.min(1, dt * (k[0] === 'f' ? 26 : 13)));
+    if (S.s === 'writing') q.ink.setAttribute('stroke-dashoffset', 100 - ((t - S.at) * 26 % 118));
+    q.lamp.setAttribute('opacity', S.s === 'error' ? .15 : .55 + .45 * Math.sin(t * 3));
+    draw(); S.t = t; S.move?.(S.x * el.clientWidth / 700);
+  };
+  const rest = () => { S.at = -1.1; ph = .22; p = want(0); p.hy = Math.min(p.hy, S.s === 'done' ? -172 : 0); draw(); };
+  const fit = () => { cue.setAttribute('size', Math.round(el.clientWidth / 700 * 132)); if (p) draw(); };
+  rest(); fit(); new ResizeObserver(fit).observe(el);
+  run(el, step);
+  S.act = (s) => { S.s = s; S.at = S.t ?? 0; if (calm || document.documentElement.classList.contains('paused')) { rest(); S.at = S.t ?? 0; } };
+  S.cue = cue; return S;
+}
+
+
+for (const f of document.querySelectorAll('.types .face')) { f.insertAdjacentHTML('afterbegin', `<svg viewBox="-190 -190 360 314" aria-hidden="true">${HEAD}</svg>`); $('quiet-cue', f).setAttribute('size', 44); }
+$('[data-slot=still]').innerHTML = '<div class="bot" id="sitter" aria-hidden="true"></div>';
+$('[data-slot=end]').innerHTML = '<div class="bot" id="waver" aria-hidden="true"></div>';
+const star = Bot($('#star'), 'thinking'), sitter = Bot($('#sitter'), 'sit'), waver = Bot($('#waver'), 'done');
+sitter.cue.setAttribute('type', 'blink'); sitter.cue.setAttribute('reduced-motion', 'true'); waver.cue.setAttribute('type', 'blink'); waver.cue.setAttribute('color', '#fff');
+// Bits of machinery on the floor, sliding past as it walks.
+const track = $('.track'), junk = [[90, 'M-12 20V8L0 0 12 8V20Z'], [330, 'M-22 20a22 22 0 0 1 44 0Z'], [560, 'M-6 20V-6H-14V-16H14V-6H6V20Z'], [860, 'M-12 20V8L0 0 12 8V20Z'], [1120, 'M-30 20V10H30V20Z'], [1390, 'M-22 20a22 22 0 0 1 44 0Z'], [1700, 'M-6 20V-6H-14V-16H14V-6H6V20Z']];
+track.innerHTML = junk.map(([, d]) => `<path d="${d}" fill="${K}"/>`).join('');
+star.move = (x) => junk.forEach(([o], i) => track.children[i].setAttribute('transform', `translate(${((o - x) % 1900 + 1900) % 1900 - 40})`)); star.move(0);
+
+startStory((s) => { star.cue.setAttribute('state', s); star.act(s); });
+}</script>
+</body></html>

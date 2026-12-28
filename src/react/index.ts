@@ -1,10 +1,10 @@
 /**
- * mulling/react: the React component, with every built-in loader registered.
- * For a smaller bundle use 'mulling/react/core' and register loaders yourself.
+ * pleasanthint/react: the React component, with every built-in loader registered.
+ * For a smaller bundle use 'pleasanthint/react/core' and register loaders yourself.
  *
- * @module mulling/react
+ * @module pleasanthint/react
  */
 import '../index';
 
-export { Mulling, ThinkingLoader } from './Mulling';
-export type { MullingProps, MullingRef, ThinkingLoaderProps, ThinkingLoaderRef } from './Mulling';
+export { PleasantHint, Mulling, ThinkingLoader } from './PleasantHint';
+export type { PleasantHintProps, PleasantHintRef, MullingProps, MullingRef, ThinkingLoaderProps, ThinkingLoaderRef } from './PleasantHint';

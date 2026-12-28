@@ -61,33 +61,39 @@ function readOptions(el: HTMLElement): MountOptions {
 }
 
 /**
- * @deprecated Renamed to `MullingElement`; removed in 2.0.
+ * @deprecated Renamed to `PleasantHintElement`; removed in 2.0.
  * @hidden
  */
-export type ThinkingLoaderElement = MullingElement;
+export type MullingElement = PleasantHintElement;
+/**
+ * @deprecated Renamed to `PleasantHintElement`; removed in 2.0.
+ * @hidden
+ */
+export type ThinkingLoaderElement = PleasantHintElement;
 
-/** The `<mulling-status>` element. Registered by `defineElement()`. */
-export interface MullingElement extends HTMLElement {
+/** The `<pleasant-hint>` element. Registered by `defineElement()`. */
+export interface PleasantHintElement extends HTMLElement {
   /** Re-read colors from the page; see `LoaderHandle.refresh`. */
   refresh(): void;
 }
 
-/** The tag `<mulling-status>` had before the library was renamed. Still registered, with a warning, until 2.0. */
-const OLD_TAG = 'thinking-loader';
+/** The tags `<pleasant-hint>` had under the library's earlier names. Still registered, with a warning, until 2.0. */
+const OLD_TAGS = ['mulling-status', 'thinking-loader'];
 
 /**
- * Registers `<mulling-status>` (or a tag name you choose). Works in plain HTML and in any framework.
+ * Registers `<pleasant-hint>` (or a tag name you choose). Works in plain HTML and in any framework.
  *
  * ```html
- * <mulling-status state="thinking"></mulling-status>
+ * <pleasant-hint state="thinking"></pleasant-hint>
  * ```
  *
- * With the default name it also registers the old `<thinking-loader>` tag, which works the same but warns once.
+ * With the default name it also registers the old `<mulling-status>` and `<thinking-loader>` tags, which work the same
+ * but warn once.
  */
-export function defineElement(tagName = 'mulling-status'): void {
+export function defineElement(tagName = 'pleasant-hint'): void {
   if (typeof customElements === 'undefined' || customElements.get(tagName)) return;
 
-  class MullingStatus extends HTMLElement implements MullingElement {
+  class PleasantHintHTMLElement extends HTMLElement implements PleasantHintElement {
     // `hidden` isn't an option, but showing a hidden loader should let it speak, so the element re-checks then.
     static observedAttributes = [...ATTRS, 'hidden'];
     private handle: LoaderHandle | null = null;
@@ -128,15 +134,17 @@ export function defineElement(tagName = 'mulling-status'): void {
     }
   }
 
-  customElements.define(tagName, MullingStatus);
+  customElements.define(tagName, PleasantHintHTMLElement);
 
-  if (tagName === 'mulling-status' && !customElements.get(OLD_TAG)) {
+  if (tagName !== 'pleasant-hint') return;
+  for (const old of OLD_TAGS) {
+    if (customElements.get(old)) continue;
     // A subclass: one constructor can't be registered under two names.
     customElements.define(
-      OLD_TAG,
-      class extends MullingStatus {
+      old,
+      class extends PleasantHintHTMLElement {
         connectedCallback(): void {
-          warnOnce('<thinking-loader> has been renamed <mulling-status>. The old tag will be removed in 2.0.');
+          warnOnce(`<${old}> has been renamed <pleasant-hint>. The old tag will be removed in 2.0.`);
           super.connectedCallback();
         }
       },
@@ -146,8 +154,10 @@ export function defineElement(tagName = 'mulling-status'): void {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'mulling-status': MullingElement;
-    /** @deprecated Renamed to `<mulling-status>`; removed in 2.0. */
-    'thinking-loader': MullingElement;
+    'pleasant-hint': PleasantHintElement;
+    /** @deprecated Renamed to `<pleasant-hint>`; removed in 2.0. */
+    'mulling-status': PleasantHintElement;
+    /** @deprecated Renamed to `<pleasant-hint>`; removed in 2.0. */
+    'thinking-loader': PleasantHintElement;
   }
 }

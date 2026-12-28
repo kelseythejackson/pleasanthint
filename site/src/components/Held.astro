@@ -1,0 +1,68 @@
+---
+// The robot from the landing page, holding up a live demo. It looks over the top of the screen, and its eyes follow the
+// first loader inside: up to think, across to search, down to write, smiling when done, flat after an error.
+// It's a drawing, hidden from screen readers. The demo inside says everything itself.
+const outline = {
+  stroke: 'var(--ink)',
+  'stroke-width': '2.2',
+  'stroke-linejoin': 'round',
+  'stroke-linecap': 'round',
+  fill: 'var(--paper)',
+} as const;
+---
+<div class="not-content held" data-held>
+  <svg class="head" viewBox="0 0 236 116" aria-hidden="true">
+    <g {...outline}>
+      <path d="M115 40V18h6v22" />
+      <path d="M100 40q2-9 18-9t18 9z" fill="var(--tint)" />
+      <circle cx="118" cy="13" r="9" fill="var(--tint)" />
+      <rect x="4" y="62" width="15" height="42" rx="5" fill="var(--tint)" />
+      <rect x="217" y="62" width="15" height="42" rx="5" fill="var(--tint)" />
+      <rect x="17" y="40" width="202" height="110" rx="34" />
+      <rect x="33" y="54" width="170" height="90" rx="23" fill="var(--pale)" />
+      <g data-eyes></g>
+    </g>
+  </svg>
+  {['left', 'right'].map((side) => (
+    <svg class:list={['hand', side]} viewBox="0 0 40 78" aria-hidden="true">
+      <g {...outline}>{[2, 26, 50].map((y) => <rect x="2" y={y} width="37" height="22" rx="11" />)}</g>
+    </svg>
+  ))}
+  <div class="screen"><slot /></div>
+</div>
+
+<style>
+  .held { position: relative; margin-block: 2.2rem; padding: 0 1.6rem 1.4rem; border: var(--line); background: var(--dots); }
+  .head { display: block; width: 236px; height: 116px; margin: 1rem auto -2px; }
+  .hand { position: absolute; z-index: 1; top: calc(116px + 6.5rem); width: 40px; height: 78px; overflow: visible; }
+  .left { left: calc(1.6rem - 21px); }
+  .right { right: calc(1.6rem - 21px); transform: scaleX(-1); }
+  .screen { container-type: inline-size; position: relative; overflow: hidden; border: var(--line); border-radius: 26px; background: var(--paper); box-shadow: 0 7px 0 -1px var(--tint), 0 7px 0 .5px var(--ink); }
+  /* Phones have no room for the hands beside the screen. */
+  @media (max-width: 50rem) {
+    .held { margin-inline: -.35rem; padding: 0 .7rem 1rem; }
+    .head { width: 190px; height: 93px; }
+    .hand { display: none; }
+    .screen { border-radius: 20px; }
+  }
+</style>
+
+<script>
+  import type { State } from '../landing/dom.ts';
+  import { drawEyes, gaze } from '../landing/eyes.ts';
+
+  for (const held of document.querySelectorAll<HTMLElement>('[data-held]')) {
+    const face = held.querySelector<SVGGElement>('[data-eyes]');
+    const loader = held.querySelector('pleasant-hint');
+    if (!face || !loader) continue;
+    const draw = () => {
+      face.innerHTML = drawEyes(eyes.pose, 118, 86, 43, 19);
+    };
+    const eyes = gaze(draw);
+    // With no state, as when the playground opens, it looks as if it's thinking.
+    const follow = () => eyes.look((loader.getAttribute('state') || 'thinking') as State);
+    new MutationObserver(follow).observe(loader, { attributes: true, attributeFilter: ['state'] });
+    follow();
+    draw();
+  }
+</script>

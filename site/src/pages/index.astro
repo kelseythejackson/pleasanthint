@@ -1,0 +1,247 @@
+---
+// The landing page. It answers what a developer asks, in order: what is it, why not a spinner, how do I add it, which
+// loader do I choose, does it work for everyone, and is it right for my app? It has its own look (landing.css), so it's a
+// page of its own, outside the docs theme.
+import { allLoaders } from 'pleasanthint';
+import pkg from '../../../package.json';
+import sizes from '../data/sizes.json';
+import bigShoulders from '../fonts/big-shoulders-latin-wght-normal.woff2?url';
+import atkinson from '../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import '../styles/fonts.css';
+import '../styles/landing.css';
+import { body, glass, panel, still, voice } from '../landing/parts.ts';
+import { samples } from '../landing/samples.ts';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = new URL(`${base}/`, Astro.site).href;
+const repo = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
+const title = 'PleasantHint: calm, accessible loaders for AI interfaces';
+const description =
+  'Thinking, searching, writing, done. Twelve small loaders with reduced-motion versions and screen-reader announcements built in.';
+
+const states = [
+  { state: 'thinking', name: 'Thinking' },
+  { state: 'searching', name: 'Searching' },
+  { state: 'writing', name: 'Writing' },
+  { state: 'done', name: 'Done' },
+  { state: 'error', name: 'Error', shows: 'Something went wrong' },
+];
+
+const steps = [
+  { title: 'Install it', text: `All twelve loaders are ${sizes.everything}, or ${sizes.coreOne} with only one. No dependencies.` },
+  { title: 'Put it on the page', text: 'Place it where the answer will appear.' },
+  { title: 'Change the state', text: 'The old animation fades into the new one, and screen readers hear the change.' },
+];
+const frameworks = Object.keys(samples);
+
+const nameOf = (type: string) => allLoaders.find((l) => l.type === type)?.name ?? type;
+const code = (type: string, state?: string) =>
+  state ? `<pleasant-hint state="${state}" loader-${state}="${type}"></pleasant-hint>` : `<pleasant-hint type="${type}"></pleasant-hint>`;
+const groups = [
+  { title: 'For thinking', state: 'thinking', types: ['breath', 'orbit', 'ember'] },
+  { title: 'For searching', state: 'searching', types: ['murmur', 'skim', 'sweep'] },
+  { title: 'For writing', state: 'writing', types: ['tide', 'scribble', 'coil'] },
+  { title: 'For anything else', types: ['blink', 'pond', 'hum'] },
+];
+const chosen = 'orbit';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbf8f3" />
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="preload" href={bigShoulders} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={atkinson} as="font" type="font/woff2" crossorigin />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content="en" />
+    <meta property="og:site_name" content="PleasantHint" />
+    <meta property="og:title" content="PleasantHint: loaders that show what your AI is doing" />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href={`${base}/`} translate="no">PleasantHint</a>
+      <nav aria-label="Main">
+        <a href={`${base}/start/introduction/`}>Docs</a>
+        <a class="wide" href={`${base}/guides/loaders/`}>Loaders</a>
+        <a href={repo}>GitHub</a>
+        <button type="button" data-pause-all><span data-pause-text>Pause motion</span></button>
+      </nav>
+    </header>
+    <div class="rule" aria-hidden="true"></div>
+
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <h1>Loading animations that<br /> show what your AI is doing</h1>
+        <div class="spread">
+          <div class="intro">
+            <p class="lead">PleasantHint is a free, open-source library for chat and agent apps. Tell it whether the AI is thinking, searching or writing, and the animation changes to match.</p>
+            <div class="actions">
+              <a class="btn" href={`${base}/start/quick-start/`}>Read the quick start</a>
+              <span class="command"><code id="install">npm install pleasanthint</code><button type="button" data-copy="#install" aria-label="Copy the install command">Copy</button></span>
+            </div>
+          </div>
+          <div class="figure robot" id="robot">
+            <svg aria-hidden="true"></svg>
+            <div class="demo" id="demo">
+              <div class="chat" id="chat" role="group" aria-label="Example chat">
+                <p class="question">Find a quiet café near the station</p>
+                <div class="now"><pleasant-hint id="cue" state="thinking" size="60" decorative></pleasant-hint><b id="says">Thinking</b></div>
+                <p class="answer" id="answer"></p>
+                <button type="button" class="again" id="again" hidden>Try again</button>
+              </div>
+              <div class="controls" id="controls">
+                <p id="ask">What is the AI doing?</p>
+                <code id="state-code">state="thinking"</code>
+                <button type="button" id="play" hidden>Play it through</button>
+                <div class="keys" id="states" role="radiogroup" aria-labelledby="ask">
+                  {states.map(({ state, name }, i) => (
+                    <button type="button" role="radio" aria-checked={String(i === 0)} tabindex={i === 0 ? 0 : -1} data-state={state}>{name}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="heading">
+          <h2>People can see what they’re waiting for</h2>
+          <p>AI answers often take a few seconds and several steps.</p>
+        </div>
+        <div class="compare" id="cues">
+          <div>
+            <h3>With a spinner</h3>
+            <ul role="list"><li><i class="spinner" aria-hidden="true"></i>Loading…</li></ul>
+          </div>
+          <div>
+            <h3>With PleasantHint</h3>
+            <ul role="list">
+              {states.map(({ state, name, shows }) => <li><pleasant-hint state={state} size="76" decorative></pleasant-hint>{shows ?? name}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps">
+        <div class="heading">
+          <h2>Add it in three steps</h2>
+          <p>Your app already knows when the AI starts a tool or sends its first words. Pass that on as a state.</p>
+        </div>
+        <div class="keys" id="frameworks" role="radiogroup" aria-label="Framework">
+          {frameworks.map((name, i) => (
+            <button type="button" role="radio" aria-checked={String(i === 0)} tabindex={i === 0 ? 0 : -1} data-code={JSON.stringify(samples[name])}>{name}</button>
+          ))}
+        </div>
+        <ol role="list">
+          {steps.map((step, i) => (
+            <li>
+              <div><h3>{i + 1}. {step.title}</h3><p>{step.text}</p></div>
+              <div class="code"><pre><code id={`step-${i + 1}`}>{samples[frameworks[0]][i]}</code></pre><button type="button" data-copy={`#step-${i + 1}`} aria-label={`Copy step ${i + 1}`}>Copy</button></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section>
+        <div class="heading">
+          <h2>Choose how it looks</h2>
+          <p>Each state comes with a loader already. Swap in any of the twelve, and set the size, color and words.</p>
+        </div>
+        <div class="loaders" id="loaders" role="radiogroup" aria-label="Loader">
+          {groups.map((group) => (
+            <div>
+              <h3>{group.title}</h3>
+              <div class="tiles">
+                {group.types.map((type) => (
+                  <button type="button" role="radio" aria-checked={String(type === chosen)} tabindex={type === chosen ? 0 : -1} data-code={code(type, group.state)}>
+                    <span class="face"><pleasant-hint type={type} size="56" decorative></pleasant-hint></span><b>{nameOf(type)}</b>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="code"><pre><code id="loader-code">{code(chosen, 'thinking')}</code></pre><button type="button" data-copy="#loader-code" aria-label="Copy the loader code">Copy</button></div>
+      </section>
+
+      <section class="everyone">
+        <div class="heading">
+          <h2>It works for everyone, by default</h2>
+          <p>PleasantHint meets WCAG 2.1 AA, the common accessibility standard, for everything it draws and announces.</p>
+        </div>
+        <div class="figure works" role="group" aria-label="The robot’s screen, opened up">
+          <div class="opened" id="opened">
+            <svg aria-hidden="true"><g data-camera>
+              <path data-guides fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="10 7"></path>
+              <g data-part set:html={body} />
+              <g data-part set:html={voice} />
+              <g data-part set:html={still} />
+              <g data-part set:html={panel} />
+            </g></svg>
+            <div class="spot" data-spot aria-hidden="true"><pleasant-hint state="thinking" decorative></pleasant-hint></div>
+            <svg aria-hidden="true"><g data-camera><g data-glass set:html={glass} /><path data-leads fill="none" stroke="var(--ink)" stroke-width="1.5"></path></g></svg>
+            <div class="label" id="voice-label">Screen reader announcements<small>Says each change once</small></div>
+            <div class="label" id="still-label">Reduced motion<small></small></div>
+          </div>
+          <div class="bar">
+            <button type="button" role="switch" aria-checked="false" id="reduced"><i aria-hidden="true"></i><span>Reduced motion</span></button>
+            <button type="button" class="btn" id="replay">Replay animation</button>
+          </div>
+        </div>
+        <div class="reasons">
+          <div>
+            <h3>Holds still when asked</h3>
+            <p>Some people turn on reduced motion because movement makes them unwell. They get a still version, with nothing for you to set up.</p>
+          </div>
+          <div>
+            <h3>Speaks each change once</h3>
+            <p>During one answer, someone using a screen reader hears:</p>
+            <ol class="spoken" id="spoken" role="list"><li>“Thinking”</li><li>“Searching”</li><li>“Writing”</li><li>“Done”</li></ol>
+            <p>An error interrupts. Everything else waits its turn.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="fit">
+        <h2>Is it right for your app?</h2>
+        <div class="pair">
+          <div>
+            <h3>Use PleasantHint when</h3>
+            <ul role="list"><li>Your AI takes a few seconds to answer</li><li>Your app knows which step it’s on</li><li>You use React, Vue, plain HTML or anything else</li></ul>
+          </div>
+          <div>
+            <h3>Use something else when</h3>
+            <ul role="list"><li>You know the percentage: use a progress bar</li><li>The wait is under a second: show nothing</li><li>A whole page is loading: use a skeleton, gray shapes that preview the layout</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="end">
+        <h2>Put it in your app</h2>
+        <div class="actions"><a class="btn" href={`${base}/start/quick-start/`}>Read the quick start</a></div>
+        <ul class="links" role="list">
+          <li><a href={`${base}/guides/streaming/`}>Connect it to a streaming answer</a></li>
+          <li><a href={`${base}/guides/ai-sdk-chat/`}>Use it with the Vercel AI SDK</a></li>
+          <li><a href={`${base}/guides/loaders/`}>Try every option in the playground</a></li>
+          <li><a href={`${base}/accessibility/`}>Read the accessibility details</a></li>
+        </ul>
+        <p>MIT license. Works in current Chrome, Edge, Firefox and Safari.</p>
+      </section>
+    </main>
+    <script>
+      import '../landing/page.ts';
+    </script>
+  </body>
+</html>
