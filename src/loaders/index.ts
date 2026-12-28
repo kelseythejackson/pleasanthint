@@ -1,15 +1,15 @@
 /**
- * mulling/loaders: the built-in loaders, one per file. Import only the ones you use and pass them to `use()`.
+ * pleasanthint/loaders: the built-in loaders, one per file. Import only the ones you use and pass them to `use()`.
  *
  * ```js
- * import { mount, use } from 'mulling/core';
- * import { coil, tide } from 'mulling/loaders';
+ * import { mount, use } from 'pleasanthint/core';
+ * import { coil, tide } from 'pleasanthint/loaders';
  * use(coil, tide);
  * ```
  *
  * Each export is a plain object, so bundlers drop the ones you don't import.
  *
- * @module mulling/loaders
+ * @module pleasanthint/loaders
  */
 import type { LoaderDef } from '../types';
 import { blink } from './blink';

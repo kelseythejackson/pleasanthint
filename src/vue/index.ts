@@ -1,9 +1,9 @@
 /**
- * mulling/vue: the Vue component, with every built-in loader registered.
- * For a smaller bundle use 'mulling/vue/core' and register loaders yourself.
+ * pleasanthint/vue: the Vue component, with every built-in loader registered.
+ * For a smaller bundle use 'pleasanthint/vue/core' and register loaders yourself.
  *
- * @module mulling/vue
+ * @module pleasanthint/vue
  */
 import '../index';
 
-export { Mulling, ThinkingLoader } from './Mulling';
+export { PleasantHint, Mulling, ThinkingLoader } from './PleasantHint';

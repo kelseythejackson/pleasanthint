@@ -16,7 +16,7 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 
 for (const theme of ['dark', 'light']) {
-  const dir = mkdtempSync(join(tmpdir(), `mulling-gif-${theme}-`));
+  const dir = mkdtempSync(join(tmpdir(), `pleasanthint-gif-${theme}-`));
   const page = await browser.newPage({ viewport: { width: 960, height: 360 }, deviceScaleFactor: 2 });
   await page.goto(`${URL}?clean&theme=${theme}`);
   await page.waitForTimeout(500);

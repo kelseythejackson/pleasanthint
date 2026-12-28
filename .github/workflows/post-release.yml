@@ -34,12 +34,12 @@ jobs:
           for tag in $(gh release list -R "$GITHUB_REPOSITORY" --json tagName,isDraft \
               -q '[.[] | select(.isDraft)] | reverse | .[].tagName'); do
             version="${tag#v}"
-            if npm view "mulling@$version" version > /dev/null 2>&1; then
+            if npm view "pleasanthint@$version" version > /dev/null 2>&1; then
               notes=$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json body -q .body)
               integrity=$(grep -o 'sha384-[A-Za-z0-9+/=]*' <<< "$notes" | head -1)
               echo "version=$version" >> "$GITHUB_OUTPUT"
               echo "integrity=$integrity" >> "$GITHUB_OUTPUT"
-              echo "Finishing the release of mulling@$version" >> "$GITHUB_STEP_SUMMARY"
+              echo "Finishing the release of pleasanthint@$version" >> "$GITHUB_STEP_SUMMARY"
               break
             fi
           done
@@ -61,7 +61,7 @@ jobs:
           node-version: 24 # the newest Node that ships Corepack, which Yarn 4 needs
       - run: npm install -g pnpm@12
         if: matrix.pm == 'pnpm'
-      - run: bash scripts/smoke-install.sh "$PM" "mulling@$VERSION"
+      - run: bash scripts/smoke-install.sh "$PM" "pleasanthint@$VERSION"
         env:
           PM: ${{ matrix.pm }}
           VERSION: ${{ needs.find.outputs.version }}
@@ -87,8 +87,8 @@ jobs:
       - run: node scripts/smoke-cdn.mjs "$VERSION" "$INTEGRITY"
       - name: The published version has provenance from this repo's CI
         run: |
-          predicate=$(npm view "mulling@$VERSION" dist.attestations.provenance.predicateType)
-          test -n "$predicate" || { echo "mulling@$VERSION has no provenance"; exit 1; }
+          predicate=$(npm view "pleasanthint@$VERSION" dist.attestations.provenance.predicateType)
+          test -n "$predicate" || { echo "pleasanthint@$VERSION has no provenance"; exit 1; }
 
   publish:
     needs: [find, install, cdn]
@@ -106,12 +106,12 @@ jobs:
         run: |
           major="${VERSION%%.*}"
           for alias in "$major" latest; do
-            curl -fsS "https://purge.jsdelivr.net/npm/mulling@$alias/dist/mulling.umd.js" > /dev/null
+            curl -fsS "https://purge.jsdelivr.net/npm/pleasanthint@$alias/dist/pleasanthint.umd.js" > /dev/null
           done
           for _ in $(seq 20); do
             # Read the whole file: with pipefail, `curl | head` fails when head stops reading early.
-            file=$(curl -fsS "https://cdn.jsdelivr.net/npm/mulling@$major/dist/mulling.umd.js" || true)
-            if [[ "${file:0:200}" == *"mulling v$VERSION "* ]]; then exit 0; fi
+            file=$(curl -fsS "https://cdn.jsdelivr.net/npm/pleasanthint@$major/dist/pleasanthint.umd.js" || true)
+            if [[ "${file:0:200}" == *"pleasanthint v$VERSION "* ]]; then exit 0; fi
             sleep 30
           done
           echo "jsDelivr's @$major link still doesn't serve $VERSION"; exit 1

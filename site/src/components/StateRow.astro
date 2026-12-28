@@ -1,7 +1,7 @@
 ---
 // The five AI states, each with what it shows by default: a loader for the three working states (from the library,
 // so it can't fall out of date), a mark for the two endings. Captions name both.
-import { allLoaders, defaultStateLoaders } from 'mulling';
+import { allLoaders, defaultStateLoaders } from 'pleasanthint';
 import Loader from './Loader.astro';
 const { size = 32 } = Astro.props as { size?: number };
 const nameOf = (type: string) => allLoaders.find((l) => l.type === type)?.name ?? type;
@@ -13,7 +13,7 @@ const states = [
   { id: 'error', shows: 'exclamation mark' },
 ];
 ---
-<div class="not-content state-row site-card">
+<div class="not-content state-row">
   {states.map((s) => (
     <figure>
       <Loader state={s.id} size={size} />
@@ -22,18 +22,16 @@ const states = [
   ))}
 </div>
 <style>
-  .state-row { display: grid; grid-template-columns: repeat(5, 1fr); padding: var(--site-space-24) var(--site-space-8) var(--site-space-16); margin-block: var(--site-space-24); }
-  figure { display: flex; flex-direction: column; align-items: center; gap: var(--site-space-12); margin: 0; }
-  /* The state name in mono, as code; what it shows under it in the text face. A span, not <code>, so the docs'
-     inline-code chip doesn't override it. */
-  figcaption { display: flex; flex-direction: column; align-items: center; gap: var(--site-space-2); font-size: var(--sl-text-xs); line-height: 1.4; text-align: center; }
-  .state { font-family: var(--__sl-font-mono); color: var(--sl-color-white); }
-  .shows { color: var(--sl-color-gray-3); }
-  /* Phones: the three working states in one row, the two endings under a hairline. The split teaches
+  .state-row { display: grid; grid-template-columns: repeat(5, 1fr); padding: 1.5rem .5rem 1rem; margin-block: 1.5rem; border: var(--line); background: var(--pale); }
+  figure { display: flex; flex-direction: column; align-items: center; gap: .75rem; margin: 0; }
+  figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.4; text-align: center; }
+  .state { font: 800 var(--label-large)/1.1 var(--display); color: var(--ink); }
+  .shows { font-size: 1rem; color: var(--gray); }
+  /* Phones: the three working states in one row, the two endings under a rule. The split teaches
      "working, then an ending". */
   @media (max-width: 30rem) {
-    .state-row { grid-template-columns: repeat(6, 1fr); row-gap: var(--site-space-16); }
+    .state-row { grid-template-columns: repeat(6, 1fr); row-gap: 1rem; }
     figure { grid-column: span 2; }
-    figure:nth-child(4), figure:nth-child(5) { grid-column: span 3; padding-top: var(--site-space-16); border-top: 1px solid var(--sl-color-hairline); }
+    figure:nth-child(4), figure:nth-child(5) { grid-column: span 3; padding-top: 1rem; border-top: 1px solid var(--rule); }
   }
 </style>

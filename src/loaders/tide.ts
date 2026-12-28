@@ -9,11 +9,11 @@ export const tide: CssLoaderDef = {
   base: 1.3,
   // Three wide bars rather than five thin ones, so they stay apart at 16px instead of blurring together.
   // Each bar's offset comes from the stylesheet, not a style attribute, which strict CSPs block.
-  html: '<div class="mulling-tide"><i class="mulling-animate"></i><i class="mulling-animate"></i><i class="mulling-animate"></i></div>',
+  html: '<div class="pleasanthint-tide"><i class="pleasanthint-animate"></i><i class="pleasanthint-animate"></i><i class="pleasanthint-animate"></i></div>',
   css: `
-.mulling-tide{display:flex;gap:14%;align-items:center;width:58%;height:62%}
-.mulling-tide i{flex:1;height:100%;border-radius:99px;background:var(--mulling-color);animation:mulling-tide var(--mulling-duration) ease-in-out infinite;animation-delay:calc(var(--mulling-duration) * var(--mulling-d,0))}
-.mulling-tide i:nth-child(2){--mulling-d:-.36}.mulling-tide i:nth-child(3){--mulling-d:-.17}
-@keyframes mulling-tide{0%,100%{transform:scaleY(.3)}40%{transform:scaleY(1)}70%{transform:scaleY(.5)}}
+.pleasanthint-tide{display:flex;gap:14%;align-items:center;width:58%;height:62%}
+.pleasanthint-tide i{flex:1;height:100%;border-radius:99px;background:var(--pleasanthint-color);animation:pleasanthint-tide var(--pleasanthint-duration) ease-in-out infinite;animation-delay:calc(var(--pleasanthint-duration) * var(--pleasanthint-d,0))}
+.pleasanthint-tide i:nth-child(2){--pleasanthint-d:-.36}.pleasanthint-tide i:nth-child(3){--pleasanthint-d:-.17}
+@keyframes pleasanthint-tide{0%,100%{transform:scaleY(.3)}40%{transform:scaleY(1)}70%{transform:scaleY(.5)}}
 `,
 };

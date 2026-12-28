@@ -1,10 +1,10 @@
-// Registers <mulling-status> from the library's source, and applies the site-wide pause setting.
-// Every demo on the site is a <mulling-status>: its shadow root keeps the docs theme's CSS out.
-import { defineElement } from 'mulling';
+// Registers <pleasant-hint> from the library's source, and applies the site-wide pause setting.
+// Every demo on the site is a <pleasant-hint>: its shadow root keeps the docs theme's CSS out.
+import { defineElement } from 'pleasanthint';
 
 defineElement();
 
-const KEY = 'mulling-site-paused';
+const KEY = 'pleasanthint-site-paused';
 
 /** Fired on document when the site-wide pause changes, so demos with their own pause control can follow it. */
 export const PAUSE_EVENT = 'site-pause-change';
@@ -23,7 +23,7 @@ export function sitePaused(): boolean {
 
 /** Pause or resume every loader on the page (WCAG 2.2.2), and remember the choice for later pages. */
 export function setSitePaused(paused: boolean): void {
-  for (const el of document.querySelectorAll('mulling-status')) el.toggleAttribute('paused', paused);
+  for (const el of document.querySelectorAll('pleasant-hint')) el.toggleAttribute('paused', paused);
   document.documentElement.toggleAttribute('data-loaders-paused', paused);
   try {
     sessionStorage.setItem(KEY, paused ? '1' : '0');

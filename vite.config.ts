@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
       target: 'es2020', // the browsers the docs promise, as in vite.umd.config.ts; raising it is a breaking change
       lib: {
         entry: {
-          mulling: 'src/index.ts',
+          pleasanthint: 'src/index.ts',
           core: 'src/core.ts',
           loaders: 'src/loaders/index.ts',
           react: 'src/react/index.ts',

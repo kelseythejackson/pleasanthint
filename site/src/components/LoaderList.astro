@@ -1,7 +1,7 @@
 ---
 // One section per built-in loader, from the library's own definitions. The sections are unnamed, so they
 // aren't twelve extra landmarks; each one's h3 already gives the page its structure.
-import { allLoaders, defaultStateLoaders } from 'mulling';
+import { allLoaders, defaultStateLoaders } from 'pleasanthint';
 import { goodFor } from '../data/loader-uses';
 import Loader from './Loader.astro';
 const defaultFor = (type: string) =>
@@ -12,7 +12,7 @@ const defaultFor = (type: string) =>
 <div class="list">
   {allLoaders.map((l) => (
     <section class="item">
-      <div class="not-content art site-card">
+      <div class="not-content art">
         <Loader type={l.type} size={64} />
         <Loader type={l.type} size={20} />
       </div>
@@ -30,13 +30,13 @@ const defaultFor = (type: string) =>
   ))}
 </div>
 <style>
-  .item { display: grid; grid-template-columns: 9.5rem 1fr; gap: var(--site-space-24); align-items: start; padding-block: var(--site-space-20); border-top: 1px solid var(--sl-color-hairline); }
-  .art { display: flex; align-items: center; justify-content: space-around; height: 7rem; background: var(--sl-color-gray-6); }
-  h3 { margin: 0 !important; display: flex; gap: var(--site-space-8); align-items: baseline; }
-  h3 code { font-size: var(--sl-text-xs) !important; font-weight: 400; color: var(--sl-color-gray-3); }
-  .text p { margin: var(--site-space-4) 0 var(--site-space-8) !important; color: var(--sl-color-gray-3); }
-  dl { display: grid; grid-template-columns: 8rem 1fr; gap: var(--site-space-4) var(--site-space-16); margin: 0; font-size: var(--sl-text-sm); }
-  dt { color: var(--sl-color-gray-3); }
-  dd { margin: 0; color: var(--sl-color-white); }
-  @media (max-width: 30rem) { .item { grid-template-columns: 1fr; } }
+  .item { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; align-items: start; padding-block: 1.8rem; border-top: var(--line); }
+  .art { display: flex; align-items: center; justify-content: space-around; height: 8.5rem; background: var(--pale); }
+  .text h3 { display: flex; flex-wrap: wrap; gap: 0 .5rem; align-items: baseline; margin: 0; font-size: var(--sl-text-h3); font-weight: 800; }
+  .text h3 code { font-size: 1rem; }
+  .text p { margin: .25rem 0 .5rem; color: var(--text); }
+  dl { display: grid; grid-template-columns: 9rem 1fr; gap: .25rem 1rem; margin: 0; }
+  dt { color: var(--ink); font: 600 var(--label)/1.4 var(--display); }
+  dd { margin: 0; color: var(--text); }
+  @media (max-width: 50rem) { .item { grid-template-columns: 1fr; } }
 </style>

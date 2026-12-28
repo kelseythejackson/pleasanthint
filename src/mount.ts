@@ -104,7 +104,7 @@ export interface LoaderHandle {
   destroy(): void;
 }
 
-/** How long the old loader takes to fade out when the state changes. Matches `.mulling-layer` in the styles. */
+/** How long the old loader takes to fade out when the state changes. Matches `.pleasanthint-layer` in the styles. */
 const CROSSFADE_MS = 200;
 
 /** What is drawn: a looping loader or one of the endings. */
@@ -186,13 +186,13 @@ interface Layer {
  */
 export function mount(target: HTMLElement | ShadowRoot, options: MountOptions = {}): LoaderHandle {
   if (!target || typeof (target as Node).appendChild !== 'function') {
-    throw new TypeError(`mulling: mount() needs an element to render into, but got ${target === null ? 'null' : typeof target}.`);
+    throw new TypeError(`pleasanthint: mount() needs an element to render into, but got ${target === null ? 'null' : typeof target}.`);
   }
   let opts: Resolved = merge(DEFAULTS, options);
   const doc = target.ownerDocument as Document;
 
   const host = doc.createElement('span');
-  host.className = 'mulling-host';
+  host.className = 'pleasanthint-host';
   // Words for screen readers when announce is 'off': live regions speak content changes, not aria-label changes.
   const words = doc.createElement('span');
   words.style.cssText =
@@ -221,13 +221,13 @@ export function mount(target: HTMLElement | ShadowRoot, options: MountOptions = 
   const reduced = () => (opts.reducedMotion === 'auto' ? prefersReducedMotion() : opts.reducedMotion);
 
   function applyCommon(): void {
-    host.style.setProperty('--mulling-size', `${opts.size}px`);
-    host.style.setProperty('--mulling-set-color', opts.color);
+    host.style.setProperty('--pleasanthint-size', `${opts.size}px`);
+    host.style.setProperty('--pleasanthint-set-color', opts.color);
     // The host carries the color, so canvas loaders can read it back resolved: var(), oklch() and the rest work.
     // In forced-colors mode the stylesheet's system color must win, so no inline color is set.
     if (opts.color === 'currentColor' || forcedColors()) host.style.removeProperty('color');
     else host.style.color = opts.color;
-    host.classList.toggle('mulling-paused', opts.paused);
+    host.classList.toggle('pleasanthint-paused', opts.paused);
     const label = resolveLabel(opts);
 
     if (label === null) {
@@ -277,7 +277,7 @@ export function mount(target: HTMLElement | ShadowRoot, options: MountOptions = 
   function cssLayer(el: HTMLElement, html: string, base: number, contrastVar?: string): Omit<Layer, 'el' | 'visual' | 'def'> {
     el.setAttribute('aria-hidden', 'true');
     const wrap = doc.createElement('span');
-    wrap.className = 'mulling-wrap';
+    wrap.className = 'pleasanthint-wrap';
     wrap.innerHTML = html;
     el.appendChild(wrap);
     const syncFreeze = freezer(el);
@@ -308,9 +308,9 @@ export function mount(target: HTMLElement | ShadowRoot, options: MountOptions = 
       apply(change) {
         if (change === 'dpr') return; // CSS is resolution-independent
         const duration = `${base / opts.speed}s`;
-        wrap.style.setProperty('--mulling-duration', duration);
-        wrap.style.setProperty('--tl-dur', duration); // read by custom loaders written before 1.0
-        wrap.classList.toggle('mulling-reduced', reduced());
+        // The last two are read by custom loaders written for the library's earlier names.
+        for (const name of ['--pleasanthint-duration', '--mulling-duration', '--tl-dur']) wrap.style.setProperty(name, duration);
+        wrap.classList.toggle('pleasanthint-reduced', reduced());
         if (contrastVar) setContrast(contrastVar);
         syncFreeze();
         if (change === 'theme') keepClock();
@@ -363,7 +363,7 @@ export function mount(target: HTMLElement | ShadowRoot, options: MountOptions = 
         if (change !== 'dpr') resolveColor();
         job.interval = frameInterval(opts);
         const calm = reduced();
-        canvas.classList.toggle('mulling-calm', calm);
+        canvas.classList.toggle('pleasanthint-calm', calm);
         if (calm || opts.time !== undefined || opts.paused) {
           // Still picture: draw once and leave the loop. A calm loader fades through CSS instead;
           // a paused one stays exactly where it stopped.
@@ -372,7 +372,7 @@ export function mount(target: HTMLElement | ShadowRoot, options: MountOptions = 
             // `time` is scaled by speed, as CSS loaders' durations are, so both kinds freeze at the same pose.
             draw(opts.time !== undefined ? opts.time * opts.speed : opts.paused && !calm ? t : 0.9);
           } catch (err) {
-            console.error(`mulling: the "${def.type}" loader threw while drawing.`, err);
+            console.error(`pleasanthint: the "${def.type}" loader threw while drawing.`, err);
           }
         } else {
           addToLoop(job, canvas);
@@ -386,7 +386,7 @@ export function mount(target: HTMLElement | ShadowRoot, options: MountOptions = 
 
   function createLayer(visual: Visual): Layer {
     const el = doc.createElement('span');
-    el.className = 'mulling-layer';
+    el.className = 'pleasanthint-layer';
     if (visual.kind === 'mark') return { el, visual, def: null, ...cssLayer(el, endMarks[visual.state], 1) };
 
     const def = resolveLoader(visual.type);
@@ -409,7 +409,7 @@ export function mount(target: HTMLElement | ShadowRoot, options: MountOptions = 
     current = next;
     const fade = prev !== null && opts.time === undefined && typeof requestAnimationFrame !== 'undefined';
 
-    if (fade) next.el.classList.add('mulling-in');
+    if (fade) next.el.classList.add('pleasanthint-in');
     host.appendChild(next.el);
     next.apply();
 
@@ -418,8 +418,8 @@ export function mount(target: HTMLElement | ShadowRoot, options: MountOptions = 
       removeLayer(prev);
       return;
     }
-    requestAnimationFrame(() => next.el.classList.remove('mulling-in'));
-    prev.el.classList.add('mulling-out');
+    requestAnimationFrame(() => next.el.classList.remove('pleasanthint-in'));
+    prev.el.classList.add('pleasanthint-out');
     const entry = {
       layer: prev,
       timer: setTimeout(() => {

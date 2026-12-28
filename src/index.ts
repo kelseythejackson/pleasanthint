@@ -1,8 +1,8 @@
 /**
- * mulling: the complete library, with every built-in loader registered.
- * For a smaller bundle, import from 'mulling/core' and 'mulling/loaders' instead.
+ * pleasanthint: the complete library, with every built-in loader registered.
+ * For a smaller bundle, import from 'pleasanthint/core' and 'pleasanthint/loaders' instead.
  *
- * @module mulling
+ * @module pleasanthint
  */
 import { allLoaders } from './loaders';
 import { use } from './registry';

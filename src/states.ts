@@ -30,12 +30,12 @@ export function isEndState(state: LoaderState): state is EndState {
 /** Markup for the two endings. Strokes use pathLength="1" so the CSS can draw them on at any size. */
 export const endMarks: Record<EndState, string> = {
   done:
-    '<svg class="mulling-mark mulling-done" viewBox="0 0 24 24" aria-hidden="true">' +
-    '<circle class="mulling-ring mulling-animate" cx="12" cy="12" r="10"/>' +
-    '<path class="mulling-stroke mulling-animate" pathLength="1" d="M7.5 12.4l3.1 3.1 5.9-6.4"/></svg>',
+    '<svg class="pleasanthint-mark pleasanthint-done" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<circle class="pleasanthint-ring pleasanthint-animate" cx="12" cy="12" r="10"/>' +
+    '<path class="pleasanthint-stroke pleasanthint-animate" pathLength="1" d="M7.5 12.4l3.1 3.1 5.9-6.4"/></svg>',
   error:
-    '<svg class="mulling-mark mulling-error" viewBox="0 0 24 24" aria-hidden="true">' +
-    '<circle class="mulling-ring mulling-animate" cx="12" cy="12" r="10"/>' +
-    '<path class="mulling-stroke mulling-animate" pathLength="1" d="M12 7.2v6"/>' +
-    '<path class="mulling-dot mulling-animate" d="M12 16.8v.01"/></svg>',
+    '<svg class="pleasanthint-mark pleasanthint-error" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<circle class="pleasanthint-ring pleasanthint-animate" cx="12" cy="12" r="10"/>' +
+    '<path class="pleasanthint-stroke pleasanthint-animate" pathLength="1" d="M12 7.2v6"/>' +
+    '<path class="pleasanthint-dot pleasanthint-animate" d="M12 16.8v.01"/></svg>',
 };

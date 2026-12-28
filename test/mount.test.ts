@@ -14,9 +14,9 @@ describe('mount', () => {
       const el = document.createElement('div');
       document.body.appendChild(el);
       const handle = mount(el, { type });
-      expect(el.querySelector('.mulling-host')).not.toBeNull();
+      expect(el.querySelector('.pleasanthint-host')).not.toBeNull();
       handle.destroy();
-      expect(el.querySelector('.mulling-host')).toBeNull();
+      expect(el.querySelector('.pleasanthint-host')).toBeNull();
     }
   });
 
@@ -40,18 +40,18 @@ describe('mount', () => {
     const el = document.createElement('div');
     document.body.appendChild(el);
     const handle = mount(el, { type: 'orbit', reducedMotion: true });
-    expect(el.querySelector('.mulling-wrap')!.classList.contains('mulling-reduced')).toBe(true);
+    expect(el.querySelector('.pleasanthint-wrap')!.classList.contains('pleasanthint-reduced')).toBe(true);
     handle.update({ reducedMotion: false });
-    expect(el.querySelector('.mulling-wrap')!.classList.contains('mulling-reduced')).toBe(false);
+    expect(el.querySelector('.pleasanthint-wrap')!.classList.contains('pleasanthint-reduced')).toBe(false);
   });
 
   it('applies size, color and speed', () => {
     const el = document.createElement('div');
     document.body.appendChild(el);
     const handle = mount(el, { type: 'breath', size: 32, color: 'red', speed: 2 });
-    expect(handle.element.style.getPropertyValue('--mulling-size')).toBe('32px');
-    expect(handle.element.style.getPropertyValue('--mulling-set-color')).toBe('red');
-    expect((el.querySelector('.mulling-wrap') as HTMLElement).style.getPropertyValue('--mulling-duration')).toBe('1.6s');
+    expect(handle.element.style.getPropertyValue('--pleasanthint-size')).toBe('32px');
+    expect(handle.element.style.getPropertyValue('--pleasanthint-set-color')).toBe('red');
+    expect((el.querySelector('.pleasanthint-wrap') as HTMLElement).style.getPropertyValue('--pleasanthint-duration')).toBe('1.6s');
   });
 
   it('swaps between CSS and canvas loaders without remounting', () => {
@@ -60,7 +60,7 @@ describe('mount', () => {
     const handle = mount(el, { type: 'tide' });
     handle.update({ type: 'pond' });
     expect(el.querySelector('canvas')).not.toBeNull();
-    expect(el.querySelectorAll('.mulling-host').length).toBe(1);
+    expect(el.querySelectorAll('.pleasanthint-host').length).toBe(1);
   });
 
   it('injects its stylesheet only once', () => {
@@ -69,18 +69,18 @@ describe('mount', () => {
       document.body.appendChild(el);
       mount(el);
     }
-    expect(document.querySelectorAll('style[data-mulling]').length).toBe(1);
+    expect(document.querySelectorAll('style[data-pleasanthint]').length).toBe(1);
   });
 });
 
-describe('<mulling-status>', () => {
+describe('<pleasant-hint>', () => {
   it('renders inside its shadow root and reacts to attribute changes', () => {
     defineElement();
-    const el = document.createElement('mulling-status');
+    const el = document.createElement('pleasant-hint');
     el.setAttribute('type', 'blink');
     el.setAttribute('label', 'Thinking');
     document.body.appendChild(el);
-    const host = el.shadowRoot!.querySelector('.mulling-host')!;
+    const host = el.shadowRoot!.querySelector('.pleasanthint-host')!;
     expect(host.getAttribute('aria-label')).toBe('Thinking');
     el.setAttribute('decorative', '');
     expect(host.getAttribute('aria-hidden')).toBe('true');
@@ -92,10 +92,10 @@ describe('undefined options (as framework props often pass them)', () => {
     const el = document.createElement('div');
     document.body.appendChild(el);
     const handle = mount(el, { type: undefined, size: undefined, color: undefined, speed: undefined, reducedMotion: undefined });
-    expect(handle.element.style.getPropertyValue('--mulling-size')).toBe('20px');
-    expect(el.querySelector('.mulling-breath')).not.toBeNull();
+    expect(handle.element.style.getPropertyValue('--pleasanthint-size')).toBe('20px');
+    expect(el.querySelector('.pleasanthint-breath')).not.toBeNull();
     handle.update({ size: 40 });
     handle.update({ size: undefined });
-    expect(handle.element.style.getPropertyValue('--mulling-size')).toBe('20px');
+    expect(handle.element.style.getPropertyValue('--pleasanthint-size')).toBe('20px');
   });
 });

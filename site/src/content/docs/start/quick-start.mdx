@@ -6,7 +6,7 @@ description: Show a loader that follows what your AI is doing, in a few lines.
 import { Tabs, TabItem, Steps } from '@astrojs/starlight/components';
 import StreamDemo from '../../../components/StreamDemo.astro';
 
-These steps start from an installed Mulling. If you haven't added it yet, start with [Installation](../installation/).
+These steps start from an installed PleasantHint. If you haven't added it yet, start with [Installation](../installation/).
 
 <Steps>
 
@@ -15,31 +15,31 @@ These steps start from an installed Mulling. If you haven't added it yet, start 
    <Tabs syncKey="framework">
    <TabItem label="HTML">
    ```html
-   <mulling-status state="thinking"></mulling-status>
+   <pleasant-hint state="thinking"></pleasant-hint>
    ```
    </TabItem>
    <TabItem label="JS">
    ```js
-   import { mount } from 'mulling';
+   import { mount } from 'pleasanthint';
 
    const loader = mount(document.querySelector('#status'), { state: 'thinking' });
    ```
    </TabItem>
    <TabItem label="React">
    ```tsx
-   import { Mulling } from 'mulling/react';
+   import { PleasantHint } from 'pleasanthint/react';
 
-   <Mulling state={status} />
+   <PleasantHint state={status} />
    ```
    </TabItem>
    <TabItem label="Vue">
    ```vue
    <script setup>
-   import { Mulling } from 'mulling/vue';
+   import { PleasantHint } from 'pleasanthint/vue';
    </script>
 
    <template>
-     <Mulling :state="status" />
+     <PleasantHint :state="status" />
    </template>
    ```
    </TabItem>
@@ -50,7 +50,7 @@ These steps start from an installed Mulling. If you haven't added it yet, start 
    <Tabs syncKey="framework">
    <TabItem label="HTML">
    ```js
-   const loader = document.querySelector('mulling-status');
+   const loader = document.querySelector('pleasant-hint');
    loader.setAttribute('state', 'writing'); // when the first words arrive
    ```
    </TabItem>

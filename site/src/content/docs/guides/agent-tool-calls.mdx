@@ -8,7 +8,7 @@ An agent is an AI that works in a loop: it thinks, uses a tool, reads the result
 This example answers questions from Wikipedia, with one tool that searches and one that reads an article. It's a complete Next.js chat in three files, written for version 7 of the [Vercel AI SDK](https://ai-sdk.dev/). In a Next.js app, install the packages:
 
 ```sh
-npm install mulling ai @ai-sdk/react zod
+npm install pleasanthint ai @ai-sdk/react zod
 ```
 
 ```tsx title="app/page.tsx"
@@ -17,8 +17,8 @@ npm install mulling ai @ai-sdk/react zod
 import { useState } from 'react';
 import { useChat } from '@ai-sdk/react';
 import { isToolUIPart, type ChatStatus } from 'ai';
-import { Mulling } from 'mulling/react';
-import type { LoaderState } from 'mulling';
+import { PleasantHint } from 'pleasanthint/react';
+import type { LoaderState } from 'pleasanthint';
 import type { AgentMessage } from '@/lib/agent';
 
 type Part = AgentMessage['parts'][number];
@@ -97,7 +97,7 @@ export default function Agent() {
       {/* Rendered from the first question on, so nothing is announced before then. */}
       {asked && (
         <p>
-          <Mulling state={state} labels={{ ...labels, [state]: words }} />{' '}
+          <PleasantHint state={state} labels={{ ...labels, [state]: words }} />{' '}
           {/* The same words for sighted readers; the loader already says them aloud. */}
           <span aria-hidden="true">{words}</span>
         </p>

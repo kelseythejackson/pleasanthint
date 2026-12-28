@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Add Mulling with one script tag, or from npm, pnpm or yarn, and see a loader on screen.
+description: Add PleasantHint with one script tag, or from npm, pnpm or yarn, and see a loader on screen.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -9,22 +9,22 @@ import ExactScriptTag from '../../../components/ExactScriptTag.astro';
 import pkg from '../../../../../package.json';
 import sizes from '../../../data/sizes.json';
 
-Add Mulling with a script tag, with nothing to set up, or from npm if your project has a bundler, the build tool that packages your app's code, such as Vite.
+Add PleasantHint with a script tag, with nothing to set up, or from npm if your project has a bundler, the build tool that packages your app's code, such as Vite.
 
 ## Add a script tag
 
 This works in any HTML page. Paste it where the loader should appear:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/mulling@1/dist/mulling.umd.js"></script>
-<script>Mulling.defineElement();</script>
+<script src="https://cdn.jsdelivr.net/npm/pleasanthint@1/dist/pleasanthint.umd.js"></script>
+<script>PleasantHint.defineElement();</script>
 
-<mulling-status state="thinking"></mulling-status>
+<pleasant-hint state="thinking"></pleasant-hint>
 ```
 
 You should see this, and screen readers hear “Thinking”:
 
-<div class="site-result site-result-live not-content"><Loader state="thinking" /> <span>Thinking</span></div>
+<div class="site-result not-content"><Loader state="thinking" /> <span>Thinking</span></div>
 
 It's 20px and takes the text color around it; set `color` and `size` to change that.
 
@@ -32,11 +32,11 @@ It's 20px and takes the text color around it; set `color` and `size` to change t
 
 ### Lock an exact version
 
-To load the same file every time, use this tag for <code>mulling@{pkg.version}</code> instead. The `integrity` hash makes the browser refuse to run the file if it ever differs from the one published, for example if the CDN were compromised. Update both the version and the hash when you upgrade; each release's notes on GitHub include its tag.
+To load the same file every time, use this tag for <code>pleasanthint@{pkg.version}</code> instead. The `integrity` hash makes the browser refuse to run the file if it ever differs from the one published, for example if the CDN were compromised. Update both the version and the hash when you upgrade; each release's notes on GitHub include its tag.
 
 <ExactScriptTag />
 
-Then add `Mulling.defineElement()` and your `<mulling-status>` element, as above.
+Then add `PleasantHint.defineElement()` and your `<pleasant-hint>` element, as above.
 
 ## Use a package manager
 
@@ -45,17 +45,17 @@ Then add `Mulling.defineElement()` and your `<mulling-status>` element, as above
    <Tabs syncKey="pkg">
    <TabItem label="npm">
    ```sh
-   npm install mulling
+   npm install pleasanthint
    ```
    </TabItem>
    <TabItem label="pnpm">
    ```sh
-   pnpm add mulling
+   pnpm add pleasanthint
    ```
    </TabItem>
    <TabItem label="yarn">
    ```sh
-   yarn add mulling
+   yarn add pleasanthint
    ```
    </TabItem>
    </Tabs>
@@ -65,45 +65,45 @@ Then add `Mulling.defineElement()` and your `<mulling-status>` element, as above
    <Tabs syncKey="framework">
    <TabItem label="JS">
    ```js title="main.js"
-   import { defineElement } from 'mulling';
+   import { defineElement } from 'pleasanthint';
 
    defineElement(); // once, where your app starts
    ```
 
    ```html title="index.html"
-   <mulling-status state="thinking"></mulling-status>
+   <pleasant-hint state="thinking"></pleasant-hint>
    ```
    </TabItem>
    <TabItem label="React">
    ```tsx title="Status.tsx"
-   import { Mulling } from 'mulling/react';
+   import { PleasantHint } from 'pleasanthint/react';
 
    export function Status() {
-     return <Mulling state="thinking" />;
+     return <PleasantHint state="thinking" />;
    }
    ```
    </TabItem>
    <TabItem label="Vue">
    ```vue title="Status.vue"
    <script setup>
-   import { Mulling } from 'mulling/vue';
+   import { PleasantHint } from 'pleasanthint/vue';
    </script>
 
    <template>
-     <Mulling state="thinking" />
+     <PleasantHint state="thinking" />
    </template>
    ```
    </TabItem>
    </Tabs>
 
-   You'll see the same loader, and screen readers hear “Thinking”. React and Vue aren't bundled: Mulling uses the copy your app already has.
+   You'll see the same loader, and screen readers hear “Thinking”. React and Vue aren't bundled: PleasantHint uses the copy your app already has.
 
-These imports include all twelve loaders, a {sizes.everything} download. To ship less, import from the `/core` entry points (paths you can import from, such as `mulling/react/core`) and add only the loaders you use; see [Bundle size](../../guides/bundle-size/).
+These imports include all twelve loaders, a {sizes.everything} download. To ship less, import from the `/core` entry points (paths you can import from, such as `pleasanthint/react/core`) and add only the loaders you use; see [Bundle size](../../guides/bundle-size/).
 
 ## Nothing appears?
 
-- Check that `defineElement()` runs, once. Without it, `<mulling-status>` is an empty tag. React and Vue components don't need it.
-- Open the browser's console. Mulling names the problem there, such as a misspelled state or loader, and suggests the nearest match.
+- Check that `defineElement()` runs, once. Without it, `<pleasant-hint>` is an empty tag. React and Vue components don't need it.
+- Open the browser's console. PleasantHint names the problem there, such as a misspelled state or loader, and suggests the nearest match.
 - A loader that's hidden, or inside a closed panel, stays silent until it's shown.
 - If the script tag is blocked, your site's [Content Security Policy](../../guides/csp/) may not allow `cdn.jsdelivr.net`.
 

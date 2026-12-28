@@ -1,10 +1,10 @@
 {
-  "name": "mulling",
+  "name": "pleasanthint",
   "version": "1.1.2",
   "description": "Loading states for AI chat and agents: thinking, searching, writing, done and error. Accessible, with calm reduced-motion versions. React, Vue and a web component.",
   "type": "module",
-  "main": "./dist/mulling.cjs",
-  "module": "./dist/mulling.js",
+  "main": "./dist/pleasanthint.cjs",
+  "module": "./dist/pleasanthint.js",
   "types": "./dist/types/index.d.ts",
   "typesVersions": {
     "*": {
@@ -35,11 +35,11 @@
     ".": {
       "import": {
         "types": "./dist/types/index.d.ts",
-        "default": "./dist/mulling.js"
+        "default": "./dist/pleasanthint.js"
       },
       "require": {
         "types": "./dist/types/index.d.cts",
-        "default": "./dist/mulling.cjs"
+        "default": "./dist/pleasanthint.cjs"
       }
     },
     "./core": {
@@ -112,16 +112,16 @@
     },
     "./package.json": "./package.json"
   },
-  "unpkg": "./dist/mulling.umd.js",
-  "jsdelivr": "./dist/mulling.umd.js",
+  "unpkg": "./dist/pleasanthint.umd.js",
+  "jsdelivr": "./dist/pleasanthint.umd.js",
   "files": [
     "dist",
     "types"
   ],
   "sideEffects": [
-    "./dist/mulling.js",
-    "./dist/mulling.cjs",
-    "./dist/mulling.umd.js",
+    "./dist/pleasanthint.js",
+    "./dist/pleasanthint.cjs",
+    "./dist/pleasanthint.umd.js",
     "./dist/react.js",
     "./dist/react.cjs",
     "./dist/vue.js",
@@ -163,8 +163,8 @@
   },
   "size-limit": [
     {
-      "name": "Everything (mulling)",
-      "path": "dist/mulling.js",
+      "name": "Everything (pleasanthint)",
+      "path": "dist/pleasanthint.js",
       "limit": "10.95 kB"
     },
     {
@@ -194,8 +194,8 @@
       "limit": "7.5 kB"
     },
     {
-      "name": "Script tag (mulling.umd.js)",
-      "path": "dist/mulling.umd.js",
+      "name": "Script tag (pleasanthint.umd.js)",
+      "path": "dist/pleasanthint.umd.js",
       "limit": "11.5 kB"
     }
   ],
@@ -227,11 +227,11 @@
   "author": "Kelsey Jackson",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kelseythejackson/mulling.git"
+    "url": "git+https://github.com/kelseythejackson/pleasanthint.git"
   },
-  "homepage": "https://kelseythejackson.github.io/mulling/",
+  "homepage": "https://kelseythejackson.github.io/pleasanthint/",
   "bugs": {
-    "url": "https://github.com/kelseythejackson/mulling/issues"
+    "url": "https://github.com/kelseythejackson/pleasanthint/issues"
   },
   "publishConfig": {
     "access": "public",

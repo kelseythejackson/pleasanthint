@@ -2,7 +2,7 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     // Same alias as `vite.resolve.alias` in astro.config.mjs: the site uses the library's source.
-    "paths": { "mulling": ["../src/index.ts"] }
+    "paths": { "pleasanthint": ["../src/index.ts"] }
   },
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist"]

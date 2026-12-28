@@ -8,13 +8,13 @@ import { join, resolve } from 'node:path';
 
 const repo = resolve('.');
 const sh = (cmd, cwd) => execSync(cmd, { cwd, stdio: 'pipe', encoding: 'utf8' });
-const dir = mkdtempSync(join(tmpdir(), 'mulling-consumer-'));
+const dir = mkdtempSync(join(tmpdir(), 'pleasanthint-consumer-'));
 const tarball = join(repo, sh('npm pack --silent', repo).trim().split('\n').pop());
 
 try {
-  // No runtime dependencies: everything Mulling ships is in dist/, which keeps its supply chain to this repo.
+  // No runtime dependencies: everything PleasantHint ships is in dist/, which keeps its supply chain to this repo.
   const deps = Object.keys(JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8')).dependencies ?? {});
-  if (deps.length) throw new Error(`Mulling must have no runtime dependencies, found: ${deps.join(', ')}`);
+  if (deps.length) throw new Error(`PleasantHint must have no runtime dependencies, found: ${deps.join(', ')}`);
   console.log('✓ no runtime dependencies');
 
   // The tarball holds only what users need: no source, tests, configs or stray files.
@@ -28,20 +28,20 @@ try {
   writeFileSync(
     join(dir, 'app.tsx'),
     `
-import { Mulling } from 'mulling/react';
-import { Mulling as VueLoader } from 'mulling/vue';
-import { Mulling as ReactCore } from 'mulling/react/core';
-import { Mulling as VueCore } from 'mulling/vue/core';
-import { mount, use, type LoaderDef } from 'mulling/core';
-import { coil, allLoaders } from 'mulling/loaders';
-import { coreCss, defineElement, type BuiltInLoaderType } from 'mulling';
-import type {} from 'mulling/jsx';
+import { PleasantHint } from 'pleasanthint/react';
+import { PleasantHint as VueLoader } from 'pleasanthint/vue';
+import { PleasantHint as ReactCore } from 'pleasanthint/react/core';
+import { PleasantHint as VueCore } from 'pleasanthint/vue/core';
+import { mount, use, type LoaderDef } from 'pleasanthint/core';
+import { coil, allLoaders } from 'pleasanthint/loaders';
+import { coreCss, defineElement, type BuiltInLoaderType } from 'pleasanthint';
+import type {} from 'pleasanthint/jsx';
 use(coil);
 const custom: LoaderDef = { type: 'x', name: 'X', tech: 'canvas', description: '', reducedMotion: '', paint: () => {} };
 use(custom);
 const t: BuiltInLoaderType = 'pond';
-export const a = <Mulling state="searching" announce="polite" />;
-export const b = <mulling-status state="done" />;
+export const a = <PleasantHint state="searching" announce="polite" />;
+export const b = <pleasant-hint state="done" />;
 export { VueLoader, ReactCore, VueCore, mount, allLoaders, coreCss, defineElement, t };
 `,
   );
@@ -88,7 +88,7 @@ export { VueLoader, ReactCore, VueCore, mount, allLoaders, coreCss, defineElemen
   console.log('✓ every entry point type-checks under moduleResolution: NodeNext');
   writeFileSync(
     join(dir, 'bad.ts'),
-    "import { mount } from 'mulling/core';\n// @ts-expect-error size must be a number\nmount(document.body, { size: 'big' });\n",
+    "import { mount } from 'pleasanthint/core';\n// @ts-expect-error size must be a number\nmount(document.body, { size: 'big' });\n",
   );
   writeFileSync(join(dir, 'tsconfig.bad.json'), JSON.stringify({ extends: './tsconfig.nodenext.json', files: ['bad.ts'] }));
   sh('npx tsc -p tsconfig.bad.json', dir);
@@ -101,12 +101,12 @@ export { VueLoader, ReactCore, VueCore, mount, allLoaders, coreCss, defineElemen
   writeFileSync(
     join(dir, 'require.cjs'),
     `
-const full = require('mulling');
-const core = require('mulling/core');
-const { coil } = require('mulling/loaders');
-require('mulling/react'); require('mulling/react/core');
-require('mulling/vue'); require('mulling/vue/core');
-require('mulling/package.json');
+const full = require('pleasanthint');
+const core = require('pleasanthint/core');
+const { coil } = require('pleasanthint/loaders');
+require('pleasanthint/react'); require('pleasanthint/react/core');
+require('pleasanthint/vue'); require('pleasanthint/vue/core');
+require('pleasanthint/package.json');
 if (typeof full.mount !== 'function' || typeof core.use !== 'function' || coil.type !== 'coil') throw new Error('CommonJS exports are wrong');
 `,
   );

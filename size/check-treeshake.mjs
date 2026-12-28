@@ -26,11 +26,11 @@ const has = (name) => code.includes(`"${name}"`);
 const checks = {
   'includes coil': has('Coil'),
   'leaves out the CSS loaders (breath, orbit, ember, skim, tide, blink)':
-    ['Breath', 'Orbit', 'Ember', 'Skim', 'Tide', 'Blink'].every((n) => !has(n)) && !code.includes('mulling-orbit'),
+    ['Breath', 'Orbit', 'Ember', 'Skim', 'Tide', 'Blink'].every((n) => !has(n)) && !code.includes('pleasanthint-orbit'),
   'leaves out the other canvas loaders (murmur, sweep, scribble, pond, hum)': ['Murmur', 'Sweep', 'Scribble', 'Pond', 'Hum'].every(
     (n) => !has(n),
   ),
-  'mulling keeps every loader when only mount() is imported': [
+  'pleasanthint keeps every loader when only mount() is imported': [
     'Breath',
     'Orbit',
     'Tide',
@@ -44,7 +44,7 @@ const checks = {
     'Sweep',
     'Hum',
   ].every((n) => fullMountOnly.includes(`"${n}"`)),
-  'mulling/react keeps every loader (its registration is not dropped)': [
+  'pleasanthint/react keeps every loader (its registration is not dropped)': [
     'Breath',
     'Orbit',
     'Tide',
@@ -54,7 +54,7 @@ const checks = {
     'Scribble',
     'Pond',
   ].every((n) => reactFull.includes(`"${n}"`)),
-  'mulling/react/core with one loader leaves the others out':
+  'pleasanthint/react/core with one loader leaves the others out':
     reactCore.includes('"Coil"') && ['Breath', 'Murmur', 'Pond'].every((n) => !reactCore.includes(`"${n}"`)),
 };
 

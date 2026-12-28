@@ -3,7 +3,7 @@ title: Options
 description: Every option, its attribute and its default.
 ---
 
-Options work the same everywhere: as `mount()` options, React and Vue props, and `<mulling-status>` attributes.
+Options work the same everywhere: as `mount()` options, React and Vue props, and `<pleasant-hint>` attributes.
 
 Every row can be linked to: for example [`#size`](#size). Defaults in code are real values; “unset” means the option has no value until you give one.
 
@@ -38,9 +38,9 @@ Every row can be linked to: for example [`#size`](#size). Defaults in code are r
 Options are checked every time they're set, whether they come from JavaScript, props or attributes. A value that can't work is replaced by the default, and a warning is logged once. The warning says what to write instead, and suggests the nearest match for a mistyped name:
 
 ```
-mulling: invalid size "32px": use a number of pixels, like 24. Using 20.
-mulling: <mulling-status state="Thinking"> is invalid: use thinking, searching, writing, done or error. Did you mean "thinking"? Using no state.
-mulling: "orbitt" isn't registered. Did you mean "orbit"? Showing "breath".
+pleasanthint: invalid size "32px": use a number of pixels, like 24. Using 20.
+pleasanthint: <pleasant-hint state="Thinking"> is invalid: use thinking, searching, writing, done or error. Did you mean "thinking"? Using no state.
+pleasanthint: "orbitt" isn't registered. Did you mean "orbit"? Showing "breath".
 ```
 
 A loader never breaks or goes blank because of a bad value.

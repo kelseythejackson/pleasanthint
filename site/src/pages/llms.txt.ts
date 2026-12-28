@@ -1,4 +1,4 @@
-// https://llmstxt.org: a short Markdown guide to Mulling and its docs pages, for coding agents and language models.
+// https://llmstxt.org: a short Markdown guide to PleasantHint and its docs pages, for coding agents and language models.
 import type { APIRoute } from 'astro';
 import { llmsTxt } from '../llms';
 

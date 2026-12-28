@@ -1,16 +1,16 @@
 /**
- * JSX types for <mulling-status>, so React and Preact users don't get
- * "Property 'mulling-status' does not exist on type 'JSX.IntrinsicElements'".
+ * JSX types for <pleasant-hint>, so React and Preact users don't get
+ * "Property 'pleasant-hint' does not exist on type 'JSX.IntrinsicElements'".
  *
  * Opt in once, in any .d.ts or .ts file in your project:
- *   import type {} from 'mulling/jsx';
+ *   import type {} from 'pleasanthint/jsx';
  *
  * Requires @types/react.
  */
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
-import type { LoaderState, LoaderType, MullingElement } from 'mulling';
+import type { LoaderState, LoaderType, PleasantHintElement } from 'pleasanthint';
 
-export interface MullingStatusAttributes {
+export interface PleasantHintElementAttributes {
   /** Which loader to show when no state is set. Default "breath". */
   type?: LoaderType;
   /** What the AI is doing. Changing it cross-fades to that state's loader; done and error play an ending. */
@@ -46,15 +46,22 @@ export interface MullingStatusAttributes {
   time?: number | string;
 }
 
-export type MullingStatusProps = DetailedHTMLProps<HTMLAttributes<MullingElement>, MullingElement> &
-  MullingStatusAttributes & { class?: string };
+export type PleasantHintElementProps = DetailedHTMLProps<HTMLAttributes<PleasantHintElement>, PleasantHintElement> &
+  PleasantHintElementAttributes & { class?: string };
+
+/** @deprecated Renamed to `PleasantHintElementAttributes`; removed in 2.0. */
+export type MullingStatusAttributes = PleasantHintElementAttributes;
+/** @deprecated Renamed to `PleasantHintElementProps`; removed in 2.0. */
+export type MullingStatusProps = PleasantHintElementProps;
 
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
-      'mulling-status': MullingStatusProps;
-      /** @deprecated Renamed to <mulling-status>; removed in 2.0. */
-      'thinking-loader': MullingStatusProps;
+      'pleasant-hint': PleasantHintElementProps;
+      /** @deprecated Renamed to <pleasant-hint>; removed in 2.0. */
+      'mulling-status': PleasantHintElementProps;
+      /** @deprecated Renamed to <pleasant-hint>; removed in 2.0. */
+      'thinking-loader': PleasantHintElementProps;
     }
   }
 }
@@ -62,9 +69,11 @@ declare module 'react' {
 declare global {
   namespace JSX {
     interface IntrinsicElements {
-      'mulling-status': MullingStatusProps;
-      /** @deprecated Renamed to <mulling-status>; removed in 2.0. */
-      'thinking-loader': MullingStatusProps;
+      'pleasant-hint': PleasantHintElementProps;
+      /** @deprecated Renamed to <pleasant-hint>; removed in 2.0. */
+      'mulling-status': PleasantHintElementProps;
+      /** @deprecated Renamed to <pleasant-hint>; removed in 2.0. */
+      'thinking-loader': PleasantHintElementProps;
     }
   }
 }

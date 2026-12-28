@@ -3,6 +3,6 @@
 // The version and hash come from data/sri.json, which `npm run version-packages` writes for each release.
 import sri from './data/sri.json';
 
-export const exactScriptTag = `<script src="https://cdn.jsdelivr.net/npm/mulling@${sri.version}/dist/mulling.umd.js"
+export const exactScriptTag = `<script src="https://cdn.jsdelivr.net/npm/pleasanthint@${sri.version}/dist/pleasanthint.umd.js"
   integrity="${sri.integrity}"
   crossorigin="anonymous"></script>`;

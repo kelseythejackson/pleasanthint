@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
  * - adding one is fine in a minor version: add it to the list below in the same pull request.
  */
 const API: Record<string, string[]> = {
-  mulling: [
+  pleasanthint: [
     'allLoaders',
     'blink',
     'breath',
@@ -36,7 +36,7 @@ const API: Record<string, string[]> = {
     'tide',
     'use',
   ],
-  'mulling/core': [
+  'pleasanthint/core': [
     'coreCss',
     'cssFor',
     'defaultStateLabels',
@@ -49,7 +49,7 @@ const API: Record<string, string[]> = {
     'registeredLoaders',
     'use',
   ],
-  'mulling/loaders': [
+  'pleasanthint/loaders': [
     'allLoaders',
     'blink',
     'breath',
@@ -65,20 +65,20 @@ const API: Record<string, string[]> = {
     'sweep',
     'tide',
   ],
-  'mulling/react': ['Mulling', 'ThinkingLoader'],
-  'mulling/react/core': ['Mulling', 'ThinkingLoader'],
-  'mulling/vue': ['Mulling', 'ThinkingLoader'],
-  'mulling/vue/core': ['Mulling', 'ThinkingLoader'],
+  'pleasanthint/react': ['Mulling', 'PleasantHint', 'ThinkingLoader'],
+  'pleasanthint/react/core': ['Mulling', 'PleasantHint', 'ThinkingLoader'],
+  'pleasanthint/vue': ['Mulling', 'PleasantHint', 'ThinkingLoader'],
+  'pleasanthint/vue/core': ['Mulling', 'PleasantHint', 'ThinkingLoader'],
 };
 
 const sources: Record<string, () => Promise<Record<string, unknown>>> = {
-  mulling: () => import('../src/index'),
-  'mulling/core': () => import('../src/core'),
-  'mulling/loaders': () => import('../src/loaders/index'),
-  'mulling/react': () => import('../src/react/index'),
-  'mulling/react/core': () => import('../src/react/core'),
-  'mulling/vue': () => import('../src/vue/index'),
-  'mulling/vue/core': () => import('../src/vue/core'),
+  pleasanthint: () => import('../src/index'),
+  'pleasanthint/core': () => import('../src/core'),
+  'pleasanthint/loaders': () => import('../src/loaders/index'),
+  'pleasanthint/react': () => import('../src/react/index'),
+  'pleasanthint/react/core': () => import('../src/react/core'),
+  'pleasanthint/vue': () => import('../src/vue/index'),
+  'pleasanthint/vue/core': () => import('../src/vue/core'),
 };
 
 describe('public API (frozen at 1.0)', () => {
@@ -93,7 +93,7 @@ describe('public API (frozen at 1.0)', () => {
     const pkg = (await import('../package.json')).default as { exports: Record<string, unknown> };
     const entries = Object.keys(pkg.exports)
       .filter((k) => k !== './package.json' && k !== './jsx') // jsx is types only
-      .map((k) => (k === '.' ? 'mulling' : `mulling/${k.slice(2)}`));
+      .map((k) => (k === '.' ? 'pleasanthint' : `pleasanthint/${k.slice(2)}`));
     expect(entries.sort()).toEqual(Object.keys(API).sort());
   });
 

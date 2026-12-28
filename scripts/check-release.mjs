@@ -20,8 +20,8 @@ else {
   if (/unreleased/i.test(top[2])) problems.push(`CHANGELOG entry ${top[1]} is still marked "unreleased": replace it with the release date`);
 }
 
-// The README's CDN link names either the exact version or just its major ("mulling@1": the newest 1.x).
-const cdn = readFileSync('README.md', 'utf8').match(/mulling@([\d.]+)\//);
+// The README's CDN link names either the exact version or just its major ("pleasanthint@1": the newest 1.x).
+const cdn = readFileSync('README.md', 'utf8').match(/pleasanthint@([\d.]+)\//);
 const major = pkg.version.split('.')[0];
 if (cdn && cdn[1] !== pkg.version && cdn[1] !== major)
   problems.push(`README's CDN link points at ${cdn[1]}, not ${pkg.version} or ${major}`);

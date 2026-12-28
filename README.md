@@ -1,75 +1,75 @@
-# Mulling
+# PleasantHint
 
 **Show what the AI is working on, not just that it's busy.**
 
-Calm, accessible loaders for AI interfaces. Tell Mulling what the AI is doing (thinking, searching, writing, done or error) and it cross-fades to match, while screen readers hear each change once. Twelve loaders, each with a calm version for reduced motion. React, Vue, or anywhere as `<mulling-status>`. <!-- size:everything -->10.6 kB<!-- /size -->, no dependencies.
+Calm, accessible loaders for AI interfaces. Tell PleasantHint what the AI is doing (thinking, searching, writing, done or error) and it cross-fades to match, while screen readers hear each change once. Twelve loaders, each with a calm version for reduced motion. React, Vue, or anywhere as `<pleasant-hint>`. <!-- size:everything -->10.7 kB<!-- /size -->, no dependencies.
 
-**[Read the docs →](https://kelseythejackson.github.io/mulling/)** · [Try the playground](https://kelseythejackson.github.io/mulling/guides/loaders/#playground)
+**[Read the docs →](https://kelseythejackson.github.io/pleasanthint/)** · [Try the playground](https://kelseythejackson.github.io/pleasanthint/guides/loaders/#playground)
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kelseythejackson/mulling/main/.github/readme-comparison-light.gif">
-  <img src="https://raw.githubusercontent.com/kelseythejackson/mulling/main/.github/readme-comparison.gif" width="960" alt="A generic spinner and Mulling answer the same question in 10 seconds. The spinner gives no sign of progress; Mulling shows thinking, then searching, then writing, then a check mark.">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kelseythejackson/pleasanthint/main/.github/readme-comparison-light.gif">
+  <img src="https://raw.githubusercontent.com/kelseythejackson/pleasanthint/main/.github/readme-comparison.gif" width="960" alt="A generic spinner and PleasantHint answer the same question in 10 seconds. The spinner gives no sign of progress; PleasantHint shows thinking, then searching, then writing, then a check mark.">
 </picture>
 
-Formerly `thinking-loaders`. Upgrading? See [MIGRATING.md](MIGRATING.md).
+Formerly `mulling`, and `thinking-loaders` before that. Upgrading? See [MIGRATING.md](MIGRATING.md).
 
 ## Install
 
 Paste this into any HTML page, with no build step:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/mulling@1/dist/mulling.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pleasanthint@1/dist/pleasanthint.umd.js"></script>
 <script>
-  Mulling.defineElement();
+  PleasantHint.defineElement();
 </script>
 
-<mulling-status state="thinking"></mulling-status>
+<pleasant-hint state="thinking"></pleasant-hint>
 ```
 
 Or, in a project with a bundler such as Vite:
 
 ```sh
-npm install mulling
+npm install pleasanthint
 ```
 
 Then register the element once, in your entry file (for example `src/main.js`):
 
 ```js
-import { defineElement } from "mulling";
+import { defineElement } from "pleasanthint";
 
 defineElement();
 ```
 
-and use `<mulling-status state="thinking"></mulling-status>` in your HTML.
+and use `<pleasant-hint state="thinking"></pleasant-hint>` in your HTML.
 
 ## Follow the AI
 
 Change the state as the AI works. Each change cross-fades, and screen readers hear it once.
 
 ```js
-const status = document.querySelector("mulling-status");
+const status = document.querySelector("pleasant-hint");
 
 status.setAttribute("state", "searching"); // the AI is using a tool
 status.setAttribute("state", "writing"); // the first words arrived
 status.setAttribute("state", "done"); // a check mark draws on, then holds still
 ```
 
-In React, `<Mulling state={status} />` from `mulling/react`; in Vue, `<Mulling :state="status" />` from `mulling/vue`.
+In React, `<PleasantHint state={status} />` from `pleasanthint/react`; in Vue, `<PleasantHint :state="status" />` from `pleasanthint/vue`.
 
 ## Learn more
 
 | To…                                              | Read                                                                                 |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| Get a loader on screen                           | [Quick start](https://kelseythejackson.github.io/mulling/start/quick-start/)         |
-| Wire it to a streaming response                  | [Stream a response](https://kelseythejackson.github.io/mulling/guides/streaming/)    |
-| Use it with the Vercel AI SDK                    | [AI SDK chat](https://kelseythejackson.github.io/mulling/guides/ai-sdk-chat/)        |
-| Pick a loader, size, color and words             | [Choosing a loader](https://kelseythejackson.github.io/mulling/guides/choosing/)     |
-| See all twelve and try every option              | [Loaders and playground](https://kelseythejackson.github.io/mulling/guides/loaders/) |
-| Use React, Vue or TypeScript                     | [Frameworks](https://kelseythejackson.github.io/mulling/frameworks/react/)           |
-| Look up an option                                | [Options](https://kelseythejackson.github.io/mulling/reference/options/)             |
-| Check accessibility, bundle size or a strict CSP | [Before you ship](https://kelseythejackson.github.io/mulling/accessibility/)         |
-| Know what can change between versions            | [Stability](https://kelseythejackson.github.io/mulling/reference/stability/)         |
-| Give a coding agent or AI assistant the docs     | [llms.txt](https://kelseythejackson.github.io/mulling/llms.txt)                      |
+| Get a loader on screen                           | [Quick start](https://kelseythejackson.github.io/pleasanthint/start/quick-start/)         |
+| Wire it to a streaming response                  | [Stream a response](https://kelseythejackson.github.io/pleasanthint/guides/streaming/)    |
+| Use it with the Vercel AI SDK                    | [AI SDK chat](https://kelseythejackson.github.io/pleasanthint/guides/ai-sdk-chat/)        |
+| Pick a loader, size, color and words             | [Choosing a loader](https://kelseythejackson.github.io/pleasanthint/guides/choosing/)     |
+| See all twelve and try every option              | [Loaders and playground](https://kelseythejackson.github.io/pleasanthint/guides/loaders/) |
+| Use React, Vue or TypeScript                     | [Frameworks](https://kelseythejackson.github.io/pleasanthint/frameworks/react/)           |
+| Look up an option                                | [Options](https://kelseythejackson.github.io/pleasanthint/reference/options/)             |
+| Check accessibility, bundle size or a strict CSP | [Before you ship](https://kelseythejackson.github.io/pleasanthint/accessibility/)         |
+| Know what can change between versions            | [Stability](https://kelseythejackson.github.io/pleasanthint/reference/stability/)         |
+| Give a coding agent or AI assistant the docs     | [llms.txt](https://kelseythejackson.github.io/pleasanthint/llms.txt)                      |
 
 ## Running locally
 
@@ -90,8 +90,8 @@ The published library supports Node 18 and later (`"engines"` in `package.json`)
 1. Clone the repository and enter it:
 
    ```sh
-   git clone https://github.com/kelseythejackson/mulling.git
-   cd mulling
+   git clone https://github.com/kelseythejackson/pleasanthint.git
+   cd pleasanthint
    ```
 
 2. Use the pinned Node version. With [nvm](https://github.com/nvm-sh/nvm):
@@ -126,9 +126,9 @@ The published library supports Node 18 and later (`"engines"` in `package.json`)
 
 ### Check it works
 
-- **Docs site:** open **http://localhost:4321/mulling/**. The page title is "Mulling: calm, accessible loaders for AI interfaces". The site lives under `/mulling/`, so `http://localhost:4321/` on its own shows a 404.
+- **Docs site:** open **http://localhost:4321/pleasanthint/**. The page title is "PleasantHint: calm, accessible loaders for AI interfaces". The site lives under `/pleasanthint/`, so `http://localhost:4321/` on its own shows a 404.
 - **Unit tests:** `npm test` ends with `Tests  120 passed`.
-- **Library build:** `npm run build` writes `dist/`, including `dist/mulling.umd.js`, the script-tag file.
+- **Library build:** `npm run build` writes `dist/`, including `dist/pleasanthint.umd.js`, the script-tag file.
 - **Everything else** (after `npm run build` and `npm run build:site`):
 
   ```sh
@@ -139,7 +139,7 @@ The published library supports Node 18 and later (`"engines"` in `package.json`)
 ### All scripts
 
 ```sh
-npm run dev          # docs site with live demos and hot reload, at http://localhost:4321/mulling/
+npm run dev          # docs site with live demos and hot reload, at http://localhost:4321/pleasanthint/
 npm test             # unit tests
 npm run test:types   # JSX typing tests
 npm run test:browser # browser tests: screenshots, frame rate, performance budget (after build)
@@ -159,14 +159,14 @@ npm run test:site    # every page: axe (WCAG 2.1 AA) in light and dark, links, a
 | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `sh: astro: not found` from `npm run dev`                                        | The docs site's dependencies aren't installed; `npm install` at the root doesn't install them | `npm run setup`                                                                                    |
 | `npm warn EBADENGINE Unsupported engine` during setup, then errors from Astro    | Node is older than 22.23.4                                                                    | `nvm install`, or install Node 22.23.4 or later                                                    |
-| A 404 at `http://localhost:4321/`                                                | The site is served under `/mulling/`                                                          | Open `http://localhost:4321/mulling/`                                                              |
-| `Dev server already running at http://localhost:4321`                            | An earlier `npm run dev` is still running in the background                                   | Open `http://localhost:4321/mulling/`, or stop it: `npx --prefix site astro dev stop`              |
-| `npm run dev` prints port 4322 or higher                                         | Another program is using port 4321                                                            | Open the printed address plus `/mulling/`                                                          |
+| A 404 at `http://localhost:4321/`                                                | The site is served under `/pleasanthint/`                                                          | Open `http://localhost:4321/pleasanthint/`                                                              |
+| `Dev server already running at http://localhost:4321`                            | An earlier `npm run dev` is still running in the background                                   | Open `http://localhost:4321/pleasanthint/`, or stop it: `npx --prefix site astro dev stop`              |
+| `npm run dev` prints port 4322 or higher                                         | Another program is using port 4321                                                            | Open the printed address plus `/pleasanthint/`                                                          |
 | `Executable doesn't exist at …/chromium…`                                        | Playwright's browser isn't installed, or was installed for the other Playwright version       | Run the install command for the script that failed (step 6), or set `CHROME_PATH`                  |
-| `dist/mulling.umd.js is missing` or `Build the library: run npm run build first` | The browser tests and the site check load the built library                                   | `npm run build`                                                                                    |
+| `dist/pleasanthint.umd.js is missing` or `Build the library: run npm run build first` | The browser tests and the site check load the built library                                   | `npm run build`                                                                                    |
 | `Build the docs site: run npm run build:site first`                              | `npm run test:site` checks the built site                                                     | `npm run build:site`                                                                               |
 | `npm run test:package` fails while installing                                    | It installs from the npm registry                                                             | Run it with network access                                                                         |
-| Every loader only fades in place, and the landing page's demo doesn't play        | Your system's Reduce Motion setting is on, and the site respects it                           | Turn it off before a demo (macOS: System Settings → Accessibility → Display), or show a loader with "Always animate" in the playground |
+| Every loader only fades in place, and the landing page's chat doesn't play        | Your system's Reduce Motion setting is on, and the site respects it                           | Turn it off before a demo (macOS: System Settings → Accessibility → Display), or show a loader with "Always animate" in the playground |
 | Every loader is frozen, with a "Motion is paused" notice                          | "Pause motion" was pressed earlier in this browser tab                                         | Press "Resume motion". The choice lasts only for the tab, so a new tab starts moving              |
 | `npm run check:sizes` says sizes are out of date                                 | A change altered the bundle size                                                              | `npm run build && npm run sizes`, then commit `site/src/data/sizes.json`                           |
 

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mulling: README comparison GIF</title>
+<title>PleasantHint: README comparison GIF</title>
 <!--
-  A page to record the README GIF: a generic spinner next to Mulling, through the same 10-second answer.
+  A page to record the README GIF: a generic spinner next to PleasantHint, through the same 10-second answer.
   Run `npm run demo:gif`, then record the 960 × 360 frame. See README.md in this folder.
 -->
 <style>
@@ -46,8 +46,8 @@
     background: var(--bubble); color: var(--heading); font-size: 14px;
   }
   .status { display: flex; align-items: center; gap: 10px; min-height: 24px; margin: 0; font-size: 14px; color: var(--muted); }
-  .status mulling-status { color: var(--accent); }
-  .status.is-done mulling-status { color: var(--done); }
+  .status pleasant-hint { color: var(--accent); }
+  .status.is-done pleasant-hint { color: var(--done); }
   .status[hidden] { display: none; }
   .answer { margin: 0; color: var(--body); font-size: 14px; }
 
@@ -85,12 +85,12 @@
     </div>
   </section>
 
-  <section class="pane" aria-label="Mulling">
-    <header class="pane-head"><strong>Mulling</strong><span>the same wait</span></header>
+  <section class="pane" aria-label="PleasantHint">
+    <header class="pane-head"><strong>PleasantHint</strong><span>the same wait</span></header>
     <div class="chat">
       <p class="question">Find me a quiet café near the station that opens early.</p>
-      <p class="status" data-mulling-status><mulling-status state="thinking" size="20" decorative></mulling-status><span data-mulling-label></span></p>
-      <p class="answer" data-mulling-answer></p>
+      <p class="status" data-pleasanthint-status><pleasant-hint state="thinking" size="20" decorative></pleasant-hint><span data-pleasanthint-label></span></p>
+      <p class="answer" data-pleasanthint-answer></p>
     </div>
   </section>
 

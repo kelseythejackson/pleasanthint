@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: the unit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* A white ceramic robot on a signal-orange backdrop. Its visor runs the real loader, and its head acts out the
+   state. It stays on screen for the whole page and responds to whatever you're reading. */
+:root{--bg:#ff5b1a;--ink:#140a06;--gut:clamp(20px,4.4vw,68px)}
+body{background:var(--bg);color:var(--ink);font:500 19px/1.5 "Red Hat Text",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+h1,h2,.brand,.btn,.keys button,code{font-family:"Chakra Petch",sans-serif}
+h1{font-size:clamp(48px,7.3vw,118px);line-height:.9;font-weight:700;letter-spacing:-.045em}
+h2{font-size:clamp(38px,4.8vw,76px);line-height:.95;font-weight:700;letter-spacing:-.035em}
+header{position:absolute;z-index:4;inset:0 0 auto;display:flex;gap:0 26px;align-items:center;padding:14px var(--gut);font-weight:600}
+header a,header button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+header a:hover,header button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.brand{font-size:25px;font-weight:700;letter-spacing:-.03em;margin-right:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.rig{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh}
+.rig canvas{position:absolute;right:0;top:0;height:100%}
+.rig{pointer-events:none}.text{position:relative;z-index:2}
+.visor{position:absolute;left:0;top:0;width:0;height:0;color:#d9f3ff;pointer-events:none;perspective:900px}
+.visor>div{position:absolute;display:flex;margin:calc(var(--px)/-2) 0 0 calc(var(--px)/-2);filter:drop-shadow(0 0 10px rgb(150 220 255/.55))}
+.text{grid-column:1;grid-row:1;padding-left:var(--gut)}
+.text>section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;padding:90px 0}
+.text p{max-width:27em;font-size:clamp(19px,1.45vw,22px)}
+h1{width:max-content;max-width:calc(100vw - 2*var(--gut));position:relative;z-index:2}
+/* Clipped corners, like machined panels. */
+.btn,.keys button,code{--c:12px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.btn{background:var(--ink);color:#fff;font-weight:600;font-size:20px;min-height:56px;padding:0 30px;display:inline-flex;align-items:center;text-decoration:none}
+.btn:hover{background:#4a1c08}
+.btn:focus-visible,.keys button:focus-visible{outline:none;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;max-width:560px}
+.keys button{--c:9px;background:#ffb08d;min-height:54px;font-weight:600;font-size:19px;text-align:center}
+.keys button:hover{background:#ffd0ba}
+.keys [aria-checked=true]{background:var(--ink)!important;color:#fff}
+.keys.five{grid-template-columns:repeat(5,1fr)}
+code{display:block;background:var(--ink);color:#fff;font-weight:500;font-size:19px;line-height:1.5;padding:18px 24px;overflow-wrap:anywhere;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.row a:not(.btn){min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px}
+@media(max-width:900px){
+  main{display:block}header{position:static}.rig{height:40svh;z-index:3;background:var(--bg)}
+  .text{padding:0 var(--gut)}.text>section{min-height:62svh;padding:34px 0 60px;justify-content:flex-start;gap:20px}
+  header{gap:0 13px;font-size:16px}.keys button{font-size:17px;padding:0}.keys.five{grid-template-columns:repeat(3,1fr)}h1{width:auto}
+}
+</style>
+</head>
+<body>
+<header><span class="brand">QuietCue</span><a href="https://kelseythejackson.github.io/quietcue/">Docs</a><a href="https://github.com/kelseythejackson/quietcue">GitHub</a><button data-pause>Pause motion</button></header>
+<main>
+<div class="rig" id="rig"><canvas aria-hidden="true"></canvas><div class="visor"><div><quiet-cue id="face" state="thinking" size="150" decorative loader-thinking="orbit" loader-searching="murmur" loader-writing="tide"></quiet-cue></div></div></div>
+<div class="text">
+  <section data-s="cycle"><h1>Give your<br>AI a face</h1><p>QuietCue shows whether your AI is thinking, searching or writing. It’s a small animation, and it changes when the work does.</p><div class="row"><a class="btn" href="https://kelseythejackson.github.io/quietcue/start/quick-start/">Add it to your app</a></div></section>
+  <section data-s="state"><h2>Tell it what’s happening</h2><p>Your app already knows when the AI calls a tool or starts to answer. Pass that on, and the loader follows.</p><div class="keys five" role="radiogroup" aria-label="State" id="states"></div><code id="line">&lt;quiet-cue state="thinking"&gt;&lt;/quiet-cue&gt;</code></section>
+  <section data-s="type"><h2>Twelve expressions</h2><p>Use one for everything, or a different one for each job.</p><div class="keys" role="radiogroup" aria-label="Loader" id="types"></div></section>
+  <section data-s="still"><h2>It knows when to hold still</h2><p>Some people turn on reduced motion because movement makes them unwell. Every loader has a still version, and QuietCue switches by itself.</p><p>For people using a screen reader, each change is spoken once. Only an error interrupts.</p></section>
+  <section data-s="done"><h2>Ready when you are</h2><p>All twelve are 10.7 kB, with no dependencies. Works with React, Vue or a plain web page.</p><div class="row"><code id="cmd">npm install quietcue</code><button class="btn" data-copy="#cmd">Copy</button></div><div class="row"><a href="https://kelseythejackson.github.io/quietcue/start/quick-start/">Quick start</a><a href="https://kelseythejackson.github.io/quietcue/accessibility/">Accessibility</a><span>MIT license</span></div></section>
+</div>
+</main>
+<script src="quietcue.umd.js"></script><script src="shared.js"></script><script src="gl.js"></script>
+<script>{
+const $ = (s) => document.querySelector(s), rig = $('#rig'), cv = $('#rig canvas'), face = $('#face'), visor = $('.visor');
+const G = shader(cv, `
+uniform vec2 R;uniform vec3 O;uniform mat3 M;uniform vec3 L;
+const vec3 HC=vec3(0.,.34,0.);const float F=1.9;const vec3 BG=vec3(1.,.357,.102);
+float rb(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float cyl(float rad,float ax,float r,float h,float e){vec2 d=vec2(rad-r,abs(ax)-h)+e;return min(max(d.x,d.y),0.)+length(max(d,0.))-e;}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+vec2 un(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 map(vec3 p){
+  // head
+  vec3 q=(p-HC)*M;
+  float hd=rb(q,vec3(1.14,.86,.80),.52);
+  float mask=rr(q.xy-vec2(0.,.0),vec2(.90,.58),.34);
+  if(q.z>0.){hd=max(hd,-max(abs(mask)-.014,-(hd+.05)));hd+=.022*smoothstep(.02,-.02,mask);}
+  hd=max(hd,-max(abs(q.z+.16)-.009,-(hd+.03)));
+  vec2 r=vec2(hd*.9,q.z>0.&&mask<0.?2.:1.);
+  // ears
+  vec3 e=vec3(abs(q.x)-1.16,q.y,q.z+.16);
+  r=un(r,vec2(cyl(length(e.yz),e.x,.34,.10,.04),4.));
+  r=un(r,vec2(cyl(length(e.yz),e.x-.08,.21,.09,.05),1.));
+  // antenna on one ear
+  vec3 a=q-vec3(1.24,.2,-.16);a.y-=clamp(a.y,0.,1.02);
+  r=un(r,vec2(length(a)-.026,4.));
+  r=un(r,vec2(length(q-vec3(1.24,1.28,-.16))-.085,5.));
+  // neck and shoulders
+  float nr=length(p.xz);
+  r=un(r,vec2(cyl(nr,p.y+.95,.37+.035*sin(p.y*46.),.5,.03)*.8,3.));
+  r=un(r,vec2(cyl(nr,p.y+1.16,.60,.07,.05),4.));
+  vec3 b=p-vec3(0.,-2.06,0.);
+  float bd=rb(b,vec3(1.36,.90,.72),.62);
+  bd=max(bd,-max(abs(abs(b.x)-.72)-.009,-(bd+.03)));
+  r=un(r,vec2(bd*.95,1.));
+  vec3 s=vec3(abs(b.x)-1.50,b.y-.12,b.z);
+  r=un(r,vec2(length(s)-.46,1.));
+  r=un(r,vec2(cyl(length(s.yz),s.x+.24,.40,.05,.02),4.));
+  return r;
+}
+vec3 nor(vec3 p){vec2 e=vec2(.0016,-.0016);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
+vec3 env(vec3 r){
+  vec3 c=mix(BG*.55,vec3(1.,.93,.88),smoothstep(-.5,.9,r.y));
+  float box=smoothstep(.12,.0,rr(r.xy-vec2(-.42,.50),vec2(.30,.20),.08))*step(0.,r.z);
+  float strip=smoothstep(.10,.0,abs(r.x-.72))*smoothstep(.65,.3,abs(r.y-.1));
+  return c*.75+box*1.5+strip*.7;
+}
+float sh(vec3 p,vec3 l){float t=.06,s=1.;for(int i=0;i<18;i++){float d=map(p+l*t).x;s=min(s,9.*d/t);t+=clamp(d,.04,.25);if(s<.01||t>3.)break;}return clamp(s,0.,1.);}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-O.xy)/O.z;
+  vec3 ro=vec3(0.,0.,6.),rd=normalize(vec3(uv,-F));
+  float px=1./(O.z*F),t=3.6,near=1e3;vec2 h=vec2(1.);bool hit=false;
+  for(int i=0;i<90;i++){vec3 p=ro+rd*t;h=map(p);near=min(near,h.x/(t*px));if(h.x<.0012){hit=true;break;}t+=h.x;if(t>8.6)break;}
+  if(!hit&&near>1.4){gl_FragColor=vec4(0.);return;}
+  vec3 p=ro+rd*t,n=nor(p),v=-rd,l=normalize(vec3(-.55,.85,.75)),r=reflect(rd,n);
+  float df=clamp(dot(n,l),0.,1.);if(df>0.)df*=mix(.25,1.,sh(p+n*.01,l));
+  float ao=clamp(.35+.65*(map(p+n*.12).x/.12),0.,1.)*clamp(.5+.5*(map(p+n*.4).x/.4),0.,1.);
+  float fr=pow(1.-clamp(dot(n,v),0.,1.),5.);
+  vec3 amb=mix(BG*.62,vec3(.80,.82,.86),n.y*.5+.5)*ao;
+  vec3 c;
+  if(h.y<1.5)c=vec3(.93,.93,.92)*(amb*.62+df*vec3(.62,.60,.57))+env(r)*(.05+.35*fr)*ao;
+  else if(h.y<2.5){
+    vec3 q=(p-HC)*M;
+    c=vec3(.012,.014,.02)+env(r)*(.055+.5*fr);
+    c+=vec3(.10,.26,.36)*exp(-dot(q.xy,q.xy)*5.)*.6*L.x;
+  }
+  else if(h.y<3.5)c=vec3(.045,.04,.045)*(amb+df)+env(r)*.05*ao;
+  else if(h.y<4.5)c=vec3(.42,.43,.46)*(env(r)*.9*ao+df*.3);
+  else c=mix(vec3(.85,.95,1.),vec3(1.),fr)*(.75+.45*L.y);
+  float al=hit?1.:clamp(1.4-near,0.,1.);
+  c=pow(clamp(c,0.,1.),vec3(.88));
+  gl_FragColor=vec4(c*al,al);
+}`, ['R', 'O', 'M', 'L']);
+
+const HEAD = [0, .34, 0], F = 1.9;
+let D = 1, X = 0, state = 'thinking', since = 0, t = 0, last = 0, paused = false, still = false, mode = 'cycle', mx = 0, my = 0, S = 1, W = 1, H = 1;
+const pose = { y: 0, x: 0, z: 0 }, vel = { y: 0, x: 0, z: 0 };
+const want = () => {
+  const a = t - since, fade = Math.exp(-a * 1.5), p = { y: mx * .42, x: my * .2, z: 0 };
+  if (still) return { y: -.12, x: 0, z: 0 };
+  if (state === 'thinking') { p.z += .13; p.x -= .16; p.y += .16 + Math.sin(t * .7) * .05; }
+  if (state === 'searching') { p.y += Math.sin(a * 1.5) * .5; p.x += Math.sin(a * 3) * .05; }
+  if (state === 'writing') { p.x += .17 + Math.sin(a * 5) * .02; p.y -= .16; p.z -= .03; }
+  if (state === 'done') p.x += Math.sin(a * 8) * .22 * fade;
+  if (state === 'error') p.y += Math.sin(a * 11) * .34 * fade;
+  return p;
+};
+const mat = () => { // Ry * Rx * Rz, column by column
+  const [cy, sy, cx, sx, cz, sz] = [Math.cos(pose.y), Math.sin(pose.y), Math.cos(pose.x), Math.sin(pose.x), Math.cos(pose.z), Math.sin(pose.z)];
+  return [cy * cz + sy * sx * sz, cx * sz, -sy * cz + cy * sx * sz, -cy * sz + sy * sx * cz, cx * cz, sy * sz + cy * sx * cz, sy * cx, -sx, cy * cx];
+};
+const draw = () => {
+  const m = mat();
+  if (G) { G.gl.uniform2f(G.u.R, cv.width, cv.height); G.gl.uniform3f(G.u.O, (X + W / 2) * D, (H / 2 - S * .05) * D, S * D); G.gl.uniformMatrix3fv(G.u.M, false, m); G.gl.uniform3f(G.u.L, 1, still ? 0 : .5 + .5 * Math.sin(t * 2.6), 0); G.draw(); }
+  // The loader sits on the visor: its middle is .8 in front of the head's middle.
+  const x = m[6] * .8 + HEAD[0], y = m[7] * .8 + HEAD[1], z = m[8] * .8, k = F / (6 - z) * S;
+  visor.style.transform = `translate(${W / 2 + x * k}px,${H / 2 + S * .05 - y * k}px)`;
+  visor.firstElementChild.style.transform = `rotateY(${pose.y}rad) rotateX(${-pose.x}rad) rotateZ(${-pose.z}rad)`;
+};
+const size = () => {
+  const r = rig.getBoundingClientRect();
+  // The canvas reaches past its column so the shoulders are never cut off.
+  D = Math.min(devicePixelRatio || 1, 1.6); W = r.width; H = r.height; X = innerWidth > 900 ? W * .35 : (r.left || 0); S = Math.min(W * 1.02, H); cv.style.width = W + X + 'px'; cv.width = (W + X) * D; cv.height = H * D;
+  const px = Math.round(S * .33); face.setAttribute('size', px); visor.style.setProperty('--px', px + 'px'); draw();
+};
+const settle = () => { Object.assign(pose, want()); draw(); };
+const tick = (ms) => {
+  const dt = Math.min((ms - last) / 1000, .04); last = ms;
+  if (!paused && !calm) {
+    t += dt; const w = want();
+    for (const k in pose) { vel[k] += ((w[k] - pose[k]) * 70 - vel[k] * 13) * dt; pose[k] += vel[k] * dt; }
+    if (mode === 'cycle' && t - since > 3.4) set({ thinking: 'searching', searching: 'writing', writing: 'done', done: 'thinking', error: 'thinking' }[state]);
+    draw();
+  }
+  requestAnimationFrame(tick);
+};
+const set = (s) => { face.removeAttribute('type'); face.setAttribute('state', s); state = s; since = t; if (calm || paused) settle(); };
+const wear = (type) => { face.removeAttribute('state'); face.setAttribute('type', type); state = 'worn'; since = t; if (calm || paused) settle(); };
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const keys = (el, list, first) => { el.innerHTML = list.map((x) => `<button role="radio" aria-checked="${x === first}" tabindex="${x === first ? 0 : -1}" data-v="${x}">${cap(x)}</button>`).join(''); };
+keys($('#states'), ['thinking', 'searching', 'writing', 'done', 'error'], 'thinking');
+keys($('#types'), ['breath', 'orbit', 'ember', 'murmur', 'skim', 'sweep', 'tide', 'scribble', 'coil', 'blink', 'pond', 'hum'], 'blink');
+const val = (el) => el.querySelector('[aria-checked=true]').dataset.v;
+radios($('#states'), (b) => { set(b.dataset.v); $('#line').textContent = `<quiet-cue state="${b.dataset.v}"></quiet-cue>`; });
+radios($('#types'), (b) => wear(b.dataset.v));
+const enter = (m) => {
+  if (m === mode) return; mode = m; still = m === 'still';
+  face.setAttribute('reduced-motion', still ? 'true' : 'auto');
+  if (m === 'state') set(val($('#states'))); else if (m === 'type') wear(val($('#types'))); else if (m === 'still') wear('blink'); else set(m === 'done' ? 'done' : 'thinking');
+};
+const secs = [...document.querySelectorAll('[data-s]')];
+const look = () => { const y = innerHeight * .62; enter((secs.filter((s) => s.getBoundingClientRect().top < y).pop() ?? secs[0]).dataset.s); };
+addEventListener('scroll', look, { passive: true });
+addEventListener('pointermove', (e) => { const r = rig.getBoundingClientRect(); mx = Math.max(-1.4, Math.min(1, (e.clientX - r.left - W / 2) / innerWidth * 1.8)); my = Math.max(-1, Math.min(1, (e.clientY - H * .4) / innerHeight * 1.6)); });
+addEventListener('pausechange', (e) => (paused = e.detail));
+addEventListener('resize', size);
+Object.assign(pose, want()); size(); look(); requestAnimationFrame(tick);
+}</script>
+</body></html>

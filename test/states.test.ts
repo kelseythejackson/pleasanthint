@@ -47,27 +47,27 @@ describe('transitions', () => {
     const el = box();
     const h = mount(el, { state: 'thinking' });
     h.update({ state: 'writing' });
-    expect(el.querySelectorAll('.mulling-layer').length).toBe(2);
-    expect(el.querySelector('.mulling-layer.mulling-out .mulling-breath')).not.toBeNull();
+    expect(el.querySelectorAll('.pleasanthint-layer').length).toBe(2);
+    expect(el.querySelector('.pleasanthint-layer.pleasanthint-out .pleasanthint-breath')).not.toBeNull();
     await new Promise((r) => setTimeout(r, 320));
-    expect(el.querySelectorAll('.mulling-layer').length).toBe(1);
-    expect(el.querySelector('.mulling-tide')).not.toBeNull();
+    expect(el.querySelectorAll('.pleasanthint-layer').length).toBe(1);
+    expect(el.querySelector('.pleasanthint-tide')).not.toBeNull();
   });
 
   it('swaps instantly when frozen with time', () => {
     const el = box();
     const h = mount(el, { state: 'thinking', time: 1 });
     h.update({ state: 'done' });
-    expect(el.querySelectorAll('.mulling-layer').length).toBe(1);
-    expect(el.querySelector('.mulling-done')).not.toBeNull();
+    expect(el.querySelectorAll('.pleasanthint-layer').length).toBe(1);
+    expect(el.querySelector('.pleasanthint-done')).not.toBeNull();
   });
 
   it('does not rebuild when the state changes but the loader stays the same', () => {
     const el = box();
     const h = mount(el, { state: 'thinking', states: { thinking: 'orbit', writing: 'orbit' } });
-    const before = el.querySelector('.mulling-layer');
+    const before = el.querySelector('.pleasanthint-layer');
     h.update({ state: 'writing' });
-    expect(el.querySelector('.mulling-layer')).toBe(before);
+    expect(el.querySelector('.pleasanthint-layer')).toBe(before);
     expect(h.element.getAttribute('aria-label')).toBe('Writing');
   });
 
@@ -81,7 +81,7 @@ describe('transitions', () => {
 });
 
 describe('shared announcer', () => {
-  const region = () => document.querySelector('[data-mulling-announcer]');
+  const region = () => document.querySelector('[data-pleasanthint-announcer]');
 
   it('is on by default', () => {
     vi.useFakeTimers();
@@ -115,7 +115,7 @@ describe('shared announcer', () => {
     h.update({ state: 'writing' });
     vi.advanceTimersByTime(300);
     expect(region()!.textContent).toBe('Writing');
-    expect(document.querySelectorAll('[data-mulling-announcer]').length).toBe(1);
+    expect(document.querySelectorAll('[data-pleasanthint-announcer]').length).toBe(1);
   });
 
   it('combines several loaders changing together, without repeats', () => {
@@ -142,21 +142,21 @@ describe('shared announcer', () => {
   });
 });
 
-describe('<mulling-status> states', () => {
+describe('<pleasant-hint> states', () => {
   it('follows the state attribute and resets options when attributes are removed', () => {
     defineElement();
-    const el = document.createElement('mulling-status');
+    const el = document.createElement('pleasant-hint');
     el.setAttribute('state', 'writing');
     el.setAttribute('loader-writing', 'scribble');
     el.setAttribute('label-writing', 'Drafting');
     el.setAttribute('size', '40');
     document.body.appendChild(el);
-    const host = el.shadowRoot!.querySelector('.mulling-host') as HTMLElement;
+    const host = el.shadowRoot!.querySelector('.pleasanthint-host') as HTMLElement;
     expect(host.getAttribute('aria-label')).toBe('Drafting');
     expect(el.shadowRoot!.querySelector('canvas')).not.toBeNull();
 
     el.removeAttribute('size');
-    expect(host.style.getPropertyValue('--mulling-size')).toBe('20px');
+    expect(host.style.getPropertyValue('--pleasanthint-size')).toBe('20px');
     el.setAttribute('state', 'done');
     expect(host.getAttribute('aria-label')).toBe('Done');
   });

@@ -1,18 +1,18 @@
 ---
 title: Vue
-description: The Mulling component, for Vue 3.3 and later.
+description: The PleasantHint component, for Vue 3.3 and later.
 ---
 
 import sizes from '../../../data/sizes.json';
 
 ```vue
 <script setup>
-import { Mulling } from 'mulling/vue';
+import { PleasantHint } from 'pleasanthint/vue';
 defineProps(['status']);
 </script>
 
 <template>
-  <Mulling :state="status" />
+  <PleasantHint :state="status" />
 </template>
 ```
 
@@ -21,4 +21,4 @@ defineProps(['status']);
 - **Template ref:** gives you `update()`, `refresh()` and `element`.
 - **Server rendering:** renders a correctly sized placeholder on the server.
 
-For the smallest bundle, use `mulling/vue/core` and register loaders with `use()`: {sizes.vueCore} plus your loaders, not counting Vue.
+For the smallest bundle, use `pleasanthint/vue/core` and register loaders with `use()`: {sizes.vueCore} plus your loaders, not counting Vue.

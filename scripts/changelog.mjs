@@ -32,7 +32,7 @@ export async function getReleaseLine(changeset, type) {
 
 /** @type {import('@changesets/types').GetDependencyReleaseLine} */
 export async function getDependencyReleaseLine() {
-  return ''; // Mulling has no runtime dependencies.
+  return ''; // PleasantHint has no runtime dependencies.
 }
 
 /** Rewrites the newest entry of a changelog, if Changesets has just added it. Returns the new text. */

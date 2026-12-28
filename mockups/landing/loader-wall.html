@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: the loader wall</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* A wall of the real loaders, where choosing tiles builds a set: one loader for each state.
+   Color means state: blue thinks, butter searches, clay writes, sage fits any of them.
+   A chosen tile inverts. At night the tiles deepen and the loaders take the pastel. */
+:root{color-scheme:light dark;
+ --paper:light-dark(#fcfbf9,#14161f);--ink:light-dark(#1f2233,#f3f1ec);--on-ink:light-dark(#fff,#14161f);--soft:light-dark(#4f5367,#b9bccb);--edge:light-dark(#868a9c,#7b8096);
+ --think:light-dark(#b9c8ee,#26345f);--search:light-dark(#f3d98b,#54431a);--write:light-dark(#eda992,#612f22);--any:light-dark(#c3d6c5,#2a4433);
+ --think-on:light-dark(#1f2233,#c5d2f5);--search-on:light-dark(#1f2233,#f3d98b);--write-on:light-dark(#1f2233,#f6bfac);--any-on:light-dark(#1f2233,#c3d6c5);
+ --gut:clamp(18px,3.2vw,44px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-f=think]{--c:var(--think);--on:var(--think-on)}[data-f=search]{--c:var(--search);--on:var(--search-on)}[data-f=write]{--c:var(--write);--on:var(--write-on)}[data-f=any]{--c:var(--any);--on:var(--any-on)}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1{font-size:clamp(38px,4.5vw,68px);line-height:1;font-weight:600;letter-spacing:-.035em}
+h2{font-size:clamp(32px,3.6vw,52px);line-height:1.02;font-weight:600;letter-spacing:-.03em}
+h3{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding:10px var(--gut);font-weight:500}
+header a,header button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+header a:hover,header button:hover{text-decoration:underline;text-underline-offset:5px}
+.brand{font-size:21px;font-weight:700;margin-right:auto}
+.btn{background:var(--ink);color:var(--on-ink);border-radius:99px;padding:10px 22px;min-height:48px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.btn:hover{background:color-mix(in srgb,var(--ink) 86%,var(--paper))}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.btn.line[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+
+.wall{display:grid;gap:4px;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(max(190px,calc((100svh - 150px)/3)),auto);
+ grid-template-areas:"h h h orbit breath breath" "h h h orbit murmur skim" "tide tide sweep pond ember skim" "scribble blink blink hum coil coil"}
+.head{grid-area:h;padding:clamp(12px,3vh,36px) var(--gut) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.head p{max-width:31em;margin-top:18px;font-size:19px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.tile{position:relative;display:grid;place-items:center;background:var(--c);color:var(--on);transition:background .2s,color .2s}
+.tile quiet-cue{margin-bottom:24px}
+.tile>span{position:absolute;left:18px;right:12px;bottom:13px;font-size:16px;line-height:1.3}
+.tile b{font-weight:600;margin-right:6px}
+.tile:hover b{text-decoration:underline;text-underline-offset:4px}
+.tile[aria-pressed=true]{background:var(--on);color:var(--c)}
+.tile:focus-visible{outline-offset:-8px;outline-color:currentColor}
+
+.dock{position:sticky;bottom:0;z-index:2;margin-top:4px;background:var(--paper);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:stretch}
+.slots{display:contents}
+.slot{display:flex;align-items:center;gap:14px;padding:12px 18px 12px var(--gut);min-height:72px;line-height:1.25;border-right:2px solid var(--ink)}
+.slot+.slot{padding-left:18px}
+.slot small{display:block;font-size:15px;color:var(--soft)}
+.slot[aria-checked=true]{background:var(--c);color:var(--on)}.slot[aria-checked=true] small{color:inherit}
+.slot:hover b{text-decoration:underline;text-underline-offset:4px}
+.slot:focus-visible,.dock>a:focus-visible{outline-offset:-7px}
+.dock>a{padding:0 var(--gut) 0 26px;display:flex;align-items:center;font-weight:600;text-underline-offset:5px}
+
+.bench{display:grid;grid-template-columns:7fr 5fr;scroll-margin-top:0}
+.app{background:var(--c);color:var(--on);padding:clamp(28px,4vw,60px) var(--gut);display:grid;align-content:center;justify-items:center;gap:22px;transition:background .3s}
+.states{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.states button{min-height:44px;padding:8px 17px;border-radius:99px;font-weight:600}
+.states button:not([aria-checked=true]):hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
+.states [aria-checked=true]{background:var(--on);color:var(--c)}
+.app :focus-visible{outline-color:currentColor}
+.chat{color-scheme:light;background:#fff;color:#1f2233;border-radius:22px;width:min(100%,580px);padding:clamp(20px,3vw,34px);display:grid;grid-template-rows:auto auto 1fr auto;gap:18px;min-height:420px;--quietcue-done:#2c6a43;--quietcue-error:#b3261e}
+.ask{justify-self:end;background:#1f2233;color:#fff;border-radius:18px 18px 4px 18px;padding:12px 18px;max-width:85%}
+.now{display:flex;align-items:center;gap:14px;min-height:104px;font-size:19px;font-weight:500}
+.reply{min-height:78px}
+.field{border:2px solid #868a9c;border-radius:14px;padding:12px 16px;color:#5b5f73}
+.heard{width:min(100%,580px);display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap}
+.heard b{font-weight:600}
+.set{padding:clamp(32px,4vw,60px) var(--gut);display:grid;gap:20px;align-content:center}
+.ctl{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:12px}
+.ctl output{flex:0 0 3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.ctl>div{display:flex;gap:12px;align-items:center}
+input[type=range]{accent-color:var(--ink);width:100%;height:44px}
+input[type=text]{font:inherit;color:inherit;width:100%;min-height:46px;border:2px solid var(--edge);border-radius:10px;padding:0 14px;background:light-dark(#fff,#1d202c)}
+.sw button{width:44px;height:44px;border-radius:50%;background:var(--k);border:4px solid var(--paper);box-shadow:0 0 0 1px var(--edge)}
+.sw [aria-checked=true]{box-shadow:0 0 0 3px var(--ink)}
+.code{background:#1f2233;color:#fff;border-radius:14px;padding:8px 20px 18px}
+.code :focus-visible{outline-color:#fff}
+.tabs{display:flex;gap:20px}
+.tabs button{min-height:44px;color:#c3c6d6;border-bottom:3px solid transparent}
+.tabs [aria-checked=true]{color:#fff;border-color:#fff;font-weight:600}
+pre{font:14.5px/1.6 "Spline Sans Mono",ui-monospace,monospace;margin:14px 0 16px;min-height:14.4em}
+.code>button{font-weight:600;border-radius:99px;box-shadow:inset 0 0 0 2px #fff;padding:9px 18px;min-height:44px}
+.code>button:hover{background:#fff;color:#1f2233}
+
+.care{padding-top:clamp(64px,9vw,120px)}
+.care>h2,.care>p{padding-inline:var(--gut)}
+.care>p{max-width:42em;margin:16px 0 40px;font-size:19px}
+.quilt{display:grid;gap:4px;grid-template-columns:repeat(6,1fr);grid-template-areas:"calm calm calm once once once" "calm calm calm hc hc size"}
+.quilt>div{background:var(--c);color:var(--on);padding:26px var(--gut) 28px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.quilt p{margin-top:8px;max-width:33em}
+.calm .pair{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;text-align:center;gap:20px}
+.calm .pair span{display:grid;justify-items:center;gap:22px}
+.quote{font-size:clamp(30px,3.4vw,50px);line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.quilt .hc{background:#000;color:#fff}.trio{display:flex;gap:24px}
+.big{font-size:clamp(34px,3.2vw,48px);line-height:1;font-weight:600;letter-spacing:-.03em}
+
+.end{padding:clamp(64px,9vw,120px) var(--gut) 34px}
+.end .acts{margin-top:28px}
+.end code{font:16px "Spline Sans Mono",monospace}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:clamp(48px,7vw,90px);font-size:16px}
+.links a{padding:8px 0;text-underline-offset:5px}.links span{margin-right:auto;padding:8px 0;color:var(--soft)}
+
+@media(max-width:1000px){
+ .wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:184px;grid-template-areas:"h h" "breath breath" "orbit ember" "murmur murmur" "skim sweep" "tide tide" "scribble coil" "blink blink" "pond hum";grid-template-rows:auto}
+ .bench{grid-template-columns:1fr}
+ .quilt{grid-template-columns:1fr 1fr;grid-template-areas:"calm calm" "once once" "hc hc" "size size"}
+ .quilt>div{min-height:220px}.calm .pair{min-height:200px}
+}
+@media(max-width:600px){
+ header{gap:0 16px}
+ .dock{grid-template-columns:repeat(3,1fr)}
+ .slot,.slot+.slot{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px;min-height:0;font-size:15px}
+ .slot:nth-child(3){border-right:0}
+ .slot small{font-size:14px}
+ .dock>a{grid-column:1/-1;border-top:2px solid var(--ink);min-height:44px;padding:0 10px;justify-content:center}
+ .states button{padding:8px 12px;font-size:16px}
+ .now{font-size:17px}.chat{min-height:440px}
+ .links span{width:100%}
+}
+@media(forced-colors:active){.tile,.btn,.states button,.sw button,.slot{border:1px solid ButtonBorder}[aria-pressed=true],[aria-checked=true]{outline:3px solid Highlight;outline-offset:-4px}.sw button{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">QuietCue</a><a href="https://kelseythejackson.github.io/quietcue/">Docs</a><a href="https://github.com/kelseythejackson/quietcue">GitHub</a><button data-pause>Pause motion</button></header>
+<main>
+<div id="pick">
+  <section class="wall" id="wall" aria-label="Choose your loaders">
+    <div class="head">
+      <div><h1>Show what your AI is doing, one calm loader at a time</h1>
+      <p>Pick a loader for thinking, one for searching and one for writing. QuietCue moves between them as the AI works, and screen readers hear each change once.</p></div>
+      <div class="acts"><a class="btn" href="https://kelseythejackson.github.io/quietcue/start/quick-start/">Read the quick start</a><button class="btn line" id="calm" aria-pressed="false">Show calm versions</button></div>
+    </div>
+  </section>
+  <div class="dock"><div class="slots" role="radiogroup" aria-label="Your set" id="slots"></div><a href="#bench">See them in a chat</a></div>
+</div>
+
+<section class="bench" id="bench" aria-labelledby="bench-title">
+  <div class="app" id="app" data-f="think">
+    <div class="states" role="radiogroup" aria-label="What the AI is doing" id="states"></div>
+    <div class="chat">
+      <p class="ask">Which plan includes single sign-on?</p>
+      <p class="now"><quiet-cue id="mine" size="48" state="thinking"></quiet-cue><span id="words" aria-hidden="true"></span></p>
+      <p class="reply" id="reply"></p>
+      <p class="field" aria-hidden="true">Ask a follow-up</p>
+    </div>
+    <p class="heard" aria-hidden="true"><span>Screen reader: <b id="heard"></b></span><span id="when"></span></p>
+    <button class="btn line" id="play" style="--ink:var(--on)">Play the whole answer</button>
+  </div>
+  <div class="set">
+    <h2 id="bench-title">Make the set yours</h2>
+    <label class="ctl" for="label"><span id="for">Words</span><input type="text" id="label" maxlength="60"></label>
+    <label class="ctl" for="size"><span>Size</span><div><input type="range" id="size" min="16" max="104" value="48"><output id="px" for="size">48px</output></div></label>
+    <div class="ctl"><span>Color</span><div class="sw" role="radiogroup" aria-label="Color" id="sw"></div></div>
+    <div class="code"><div class="tabs" role="radiogroup" aria-label="Framework" id="tabs"><button role="radio" aria-checked="true" data-t="html">HTML</button><button role="radio" aria-checked="false" tabindex="-1" data-t="react">React</button><button role="radio" aria-checked="false" tabindex="-1" data-t="vue">Vue</button></div><pre id="code"></pre><button data-copy="#code">Copy the code</button></div>
+  </div>
+</section>
+
+<section class="care">
+  <h2>Calm for everyone who’s waiting</h2>
+  <p>Accessibility is on from the start. You don’t set anything up to get it.</p>
+  <div class="quilt">
+    <div class="calm" style="grid-area:calm" data-f="think"><div class="pair"><span><quiet-cue decorative type="orbit" size="132"></quiet-cue>Motion on</span><span><quiet-cue decorative type="orbit" size="132" reduced-motion="true"></quiet-cue>Motion off</span></div><div><h3>Still, for people who need it</h3><p>Every loader has a calm version. It appears by itself when someone has turned on reduced motion, the system setting for people who find movement uncomfortable.</p></div></div>
+    <div style="grid-area:once" data-f="search"><p class="quote" style="margin:0">“Searching 14 sources”</p><div><h3>Said once, not on repeat</h3><p>Loaders share one announcer for the whole page, so they never talk over each other. Only an error interrupts.</p></div></div>
+    <div class="hc" style="grid-area:hc"><div class="trio"><quiet-cue decorative type="breath" size="60"></quiet-cue><quiet-cue decorative type="skim" size="60"></quiet-cue><quiet-cue decorative type="tide" size="60"></quiet-cue></div><div><h3>Clear in high contrast</h3><p>When the system replaces a page’s colors, loaders switch to its text color.</p></div></div>
+    <div style="grid-area:size" data-f="any"><p class="big" style="margin:0">10.7 kB</p><div><h3>For all twelve</h3><p>Gzipped, with no dependencies.</p></div></div>
+  </div>
+</section>
+</main>
+<footer class="end">
+  <h2>Add your set to your app</h2>
+  <div class="acts"><button class="btn" data-copy="npm install quietcue"><code>npm install quietcue</code><span class="word">Copy</span></button><a class="btn line" href="#pick">Change the set</a></div>
+  <div class="links"><span>MIT license. Built to meet WCAG 2.1 AA.</span><a href="https://kelseythejackson.github.io/quietcue/guides/choosing/">Choosing a loader</a><a href="https://kelseythejackson.github.io/quietcue/guides/streaming/">Stream a response</a><a href="https://kelseythejackson.github.io/quietcue/accessibility/">Accessibility</a></div>
+</footer>
+
+<script src="quietcue.umd.js"></script><script>
+// Each loader: its state's color family, what it suits, and its size on the wall.
+const loaders = Object.fromEntries([
+  ['breath', 'think', 150], ['orbit', 'think', 150], ['ember', 'think', 92],
+  ['murmur', 'search', 92], ['skim', 'search', 130], ['sweep', 'search', 92],
+  ['tide', 'write', 140], ['scribble', 'write', 96], ['coil', 'write', 130],
+  ['blink', 'any', 140], ['pond', 'any', 92], ['hum', 'any', 92],
+].map(([type, fam, big]) => [type, { type, fam, big, name: type[0].toUpperCase() + type.slice(1) }]));
+const families = { think: 'thinking', search: 'searching', write: 'writing' };
+const colorOf = { thinking: 'think', searching: 'search', writing: 'write', done: 'any', error: 'write' };
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+document.getElementById('wall').insertAdjacentHTML('beforeend', Object.values(loaders).map((l) => `<button class="tile" aria-pressed="false" data-type="${l.type}" data-f="${l.fam}" style="grid-area:${l.type}"><quiet-cue decorative type="${l.type}" size="${l.big}"></quiet-cue><span><b>${l.name}</b><i style="font-style:normal"></i></span></button>`).join(''));
+document.getElementById('slots').innerHTML = Object.entries(families).map(([f, s], i) => `<button class="slot" role="radio" aria-checked="${!i}" tabindex="${i ? -1 : 0}" data-s="${s}" data-f="${f}"><quiet-cue decorative size="36"></quiet-cue><span><small>${cap(s)}</small><b></b></span></button>`).join('');
+document.getElementById('states').innerHTML = Object.keys(colorOf).map((s, i) => `<button role="radio" aria-checked="${!i}" tabindex="${i ? -1 : 0}" data-s="${s}">${cap(s)}</button>`).join('');
+const inks = [['Ink', '#1f2233'], ['Blue', '#2f55c8'], ['Clay', '#b3452a'], ['Moss', '#3d6b47']];
+document.getElementById('sw').innerHTML = inks.map(([n, k], i) => `<button role="radio" aria-label="${n}" aria-checked="${!i}" tabindex="${i ? -1 : 0}" data-k="${k}" style="--k:${k}"></button>`).join('');
+</script><script src="shared.js"></script><script>{
+const $ = (i) => document.getElementById(i), mine = $('mine');
+const standard = { thinking: 'breath', searching: 'murmur', writing: 'tide' };
+const set = { ...standard };
+const words = { thinking: 'Thinking about your question', searching: 'Searching 14 sources', writing: 'Writing the answer', done: 'Answer ready', error: 'Connection lost. Try again' };
+const answer = ['', '', 'Single sign-on comes with the Team plan', 'Single sign-on comes with the Team plan. An admin can turn it on under Settings, then Security.'];
+const order = Object.keys(words);
+let state = 'thinking', slot = 'thinking', color = '', tab = 'html', timer;
+
+// ---- Code, written from the current choices. Only choices that differ from the defaults are listed. ----
+const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const js = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+const code = () => {
+  const own = Object.keys(set).filter((s) => set[s] !== standard[s]);
+  const size = $('size').value;
+  if (tab === 'html') return ['<quiet-cue', '  state="thinking"', `  size="${size}"`, color && `  color="${color}"`, ...own.map((s) => `  loader-${s}="${set[s]}"`), ...order.map((s) => `  label-${s}="${attr(words[s])}"`), '></quiet-cue>'].filter(Boolean).join('\n');
+  const states = own.map((s) => `${s}: '${set[s]}'`).join(', ');
+  const labels = order.map((s) => `  ${s}: ${js(words[s])},`).join('\n');
+  if (tab === 'react') return ["import { QuietCue } from 'quietcue/react';", '', `const labels = {\n${labels}\n};`, '', '<QuietCue', '  state={status}', `  size={${size}}`, color && `  color="${color}"`, own.length && `  states={{ ${states} }}`, '  labels={labels}', '/>'].filter((x) => x || x === '').filter((x, i, a) => x !== '' || i === 1 || i === 3).join('\n');
+  return ['<script setup>', "import { QuietCue } from 'quietcue/vue';", "defineProps(['status']);", `const labels = {\n${labels}\n};`, '<\/script>', '', '<template>', '  <QuietCue', '    :state="status"', `    :size="${size}"`, ...(color ? [`    color="${color}"`] : []), ...(own.length ? [`    :states="{ ${states} }"`] : []), '    :labels="labels"', '  />', '</template>'].join('\n');
+};
+
+const draw = () => {
+  for (const t of document.querySelectorAll('.tile')) {
+    const used = Object.keys(set).filter((s) => set[s] === t.dataset.type);
+    const was = t.getAttribute('aria-pressed');
+    t.setAttribute('aria-pressed', used.length > 0);
+    t.querySelector('i').textContent = used.length ? `your ${used.join(' and ')} loader` : `for ${families[t.dataset.f] ?? 'any state'}`;
+    // Canvas loaders read their color once, so re-read it when the tile's color change has finished.
+    if (was !== String(used.length > 0)) setTimeout(() => t.querySelector('quiet-cue').refresh(), 230);
+  }
+  for (const b of $('slots').children) {
+    b.querySelector('quiet-cue').setAttribute('type', set[b.dataset.s]);
+    b.querySelector('b').textContent = loaders[set[b.dataset.s]].name;
+    b.querySelector('quiet-cue').refresh();
+  }
+  for (const s of Object.keys(set)) mine.setAttribute('loader-' + s, set[s]);
+  for (const s of order) mine.setAttribute('label-' + s, words[s]);
+  mine.setAttribute('state', state);
+  mine.setAttribute('size', $('size').value);
+  if (color) mine.setAttribute('color', color); else mine.removeAttribute('color');
+  $('px').value = $('size').value + 'px';
+  $('words').textContent = words[state];
+  $('heard').textContent = `“${words[state]}”`;
+  $('when').textContent = state === 'error' ? 'Interrupts, because it’s an error' : 'Waits its turn';
+  $('reply').textContent = answer[order.indexOf(state)] ?? '';
+  $('for').textContent = 'Words'; $('label').setAttribute('aria-label', `Words for ${state}`);
+  if (document.activeElement !== $('label')) $('label').value = words[state];
+  $('app').dataset.f = colorOf[state];
+  $('code').textContent = code();
+};
+
+const pickState = radios($('states'), (b) => { state = b.dataset.s; if (set[state]) { slot = state; mark($('slots'), slot); } draw(); });
+const mark = (group, s) => { for (const b of group.children) { const on = b.dataset.s === s; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; } };
+const goTo = (s) => pickState([...$('states').children].find((b) => b.dataset.s === s));
+const stop = () => { clearTimeout(timer); timer = 0; $('play').textContent = 'Play the whole answer'; };
+
+radios($('slots'), (b) => { stop(); slot = b.dataset.s; goTo(slot); });
+$('wall').addEventListener('click', (e) => {
+  const t = e.target.closest('.tile');
+  if (!t) return;
+  stop();
+  slot = families[t.dataset.f] ?? slot; // a sage tile fits any state, so it goes to the one that's selected
+  set[slot] = t.dataset.type;
+  goTo(slot);
+});
+for (const type of ['pointerdown', 'keydown']) $('states').addEventListener(type, stop);
+$('play').onclick = () => {
+  if (timer) return stop();
+  const step = (i) => { goTo(order[i]); if (i < 3) timer = setTimeout(() => step(i + 1), 2600); else stop(); };
+  step(0); $('play').textContent = 'Stop';
+};
+$('calm').onclick = () => {
+  const on = $('calm').getAttribute('aria-pressed') !== 'true';
+  $('calm').setAttribute('aria-pressed', on);
+  for (const q of document.querySelectorAll('.tile quiet-cue, .slot quiet-cue')) q.setAttribute('reduced-motion', on ? 'true' : 'auto');
+};
+radios($('sw'), (b) => { color = b.dataset.k === inks[0][1] ? '' : b.dataset.k; draw(); });
+radios($('tabs'), (b) => { tab = b.dataset.t; draw(); });
+$('size').oninput = draw;
+$('label').oninput = () => { stop(); words[state] = $('label').value; draw(); };
+draw();
+}</script>
+</body></html>

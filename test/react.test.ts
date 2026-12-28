@@ -3,7 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { Mulling, type MullingProps, type MullingRef } from '../src/react';
+import { PleasantHint, type PleasantHintProps, type PleasantHintRef } from '../src/react';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -20,18 +20,18 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-const render = (props: MullingProps & { ref?: React.Ref<MullingRef> }, strict = false) =>
+const render = (props: PleasantHintProps & { ref?: React.Ref<PleasantHintRef> }, strict = false) =>
   act(() => {
-    const el = createElement(Mulling, props);
+    const el = createElement(PleasantHint, props);
     root.render(strict ? createElement(StrictMode, null, el) : el);
   });
-const host = () => container.querySelector('.mulling-host') as HTMLElement | null;
+const host = () => container.querySelector('.pleasanthint-host') as HTMLElement | null;
 
-describe('<Mulling> (React)', () => {
+describe('<PleasantHint> (React)', () => {
   it('mounts a loader in the browser', () => {
     render({ type: 'orbit', label: 'Thinking' });
     expect(host()!.getAttribute('aria-label')).toBe('Thinking');
-    expect(container.querySelector('.mulling-orbit')).not.toBeNull();
+    expect(container.querySelector('.pleasanthint-orbit')).not.toBeNull();
   });
 
   it('follows prop changes, including state', () => {
@@ -39,7 +39,7 @@ describe('<Mulling> (React)', () => {
     expect(host()!.getAttribute('aria-label')).toBe('Thinking');
     render({ state: 'searching', size: 32 });
     expect(host()!.getAttribute('aria-label')).toBe('Searching');
-    expect(host()!.style.getPropertyValue('--mulling-size')).toBe('32px');
+    expect(host()!.style.getPropertyValue('--pleasanthint-size')).toBe('32px');
   });
 
   it('unsets an option when its prop is removed', () => {
@@ -52,20 +52,20 @@ describe('<Mulling> (React)', () => {
 
   it('does not re-apply options when a re-render changes nothing', () => {
     render({ type: 'tide', states: { writing: 'coil' } });
-    const layer = container.querySelector('.mulling-layer');
+    const layer = container.querySelector('.pleasanthint-layer');
     render({ type: 'tide', states: { writing: 'coil' } }); // new object, same values
-    expect(container.querySelector('.mulling-layer')).toBe(layer);
+    expect(container.querySelector('.pleasanthint-layer')).toBe(layer);
   });
 
   it('cleans up on unmount, and survives StrictMode’s double mount', () => {
     render({ type: 'breath' }, true);
-    expect(container.querySelectorAll('.mulling-host').length).toBe(1);
+    expect(container.querySelectorAll('.pleasanthint-host').length).toBe(1);
     act(() => root.render(null));
-    expect(container.querySelectorAll('.mulling-host').length).toBe(0);
+    expect(container.querySelectorAll('.pleasanthint-host').length).toBe(0);
   });
 
   it('exposes update, refresh and the element through a ref', () => {
-    const ref = createRef<MullingRef>();
+    const ref = createRef<PleasantHintRef>();
     render({ type: 'breath', ref });
     expect(ref.current!.element).toBe(host());
     act(() => ref.current!.update({ label: 'Working' }));
@@ -82,12 +82,12 @@ describe('<Mulling> (React)', () => {
   });
 
   it('renders an empty, sized placeholder on the server', () => {
-    const html = renderToString(createElement(Mulling, { size: 24, state: 'thinking' }));
+    const html = renderToString(createElement(PleasantHint, { size: 24, state: 'thinking' }));
     expect(html).toMatch(/^<span style="[^"]*width:24px[^"]*"><\/span>$/);
   });
 });
 
-describe('<Mulling> (React): pass-through attributes', () => {
+describe('<PleasantHint> (React): pass-through attributes', () => {
   it('puts data-* attributes on its wrapper, for tests and analytics', () => {
     render({ type: 'orbit', 'data-testid': 'answer-loader' });
     expect(container.querySelector('[data-testid="answer-loader"]')).not.toBeNull();
@@ -101,7 +101,7 @@ describe('<Mulling> (React): pass-through attributes', () => {
   });
 
   it('keeps aria-label and aria-hidden under the library’s control (use label instead)', () => {
-    render({ state: 'thinking', 'aria-label': 'ignored' } as MullingProps);
+    render({ state: 'thinking', 'aria-label': 'ignored' } as PleasantHintProps);
     expect(host()!.getAttribute('aria-label')).toBe('Thinking');
   });
 

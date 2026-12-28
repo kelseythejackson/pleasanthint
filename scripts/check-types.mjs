@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { checkPackage, Package } from '@arethetypeswrong/core';
 
-const dir = mkdtempSync(join(tmpdir(), 'mulling-attw-'));
+const dir = mkdtempSync(join(tmpdir(), 'pleasanthint-attw-'));
 const tarball = join(process.cwd(), execSync('npm pack --silent', { encoding: 'utf8' }).trim().split('\n').pop());
 try {
   execSync(`tar xzf ${tarball} -C ${dir}`);

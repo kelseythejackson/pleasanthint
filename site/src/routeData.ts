@@ -1,9 +1,9 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 
-// Splash pages (the landing page) have no sidebar, and so no mobile menu: on a phone there was no way to
-// reach the docs, the theme switch or the pause control except through the hero buttons. Giving the landing
-// page the sidebar brings the standard mobile menu; theme.css hides the sidebar again on wide screens, where
-// the header already shows everything, so the desktop layout is unchanged.
+// Splash pages (the 404 page) have no sidebar, and so no mobile menu: on a phone there was no way to reach the
+// docs or the theme switch except through the page's own buttons. Giving the page the sidebar brings the
+// standard mobile menu; theme.css hides the sidebar again on wide screens, where the header already shows
+// everything, so the desktop layout is unchanged.
 // TypeDoc's sidebar groups each module's pages by kind (Functions, Interfaces…), a fourth level that mostly
 // holds one to three pages. Listing each module's pages directly keeps the reference to three levels.
 const KINDS = new Set(['Functions', 'Interfaces', 'Variables', 'Type Aliases', 'Classes', 'Enumerations', 'Namespaces', 'References']);

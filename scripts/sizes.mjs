@@ -10,7 +10,7 @@ import { join } from 'node:path';
 
 const file = 'site/src/data/sizes.json';
 const names = {
-  everything: 'Everything (mulling)',
+  everything: 'Everything (pleasanthint)',
   coreOne: 'Core + one loader',
   coreStates: 'Core + the three state loaders',
   reactCore: 'React component on core (React itself excluded)',

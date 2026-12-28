@@ -2,42 +2,43 @@ import type { CssLoaderDef } from './types';
 
 /**
  * Layout shared by every loader.
- * - Each loader sits in a `.mulling-layer`; when the state changes, the old layer fades out over the new one.
+ * - Each loader sits in a `.pleasanthint-layer`; when the state changes, the old layer fades out over the new one.
  * - Forced-colors mode (e.g. Windows High Contrast) switches to system colors so shapes never disappear.
  *
  * CSS comments are kept out of these strings because they would ship to every user.
  */
 export const baseCss = `
-.mulling-host{display:inline-grid;place-items:center;width:var(--mulling-size,20px);height:var(--mulling-size,20px);color:inherit;vertical-align:middle;flex:none}
-.mulling-wrap{width:100%;height:100%;display:grid;place-items:center;--mulling-color:var(--mulling-set-color,currentColor);--tl-c:var(--mulling-color)}
-.mulling-host canvas{display:block;width:100%;height:100%}
+.pleasanthint-host{display:inline-grid;place-items:center;width:var(--pleasanthint-size,20px);height:var(--pleasanthint-size,20px);color:inherit;vertical-align:middle;flex:none}
+.pleasanthint-wrap{width:100%;height:100%;display:grid;place-items:center;--pleasanthint-color:var(--pleasanthint-set-color,currentColor);--mulling-color:var(--pleasanthint-color);--tl-c:var(--pleasanthint-color)}
+.pleasanthint-host canvas{display:block;width:100%;height:100%}
 :host{display:inline-flex;vertical-align:middle}
 :host([hidden]){display:none}
-.mulling-layer{grid-area:1/1;width:100%;height:100%;display:grid;place-items:center;transition:opacity .2s ease}
-.mulling-layer.mulling-in,.mulling-layer.mulling-out{opacity:0}
+.pleasanthint-layer{grid-area:1/1;width:100%;height:100%;display:grid;place-items:center;transition:opacity .2s ease}
+.pleasanthint-layer.pleasanthint-in,.pleasanthint-layer.pleasanthint-out{opacity:0}
 
 @media (forced-colors: active){
-  .mulling-host{forced-color-adjust:none;color:CanvasText}
-  .mulling-host .mulling-wrap{--mulling-color:CanvasText}
-  .mulling-host .mulling-mark{--mulling-done:CanvasText;--mulling-error:CanvasText}
+  .pleasanthint-host{forced-color-adjust:none;color:CanvasText}
+  .pleasanthint-host .pleasanthint-wrap{--pleasanthint-color:CanvasText}
+  .pleasanthint-host .pleasanthint-mark{--pleasanthint-done:CanvasText;--pleasanthint-error:CanvasText}
 }
 `;
 
 /** The done and error endings: a ring settles in and the mark draws itself on, then both hold still. */
 export const markCss = `
-.mulling-mark{width:86%;height:86%;fill:none;stroke:var(--mulling-color);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.mulling-done{stroke:var(--mulling-done,var(--tl-done,var(--mulling-color)))}
-.mulling-error{stroke:var(--mulling-error,var(--tl-error,var(--mulling-color)))}
-.mulling-mark .mulling-ring{opacity:.35;transform-origin:50% 50%;animation:mulling-ring .45s ease-out both}
-.mulling-mark .mulling-stroke{stroke-dasharray:1;stroke-dashoffset:1;animation:mulling-draw .4s .15s ease-out forwards}
-.mulling-mark .mulling-dot{stroke-width:2.6;animation:mulling-appear .2s .45s ease-out both}
-@keyframes mulling-ring{from{transform:scale(.55);opacity:0}}
-@keyframes mulling-draw{to{stroke-dashoffset:0}}
-@keyframes mulling-appear{from{opacity:0}}
+.pleasanthint-mark{width:86%;height:86%;fill:none;stroke:var(--pleasanthint-color);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.pleasanthint-done{stroke:var(--pleasanthint-done,var(--mulling-done,var(--tl-done,var(--pleasanthint-color))))}
+.pleasanthint-error{stroke:var(--pleasanthint-error,var(--mulling-error,var(--tl-error,var(--pleasanthint-color))))}
+.pleasanthint-mark .pleasanthint-ring{opacity:.35;transform-origin:50% 50%;animation:pleasanthint-ring .45s ease-out both}
+.pleasanthint-mark .pleasanthint-stroke{stroke-dasharray:1;stroke-dashoffset:1;animation:pleasanthint-draw .4s .15s ease-out forwards}
+.pleasanthint-mark .pleasanthint-dot{stroke-width:2.6;animation:pleasanthint-appear .2s .45s ease-out both}
+@keyframes pleasanthint-ring{from{transform:scale(.55);opacity:0}}
+@keyframes pleasanthint-draw{to{stroke-dashoffset:0}}
+@keyframes pleasanthint-appear{from{opacity:0}}
 `;
 
 /**
- * Reduced motion: no movement, only a slow change in opacity, for elements marked `mulling-animate` (or `tl-a`, from before 1.0).
+ * Reduced motion: no movement, only a slow change in opacity, for elements marked `pleasanthint-animate` (or
+ * `mulling-animate` or `tl-a`, from the library's earlier names).
  * The fade stops at 80%: any color with 4.5:1 contrast keeps at least 3:1 there (WCAG 1.4.11).
  * Endings appear fully drawn and fade in once. Calm canvases draw one still frame and fade in CSS,
  * so no JavaScript runs per frame.
@@ -45,11 +46,11 @@ export const markCss = `
  * (with higher specificity, and later) to keep `paused` working under reduced motion.
  */
 export const calmCss = `
-.mulling-reduced .mulling-animate,.mulling-reduced .tl-a{animation:mulling-calm 2.6s ease-in-out infinite !important;transform:none !important}
-.mulling-reduced .mulling-mark .mulling-animate{animation:mulling-appear .3s ease-out both !important;stroke-dashoffset:0 !important}
-.mulling-host canvas.mulling-calm{animation:mulling-calm 2.6s ease-in-out infinite}
-.mulling-paused,.mulling-paused *,.mulling-paused .mulling-reduced .mulling-animate,.mulling-paused .mulling-reduced .tl-a{animation-play-state:paused !important}
-@keyframes mulling-calm{0%,100%{opacity:.8}50%{opacity:1}}
+.pleasanthint-reduced :is(.pleasanthint-animate,.mulling-animate,.tl-a){animation:pleasanthint-calm 2.6s ease-in-out infinite !important;transform:none !important}
+.pleasanthint-reduced .pleasanthint-mark .pleasanthint-animate{animation:pleasanthint-appear .3s ease-out both !important;stroke-dashoffset:0 !important}
+.pleasanthint-host canvas.pleasanthint-calm{animation:pleasanthint-calm 2.6s ease-in-out infinite}
+.pleasanthint-paused,.pleasanthint-paused *,.pleasanthint-paused .pleasanthint-reduced :is(.pleasanthint-animate,.mulling-animate,.tl-a){animation-play-state:paused !important}
+@keyframes pleasanthint-calm{0%,100%{opacity:.8}50%{opacity:1}}
 `;
 
 /** Styles every loader needs: layout, layers, forced colors, the done/error endings and reduced motion. */
@@ -120,7 +121,7 @@ export function ensureStyles(root: Document | ShadowRoot, nonce?: string): void 
 
   const doc = (isDoc ? root : root.ownerDocument) as Document;
   const el = doc.createElement('style');
-  el.setAttribute('data-mulling', '');
+  el.setAttribute('data-pleasanthint', '');
   const n = knownNonce ?? pageNonce(doc);
   if (n) el.nonce = n;
   el.textContent = sheetText;

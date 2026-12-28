@@ -8,7 +8,7 @@ Show what the AI is doing while `useChat` streams its answer. This is a complete
 It's written for version 7 of the [Vercel AI SDK](https://ai-sdk.dev/), a toolkit for building AI features. In a Next.js app, install the packages:
 
 ```sh
-npm install mulling ai @ai-sdk/react
+npm install pleasanthint ai @ai-sdk/react
 ```
 
 ```tsx title="app/page.tsx"
@@ -17,8 +17,8 @@ npm install mulling ai @ai-sdk/react
 import { useState } from 'react';
 import { useChat } from '@ai-sdk/react';
 import type { ChatStatus, UIMessage } from 'ai';
-import { Mulling } from 'mulling/react';
-import type { LoaderState } from 'mulling';
+import { PleasantHint } from 'pleasanthint/react';
+import type { LoaderState } from 'pleasanthint';
 
 const labels: Partial<Record<LoaderState, string>> = {
   thinking: 'Thinking about your question',
@@ -63,7 +63,7 @@ export default function Chat() {
       {/* Rendered from the first question on, so nothing is announced before then. */}
       {asked && (
         <p>
-          <Mulling state={state} labels={labels} />{' '}
+          <PleasantHint state={state} labels={labels} />{' '}
           {/* The same words for sighted readers; the loader already says them aloud. */}
           <span aria-hidden="true">{labels[state]}</span>
         </p>

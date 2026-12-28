@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
-const banner = `/*! mulling v${version} | MIT | https://github.com/kelseythejackson/mulling */`;
+const banner = `/*! pleasanthint v${version} | MIT | https://github.com/kelseythejackson/pleasanthint */`;
 
 // Puts the banner on the file's first line, so a CDN file says which version it is. Rollup's own `banner`
 // option doesn't work here: the minifier drops it, or with legal comments kept, moves it inside the UMD
 // wrapper. This runs after minifying and shifts the source map down the one added line.
 const bannerFirst = (): Plugin => ({
-  name: 'mulling:banner-first',
+  name: 'pleasanthint:banner-first',
   apply: 'build',
   generateBundle(_, bundle) {
     for (const file of Object.values(bundle)) {
@@ -22,7 +22,7 @@ const bannerFirst = (): Plugin => ({
   },
 });
 
-// The complete library as one UMD file for <script> tags and CDNs. Exposes window.Mulling.
+// The complete library as one UMD file for <script> tags and CDNs. Exposes window.PleasantHint.
 // It must end in .js: CDNs serve files by extension, and browsers refuse to run a .cjs file as a script.
 // The file name and the global are in every pasted script tag: renaming either is a breaking change.
 export default defineConfig({
@@ -32,9 +32,9 @@ export default defineConfig({
     minify: 'esbuild',
     lib: {
       entry: 'src/index.ts',
-      name: 'Mulling',
+      name: 'PleasantHint',
       formats: ['umd'],
-      fileName: () => 'mulling.umd.js', // no content hash: the version lives in the CDN URL
+      fileName: () => 'pleasanthint.umd.js', // no content hash: the version lives in the CDN URL
     },
     sourcemap: true,
     emptyOutDir: false,

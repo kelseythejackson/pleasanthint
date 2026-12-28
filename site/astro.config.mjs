@@ -1,11 +1,11 @@
-// Docs site for mulling, in three styles readers switch between in the header: Graphite (graphite and
-// periwinkle, a quiet instrument, the default), Moonwalk (a navy and coral screenprint) and Orbit (a technical
-// drawing on midnight blue). All in light and dark.
+// Docs site for pleasanthint: a printed manual in soft green, blue and warm neutrals, in light and dark (src/styles/theme.css).
+// The landing page (src/pages/index.astro) shares the look, but it's a page of its own with its own styles.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import starlightTypeDoc, { typeDocSidebarGroup } from 'starlight-typedoc';
+import { codeThemes } from './src/code-themes.mjs';
 import { sidebarGroups } from './src/data/nav.mjs';
 
 const lib = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -21,7 +21,7 @@ export default defineConfig({
   base: process.env.SITE_BASE ?? home.pathname.replace(/\/$/, ''),
   integrations: [
     starlight({
-      title: 'Mulling',
+      title: 'PleasantHint',
       description:
         'Thinking, searching, writing, done. Twelve small loaders with reduced-motion versions and screen-reader announcements built in.',
       favicon: '/favicon.svg',
@@ -34,45 +34,41 @@ export default defineConfig({
           // settings, some in-app browsers) even reading `localStorage` throws, which stopped the light/dark
           // switcher working at all. Swap in an in-memory store, so switching works and just isn't remembered.
           tag: 'script',
-          content: `(()=>{try{const s=window.localStorage,k='__mulling_probe__';s.setItem(k,k);s.removeItem(k)}catch{const m=new Map();const mem={getItem:(k)=>(m.has(k)?m.get(k):null),setItem:(k,v)=>{m.set(k,String(v))},removeItem:(k)=>{m.delete(k)},clear:()=>m.clear(),key:(i)=>[...m.keys()][i]??null,get length(){return m.size}};try{Object.defineProperty(window,'localStorage',{value:mem,configurable:true})}catch{}}})();`,
-        },
-        {
-          // The reader's style (Moonwalk, Orbit or Graphite; Graphite until they choose), applied before first paint so the page never flashes the other one.
-          // Runs after the storage fix above, so it works where storage is blocked too.
-          tag: 'script',
-          content: `(()=>{let s=null;try{s=localStorage.getItem('mulling-site-style')}catch{}document.documentElement.dataset.style=s==='moonwalk'||s==='orbit'?s:'graphite'})();`,
+          content: `(()=>{try{const s=window.localStorage,k='__pleasanthint_probe__';s.setItem(k,k);s.removeItem(k)}catch{const m=new Map();const mem={getItem:(k)=>(m.has(k)?m.get(k):null),setItem:(k,v)=>{m.set(k,String(v))},removeItem:(k)=>{m.delete(k)},clear:()=>m.clear(),key:(i)=>[...m.keys()][i]??null,get length(){return m.size}};try{Object.defineProperty(window,'localStorage',{value:mem,configurable:true})}catch{}}})();`,
         },
       ],
       expressiveCode: {
-        themes: ['github-dark', 'github-light'],
+        themes: codeThemes,
         // Shell commands render like every other code block: no terminal window frame, dots or empty title bar.
         defaultProps: { overridesByLang: { 'sh,bash,shell,zsh': { frame: 'none' } } },
         styleOverrides: {
-          borderRadius: 'var(--site-radius)',
-          codeBackground: 'var(--site-code-bg)',
-          borderColor: 'var(--sl-color-hairline-light)',
-          codeFontFamily: 'var(--sl-font-mono)',
-          uiFontFamily: 'var(--sl-font)',
-          codeFontSize: '0.84rem',
+          borderRadius: '0',
+          borderWidth: '0px',
+          codeBackground: 'var(--pale)',
+          codeForeground: 'var(--text)',
+          codeFontFamily: 'var(--mono)',
+          codeFontSize: '1rem',
+          codeLineHeight: '1.5',
+          codePaddingInline: '1.25rem',
+          codePaddingBlock: '1.05rem',
+          uiFontFamily: 'var(--display)',
           frames: {
-            shadowColor: 'transparent',
-            editorTabBarBackground: 'var(--sl-color-black)',
-            terminalTitlebarBackground: 'var(--sl-color-black)',
-            // The active file tab's top stripe would be a second accent color; the tab is marked by its fill.
+            frameBoxShadowCssValue: 'none',
+            editorBackground: 'var(--pale)',
+            terminalBackground: 'var(--pale)',
+            editorTabBarBackground: 'transparent',
             editorActiveTabIndicatorTopColor: 'transparent',
           },
         },
       },
       routeMiddleware: './src/routeData.ts',
       components: {
-        // The pause control for every loader on the page (WCAG 2.2.2), the style switcher and the light/dark switcher.
+        // The pause control for every loader on the page (WCAG 2.2.2) and the light/dark switcher.
         ThemeSelect: './src/components/HeaderControls.astro',
-        // Each style has its own mark: Moonwalk's is Blink's face, Orbit's is the three orbiting dots, Graphite's a periwinkle dot.
-        SiteTitle: './src/components/SiteTitle.astro',
         // On phones, puts Pause motion and the theme switch at the top of the menu, not below every link.
         Sidebar: './src/components/Sidebar.astro',
-        // The landing page's hero: a live loader stepping through the AI states.
-        Hero: './src/components/LandingHero.astro',
+        // The 404 page's message.
+        Hero: './src/components/NotFound.astro',
       },
       plugins: [
         starlightTypeDoc({
@@ -105,7 +101,7 @@ export default defineConfig({
   ],
   vite: {
     // The site uses the library's source, so every demo shows exactly what's in the repo.
-    resolve: { alias: { mulling: lib('src/index.ts') } },
+    resolve: { alias: { pleasanthint: lib('src/index.ts') } },
     server: { fs: { allow: [lib('')] } },
   },
 });

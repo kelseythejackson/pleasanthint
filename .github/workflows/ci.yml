@@ -40,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package
-          path: mulling-*.tgz
+          path: pleasanthint-*.tgz
           retention-days: 7
 
   # The packed package, installed the way users install it: npm on every Node version `engines` claims,
@@ -72,7 +72,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm install -g pnpm@12
         if: matrix.pm == 'pnpm'
-      - run: bash scripts/smoke-install.sh "$PM" "$PWD/$(ls mulling-*.tgz)"
+      - run: bash scripts/smoke-install.sh "$PM" "$PWD/$(ls pleasanthint-*.tgz)"
         env:
           PM: ${{ matrix.pm }}
           COREPACK_ENABLE_DOWNLOAD_PROMPT: 0 # Corepack would otherwise ask before downloading Yarn 4

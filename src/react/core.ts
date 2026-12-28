@@ -1,6 +1,6 @@
 /**
- * mulling/react/core: the React component without any loaders registered.
- * Register the ones you use with `use()` from 'mulling/core', for the smallest bundle.
+ * pleasanthint/react/core: the React component without any loaders registered.
+ * Register the ones you use with `use()` from 'pleasanthint/core', for the smallest bundle.
  */
-export { Mulling, ThinkingLoader } from './Mulling';
-export type { MullingProps, MullingRef, ThinkingLoaderProps, ThinkingLoaderRef } from './Mulling';
+export { PleasantHint, Mulling, ThinkingLoader } from './PleasantHint';
+export type { PleasantHintProps, PleasantHintRef, MullingProps, MullingRef, ThinkingLoaderProps, ThinkingLoaderRef } from './PleasantHint';

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietCue: the manual</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=Kode+Mono:wght@600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="story.css">
+<style>
+/* A technical manual, printed in one green ink. In the first figure the example chat plays on
+   the robot's screen. Further down, its screen opens to show the two parts that
+   are built in but hard to see: reduced motion and screen reader announcements. */
+:root{--i:#00674a;--t:#a5e0c4;--s:#e4f3ea;--g:#fbfdfb;--ink:#10251d;--bd:1.5px solid #00674a;--kbd:1.5px solid #00674a;--rule:#00674a;--card:#fbfdfb;--soft:#e4f3ea;--on:#00674a;--face:none;--faceink:#00674a;--cue:#00674a;--codebg:#e4f3ea;--codeink:#00674a;--sw:#a5e0c4}
+body{background:var(--g);color:var(--ink);font:400 19px/1.6 "Literata",Georgia,serif}
+:focus-visible{outline:3px solid var(--i);outline-offset:4px}
+h1,h2,h3,.brand,.btn,.cmd,.keys button,.code,.lab,header a,header button,.fig text,.types b,thead th,.now b,#ask,#play,.said,[role=switch]{font-family:var(--ui)}
+h1,h2,h3{font-family:var(--disp)}
+h1,h2,h3{color:var(--i);font-weight:var(--wt);line-height:var(--lh)}
+h1{font-size:min(var(--h1),var(--h1h))}h2{font-size:calc(clamp(52px,calc(5.6*var(--vw)),92px)*var(--k))}h3{font-size:calc(36px*var(--k));line-height:1}
+header{color:var(--i);font-size:calc(24px*var(--u));font-weight:600}.brand{font-size:calc(32px*var(--u));font-weight:700}
+.rule{height:10px;margin:0 var(--gut);background:conic-gradient(var(--i) 25%,#0000 0 50%,var(--i) 0 75%,#0000 0) 0 0/4px 4px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 12px,#0000 12px 20px);mask:repeating-linear-gradient(90deg,#000 0 12px,#0000 12px 20px)}
+.open{padding:20px var(--gut) 0!important}
+.spread{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr);gap:clamp(24px,calc(3.4*var(--vw)),54px);margin-top:26px}
+.lead{font-size:20px}.copy .go{display:grid;justify-items:start}.btn,.cmd{font-size:calc(27px*var(--u));font-weight:600}.btn:hover{background:#004a35}.cmd button{font-weight:600}
+.fig{position:relative;background:radial-gradient(circle,#bcdccc 1px,#0000 1.3px) 0 0/14px 14px;border:1.5px solid var(--i);overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}.fig svg *{vector-effect:non-scaling-stroke}
+.on{position:absolute;left:0;top:0;width:0;height:0;color:var(--i)}.on quiet-cue{position:absolute;translate:-50% -50%}
+#wire{padding:20px}
+.now b{font-weight:700;color:var(--i)}.chat{padding-top:18px}.ctl{padding-block:8px 16px}#ask,#play{font-size:calc(25px*var(--u));font-weight:600;color:var(--i)}.ctl .keys button{padding:0 9px;font-size:calc(24px*var(--u)*var(--ku,1))}
+.keys button{color:var(--i);font-size:calc(25px*var(--u));font-weight:600}.keys [aria-checked=true]{color:#fff}
+thead th{font-size:calc(26px*var(--u));font-weight:600;color:var(--i)}
+.code{font-size:calc(26px*var(--u))}.code pre,.code code{font:600 var(--cs)/1.3 var(--code)}
+.lab{position:absolute;left:0;top:0;width:200px;color:var(--i);font-weight:600;font-size:calc(23px*var(--u));line-height:1.02;transition:opacity .25s}
+.lab small{display:block;font:400 16px/1.35 "Literata",serif;color:var(--ink);margin-top:3px}
+.works{background:none}#open{position:relative;height:540px;background:radial-gradient(circle,#bcdccc 1px,#0000 1.3px) 0 0/14px 14px}.bar{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--s);border-top:1.5px solid var(--i)}
+.ly path{transition:fill .2s}.lit .r3{fill:var(--i)}#voice.lit .r2{fill:var(--t)}#voice.lit .r1{fill:#fff}
+@media(max-width:1100px){.works{margin-bottom:40px}}
+.all .pair{grid-template-columns:1fr;gap:44px;align-content:center}.said li{padding:4px 8px 6px;margin-left:-8px}.said .cur{background:var(--i);color:#fff}
+@media(min-width:1101px){.all .said{font-size:calc(25px*var(--u));gap:8px 10px}.all{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 clamp(30px,calc(4*var(--vw)),64px)}.all .hd{grid-column:1/-1}}
+.grp>div{gap:0;border:1.5px solid var(--i)}.types button{border:1px solid var(--i);padding:20px 6px 14px;color:var(--i)}.types b{font-size:calc(27px*var(--u));font-weight:600;line-height:1}.types [aria-checked=true] .face{color:#fff}.types :focus-visible{outline-offset:-7px;outline-color:currentColor}
+.try quiet-cue{border:1.5px solid var(--i)}.said,[role=switch]{color:var(--i);font-weight:600;font-size:calc(30px*var(--u));line-height:1.1}
+.end{margin-top:clamp(76px,calc(8.5*var(--vw)),130px);background:var(--i);color:#fff;padding-top:clamp(60px,calc(6*var(--vw)),96px)!important;padding-bottom:70px!important}.end h2{color:#fff}.end .btn{background:#fff;color:var(--i)}.end .btn:hover{background:var(--t)}.end :focus-visible{outline-color:#fff}
+@media(min-width:901px){.end .links{grid-template-columns:auto auto;justify-content:start;column-gap:60px}}
+@media(max-width:1100px){.spread{grid-template-columns:1fr}.copy .go{display:flex}}
+@media(max-width:900px){h1{font-size:var(--h1m);line-height:1.06}h2{line-height:1.02}h1 br{display:none}header{font-size:calc(21px*var(--u))}.brand{font-size:calc(27px*var(--u))}.spread{margin-top:16px}#wire{padding:14px}.lead{font-size:18px}
+  #open{height:540px}.works{margin-bottom:34px}.lab{font-size:calc(20px*var(--u))}.bar{padding:10px 14px}.code pre,.code code{font-size:calc(var(--cs)*.85)}}
+/* Big Shoulders sets narrower and taller than most faces: --u and --ku size the interface text and state buttons to suit. */
+:root{--code:"Kode Mono",monospace;--cs:18px;--k:1;--h1h:15svh;--disp:"Big Shoulders",sans-serif;--ui:"Big Shoulders",sans-serif;--wt:800;--lh:.9;--h1:calc(8.00*var(--vw));--h1m:calc(13.6*var(--vw));--u:.92;--ku:.93}
+/* The first figure is one object: the robot has the example chat on its screen, with the state buttons just below. The
+   robot is drawn to fit around the chat, so it follows any size. */
+#wire{height:max(500px,calc(min(100svh,960px) - calc(14.4*var(--vw)) - 178px));padding:0}#wire svg{pointer-events:none}
+.demo{position:absolute;left:18%;width:64%;bottom:calc(46px + (100% - 500px)/2);border:0;background:none;overflow:visible}
+.chat{border:1.5px solid var(--i);border-radius:26px;background:var(--s);min-height:0;padding:14px 18px 8px;gap:6px;grid-auto-rows:max-content;overflow:hidden}.me{background:var(--g);border-radius:14px}.now{min-height:62px;gap:18px}.now b{font-size:36px}.ans{min-height:auto;padding:2px 0 6px;font-size:18px}.ans:empty{display:none}
+/* The screen is only as tall as the chat. When a line is added it opens to fit, and the robot rises with it. */
+.chat.grow{transition:height .5s cubic-bezier(.22,1,.36,1)}
+.ctl{border:0;background:none;padding:8px 6px 0;grid-template-columns:auto 1fr auto;gap:4px 20px}#st{font:600 17px/1 var(--code);color:var(--i);white-space:nowrap}
+@media(min-width:901px){.again{justify-self:end;margin:-56px 0 0}}
+@media(max-width:900px){#wire{height:calc(178px + var(--full,360px))}
+  .demo{left:38px;right:38px;bottom:52px;width:auto}.chat{padding:14px 14px 10px;border-radius:22px;min-height:0!important}.now{min-height:58px;gap:12px}.now b{font-size:28px;line-height:1}.ans{font-size:18px;padding-bottom:4px}.again{margin:0 0 6px}
+  .ctl{padding:10px 0 0;grid-template-columns:1fr auto}#ask{grid-column:1/-1}#ask,#play{font-size:21px;white-space:nowrap}#st{font-size:14px;min-height:32px;align-content:center}}
+@media(max-width:350px){#st{display:none}}
+/* One spinner beside five cues, each shown once. */
+.why .spin{margin:0;opacity:1}
+.five{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4.2fr);border:1.5px solid var(--i)}.five>div{padding:22px clamp(16px,calc(2*var(--vw)),28px) 30px}.five>div+div{background:var(--s);border-left:1.5px solid var(--i)}
+.five h3{font-size:calc(28px*var(--u));font-weight:600;white-space:nowrap}.five ul{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.five li{display:grid;grid-template-rows:112px auto;place-items:center;text-align:center;font:600 calc(28px*var(--u))/1.05 var(--ui);color:var(--i);align-content:start}.five>div:first-child ul{grid-template-columns:1fr}.five .spin{width:52px;height:52px;border-width:7px;color:#4d5f57}.five>div:first-child li{color:#4d5f57}
+@media(max-width:900px){.five{grid-template-columns:1fr}.five>div{padding:16px}.five h3{margin-bottom:10px}.five>div+div{border-left:0;border-top:1.5px solid var(--i)}.five ul{grid-template-columns:1fr;gap:4px}.five li{grid-template:auto/64px 1fr;justify-items:start;text-align:left;gap:14px;min-height:60px;align-content:center}.five li>:first-child{justify-self:center}.five .spin{width:34px;height:34px;border-width:5px}}
+</style>
+</head>
+<body id="top">
+<header></header>
+<main>
+<div class="rule"></div>
+<section class="open"><h1>Loading animations that<br> show what your AI is doing</h1>
+  <div class="spread"><div class="copy"></div><div class="fig" id="wire"><svg aria-hidden="true"></svg><div class="demo"></div></div></div>
+</section>
+</main>
+<script src="quietcue.umd.js"></script><script src="story.js"></script><script src="shared.js"></script><script src="kit.js"></script>
+<script>{
+const $ = (s) => document.querySelector(s), I = '#00674a', T = '#a5e0c4', S1 = '#e4f3ea', P = '#fbfdfb';
+// Isometric paper: u runs right and down along the face, v runs down, n comes out of the face towards the reader.
+const CX = .866, iso = (u, v, n = 0) => [(u - n) * CX, (u + n) * .5 + v], pt = (u, v, n) => iso(u, v, n).map((x) => x.toFixed(1)).join(' ');
+const FACE = `matrix(${CX},.5,0,1,0,0)`;
+const rr = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
+// Gives a flat shape a thickness: the shape is stamped along its depth, outlines first, then the side colour on top.
+const solid = (d, deep, side = T, face = P, w = 1.8) => {
+  const at = (n) => `matrix(${CX},.5,0,1,${(-n * CX).toFixed(2)},${(n * .5).toFixed(2)})`, N = Math.max(2, Math.ceil(deep / 1.5)), list = Array.from({ length: N + 1 }, (_, i) => -deep + i * deep / N);
+  return `<g stroke="${I}" stroke-width="${w * 2}" fill="${I}">${list.map((n) => `<path transform="${at(n)}" d="${d}"/>`).join('')}</g><g fill="${side}">${list.map((n) => `<path transform="${at(n)}" d="${d}"/>`).join('')}</g><path transform="${at(0)}" d="${d}" fill="${face}" stroke="${I}" stroke-width="${w}" fill-rule="evenodd"/>`;
+};
+const flat = (d, fill = 'none', w = 1.6, x = '') => `<path transform="${FACE}" d="${d}" fill="${fill}" stroke="${I}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const cir = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const move = (n, s) => `<g transform="translate(${(-n * CX).toFixed(1)} ${(n * .5).toFixed(1)})">${s}</g>`;
+const corners = (w, h, r = 5) => [[-w, -h], [w, -h], [-w, h], [w, h]].map(([x, y]) => flat(cir(x, y, r), P) + flat(`M${x - 3} ${y}h6`)).join('');
+// Discs that face along u, for the ears.
+const ear = (u, v, n, r, t, fill) => { const [x, y] = iso(u, v, n), e = (dx, f) => `<ellipse cx="${x + dx * CX}" cy="${y + dx * .5}" rx="${r * .72}" ry="${r}" transform="rotate(14 ${x + dx * CX} ${y + dx * .5})" fill="${f}" stroke="${I}" stroke-width="1.8"/>`; return Array.from({ length: t / 2 }, (_, i) => e(i * 2, T)).join('') + e(t, fill); };
+
+const W = 150, H = 112;
+// The same robot, seen from the side: it looks over the top of its screen and holds the edges. The screen is what opens.
+const NECK = -46, grip = (x) => [0, 1, 2].map((i) => solid(rr(x, -14 + i * 27, 36, 24, 12), 8, T, P)).join('');
+const SHELL = `${ear(-122, -H - 24, NECK - 34, 26, 12, T)}${move(NECK, solid(rr(-108, -H - 88, 216, 150, 44), 70) + flat(rr(-88, -H - 71, 176, 116, 30), S1) + '<g id="peek"></g>')}${ear(108, -H - 24, NECK - 34, 26, 12, P)}
+  ${(() => { const [x, y] = iso(0, -H - 88, NECK - 34); return `<ellipse cx="${x}" cy="${y + 2}" rx="17" ry="8" fill="${T}" stroke="${I}" stroke-width="1.8"/><path d="M${x - 3} ${y + 1}V${y - 34}h6V${y + 1}" fill="${P}" stroke="${I}" stroke-width="1.8"/><circle cx="${x}" cy="${y - 44}" r="13" fill="${T}" stroke="${I}" stroke-width="1.8"/><path d="M${x - 6} ${y - 47}q2-5 6-6" fill="none" stroke="${P}" stroke-width="3" stroke-linecap="round"/>`; })()}
+  ${solid(rr(-W, -H, W * 2, H * 2, 56), 40)}${flat(rr(-W + 16, -H + 16, W * 2 - 32, H * 2 - 32, 44), S1)}${flat(rr(-W + 30, -H + 30, W * 2 - 60, H * 2 - 60, 34), P)}${corners(W - 42, H - 42, 6)}${flat(`M-70 -20h60v40h40v30M-70 20h30M60 -40v50h20`, 'none')}${flat(cir(-70, -20, 5), T)}${flat(cir(-70, 20, 5), T)}${flat(cir(60, -40, 5), T)}${flat(rr(-16, -58, 44, 30, 4), T)}
+  ${move(8, grip(-W - 28) + grip(W - 8))}`;
+// Its eyes follow each change, as they do in the first figure.
+const peek = (state) => { $('#peek').innerHTML = [-1, 1].map((s) => { const x = s * 42, y = -H - 36, r = 20;
+  if (state === 'done') return flat(`M${x - r} ${y + 8}Q${x} ${y - 26} ${x + r} ${y + 8}`, 'none', 8, 'style="vector-effect:none"');
+  const [dx, dy] = { thinking: [.18, -.4], searching: [.45, 0], writing: [-.1, .42] }[state]; return flat(cir(x, y, r), P) + flat(cir(x + dx * r, y + dy * r, r * .5), I); }).join(''); };
+const pw = 116, ph = 80, plate = rr(-pw, -ph, pw * 2, ph * 2, 38);
+const hole = (() => { const o = rr(-W + 10, -H + 10, W * 2 - 20, H * 2 - 20, 48), i = rr(-pw + 8, -ph + 6, pw * 2 - 16, ph * 2 - 12, 34), at = (n) => `matrix(${CX},.5,0,1,${-n * CX},${n * .5})`, L = Array.from({ length: 12 }, (_, k) => -16 + k * 16 / 11), ring = (fill, st) => L.map((n) => `<path transform="${at(n)}" d="${o}${i}" fill-rule="evenodd" fill="${fill}" ${st}/>`).join(''); return ring(I, `stroke="${I}" stroke-width="3.6"`) + ring(T, '') + `<path transform="${at(0)}" d="${o}${i}" fill-rule="evenodd" fill="${P}" stroke="${I}" stroke-width="1.8"/>` + corners(W - 32, H - 30, 5); })();
+const card = solid(plate, 10) + corners(pw - 20, ph - 20);
+
+// The accessibility figure: its screen opens to show the two parts you can't normally see. Reduced motion stops the loader
+// on its screen, and the announcements part lights up as each change is spoken.
+document.querySelector('.mot .try').remove();
+document.querySelector('.all .hd').insertAdjacentHTML('afterend', `<div class="fig works" role="group" aria-label="The robot’s screen, opened up"><div id="open"><svg aria-hidden="true"><g><path id="axis" fill="none" stroke="${I}" stroke-width="1.5" stroke-dasharray="10 7"/><g class="ly">${SHELL}</g>
+ <g class="ly" id="voice">${card}${flat(cir(0, 0, 48), S1, 1.6, 'class="r3"')}${flat(cir(0, 0, 33), P, 1.6, 'class="r2"')}${flat(cir(0, 0, 18), S1, 1.6, 'class="r1"')}${flat(cir(0, 0, 8), I)}</g>
+ <g class="ly" id="brake">${card}${flat(cir(0, 0, 50), S1, 1.6, 'class="r3"')}${flat(rr(-20, -24, 13, 48, 3), P, 1.6, 'class="r2"')}${flat(rr(7, -24, 13, 48, 3), P, 1.6, 'class="r2"')}</g><g class="ly">${solid(plate, 10)}</g></g></svg>
+ <div class="on" aria-hidden="true"><quiet-cue id="face" state="thinking" decorative></quiet-cue></div><svg aria-hidden="true"><g><g class="ly2">${move(18, hole)}${move(20, flat(rr(-pw + 8, -ph + 6, pw * 2 - 16, ph * 2 - 12, 34), 'rgb(190 235 214 / .25)', 1.8) + flat('M-88 -30Q-86 -54 -60 -56M-90 -14v4', 'none', 3))}</g><path id="leads" fill="none" stroke="${I}" stroke-width="1.5"/></g></svg>
+ <div class="lab" id="lv">Screen reader announcements<small></small></div><div class="lab" id="lb">Reduced motion<small></small></div></div>
+ <div class="bar"><button role="switch" aria-checked="false" id="rm"><i></i>Reduced motion</button><button class="btn" id="hear">Replay animation</button></div></div>`);
+const fig = $('#open'), on = $('#open .on'), face = $('#face'), [cam, cam2] = fig.querySelectorAll('svg > g'), ly = [...fig.querySelectorAll('.ly')], ly2 = $('.ly2'), voice = $('#voice'), brake = $('#brake'), lv = $('#lv'), lb = $('#lb');
+let k = calm ? 1 : 0;
+const draw = () => {
+  const w = fig.clientWidth, h = fig.clientHeight, wide = w > 560, e = k * k * (3 - 2 * k);
+  const pos = [0, 1, 2, 3].map((i) => { const rest = [0, 4, 6, 8][i], n = rest * (1 - e) + e * i * (wide ? 185 : 0) + (wide ? 0 : e * rest); return [-n * CX, n * .5 + e * i * (wide ? -64 : 196)]; });
+  const z = wide ? Math.min(w / 940, h / 610) * (1.15 - .15 * e) : Math.min(w / 470, h / 1125) * (1.3 - .3 * e);
+  const ox = w / 2 - (pos[0][0] + pos[3][0]) / 2 * z - (wide ? 20 : 58 * e) , oy = h / 2 - ((pos[0][1] + pos[3][1]) / 2 - 54) * z;
+  for (const c of [cam, cam2]) c.setAttribute('transform', `translate(${ox} ${oy}) scale(${z})`);
+  ly.forEach((g, i) => g.setAttribute('transform', `translate(${pos[i].join(' ')})`)); ly2.setAttribute('transform', `translate(${pos[3].join(' ')})`);
+  $('#axis').setAttribute('d', e < .05 ? '' : [[-W + 24, -H + 24], [W - 24, H - 24]].map(([u, v]) => { const [x, y] = iso(u, v); return `M${pos[0][0] + x} ${pos[0][1] + y}L${pos[3][0] + x} ${pos[3][1] + y}`; }).join(''));
+  on.style.transform = `translate(${ox + pos[3][0] * z}px,${oy + pos[3][1] * z}px) matrix(${CX},.5,0,1,0,0)`;
+  const px = Math.round(118 * z); if (+face.getAttribute('size') !== px) face.setAttribute('size', px);
+  // Announcements are labeled above, reduced motion below; on a phone both sit to the right.
+  let d = ''; for (const [lab, i, up] of [[lv, 1, 1], [lb, 2, 0]]) {
+    const [x, y] = wide ? iso(up ? -pw * .45 : pw * .4, up ? -ph : ph) : iso(pw, 6), ax = pos[i][0] + x + (wide ? 0 : 3), ay = pos[i][1] + y, tx = wide ? ax : ax + 22, ty = wide ? ay + (up ? -58 : 62) : ay;
+    if (e > .8) d += `M${ax} ${ay}L${tx} ${ty}`; const X = ox + tx * z, Y = oy + ty * z;
+    lab.style.transform = wide ? `translate(${up ? X - lab.offsetWidth + 8 : X - 8}px,${up ? Y - lab.offsetHeight - 5 : Y + 5}px)` : `translate(${X + 6}px,${Y - 14}px)`; if (!wide) lab.style.width = w - X - 14 + 'px'; else lab.style.width = '';
+    lab.style.textAlign = wide && up ? 'right' : ''; lab.style.opacity = e > .8 ? 1 : 0;
+  }
+  $('#leads').setAttribute('d', d);
+};
+const still = () => { const yes = calm || $('#rm').getAttribute('aria-checked') === 'true'; brake.classList.toggle('lit', yes); lb.lastChild.textContent = yes ? 'On. The loader holds still.' : 'Off. The loader moves.'; };
+const words = [...document.querySelectorAll('.said li')], hear = $('#hear'); let timer = 0, quiet = 0;
+let step = -1, goal = 1;
+const say = (i) => { // speaks one change, then moves on to the next
+  step = i; words.forEach((x, j) => x.classList.toggle('cur', j === i)); face.setAttribute('state', STATES[i]); peek(STATES[i]); lv.lastChild.textContent = `Says ${words[i].textContent}`; draw();
+  voice.classList.add('lit'); clearTimeout(quiet); quiet = setTimeout(() => voice.classList.remove('lit'), 900);
+  timer = i < 3 ? setTimeout(say, 1900, i + 1) : 0;
+};
+const paused = () => document.documentElement.classList.contains('paused');
+// Replay closes the screen, opens it again and speaks the four changes. With motion reduced or paused, it only speaks them.
+hear.addEventListener('click', () => {
+  clearTimeout(timer); timer = 0;
+  if (calm || paused() || $('#rm').getAttribute('aria-checked') === 'true') { k = goal = 1; say(0); return; }
+  step = -1; words.forEach((x) => x.classList.remove('cur')); voice.classList.remove('lit'); face.setAttribute('state', 'thinking'); peek('thinking'); goal = 0;
+});
+if (calm) hear.textContent = 'Play the announcements';
+lv.lastChild.textContent = 'Says each change once';
+addEventListener('pausechange', (e) => { clearTimeout(timer); if (!e.detail && step >= 0 && step < 3) timer = setTimeout(say, 900, step + 1); });
+peek('thinking'); draw(); new ResizeObserver(draw).observe(fig); document.fonts.ready.then(draw);
+// It opens the first time it's properly in view, then plays one answer.
+let seen = false; new IntersectionObserver(([x]) => (seen ||= x.isIntersecting), { threshold: .5 }).observe(fig);
+run(fig, (dt) => {
+  if (!seen || (k === goal && goal)) return;
+  k = goal ? Math.min(1, k + dt / 1.1) : Math.max(0, k - dt / .55); draw();
+  if (k === 0) goal = 1; else if (k === 1 && step < 0) say(0);
+});
+
+// The first figure: the robot's case, drawn around the example chat.
+const wire = $('#wire'), ws = $('#wire > svg');
+$('#ask').insertAdjacentHTML('afterend', '<code id="st"></code>');
+let now = 'thinking';
+// Small drawing helpers. Every part shares one outline weight and three greens.
+const R = (x, y, w, h, r, f = P, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${more}/>`, C = (x, y, r, f = P) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, D = (d, f = 'none', more = '') => `<path d="${d}" fill="${f}" ${more}/>`;
+const aerial = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${R(-3, -44, 6, 44, 0)}${D('M-24 0Q-22 -13 0 -13T24 0Z', T)}${C(0, -56, 14, T)}${D('M-6 -59q2-5 6-6', 'none', `stroke="${P}" stroke-width="3"`)}</g>`;
+// A ribbed hose: an outline, a fill, then rings across it.
+const hose = (d, w = 22) => `<g fill="none" stroke-linecap="butt"><path d="${d}" stroke-width="${w + 3.6}"/><path d="${d}" stroke="${T}" stroke-width="${w}"/><path d="${d}" stroke-width="${w}" stroke-dasharray="1.8 9"/></g>`;
+// Eyes that follow what the AI is doing: up to think, across to search, down to write.
+const eyes = (x, y, gap, r) => [-1, 1].map((s) => { const X = x + s * gap;
+  if (now === 'done') return D(`M${X - r} ${y + r * .4}Q${X} ${y - r * 1.3} ${X + r} ${y + r * .4}`, 'none', `stroke-width="${r * .42}"`);
+  if (now === 'error') return D(`M${X - r * .8} ${y - s * r * .45}L${X + r * .8} ${y + s * r * .45}`, 'none', `stroke-width="${r * .42}"`);
+  const [dx, dy] = { thinking: [.18, -.4], searching: [.45, 0], writing: [-.1, .42] }[now]; return C(X, y, r) + C(X + dx * r, y + dy * r, r * .52, I); }).join('');
+// The robot stands behind its screen, looks over the top and grips the sides.
+const robot = ({ L, E, Y, low, m, h, big, k, ctl }) => {
+  const p = big ? 20 : 14, x = L - p, y = Y - p, w = E - L + 2 * p, H = low - Y + 2 * p, b = y + H, hw = 150 * k, top = y - 88 * k, g = Math.min(y + H * .5, ctl - (big ? 42 : 32)); // hands stay beside the chat, clear of the buttons
+  const grip = (s, X) => `<g transform="translate(${X} ${g}) scale(${s * (big ? 1 : .72)} ${big ? 1 : .72})">${[0, 1, 2].map((i) => R(-13, -36 + i * 25, 40, 23, 11.5)).join('')}</g>`;
+  const arm = (s, X) => { const o = big ? 74 : 16; return hose(`M${X + s * (big ? 26 : 2)} ${h + 24}C${X + s * (o + 22)} ${h - 60} ${X + s * (o + 22)} ${g + 10} ${X - s * 12} ${g + 2}`, big ? 24 : 13); };
+  return arm(-1, x) + arm(1, x + w) + aerial(m, top + 1, k * .72) + R(m - hw - 17 * k, y - 60 * k, 19 * k, 54 * k, 6, T) + R(m + hw - 2 * k, y - 60 * k, 19 * k, 54 * k, 6, T) + R(m - hw, top, hw * 2, 150 * k, 44 * k) + R(m - hw + 20 * k, top + 17 * k, hw * 2 - 40 * k, 112 * k, 30 * k, S1) + eyes(m, top + 51 * k, 52 * k, 23 * k)
+    + R(x, y + 6, w, H, big ? 42 : 32, T) + R(x, y, w, H, big ? 42 : 32) + grip(-1, x) + grip(1, x + w);
+};
+const fit = () => {
+  // Measured to a fraction of a pixel, so the drawing keeps up with the screen while it opens.
+  const d = $('.demo'), big = innerWidth > 900, L = d.offsetLeft, E = L + d.offsetWidth, box = d.getBoundingClientRect(), Y = box.top - wire.getBoundingClientRect().top - wire.clientTop, low = Y + box.height;
+  $('#cue').setAttribute('size', big ? 60 : 44);
+  ws.innerHTML = `<g stroke="${I}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${robot({ L, E, Y, low, m: (L + E) / 2, h: wire.clientHeight, big, k: big ? 1 : .72, ctl: Y + $('.chat').getBoundingClientRect().height })}</g>`;
+};
+// Opens the screen when the chat gets taller, and closes it when the chat gets shorter. On a phone, the figure keeps room for the
+// tallest chat, so the page below never moves.
+const chat = $('.chat'); let tall = 0;
+const need = () => { const top = chat.getBoundingClientRect().top, c = getComputedStyle(chat); return Math.max(...[...chat.children].filter((x) => x.offsetHeight).map((x) => x.getBoundingClientRect().bottom + parseFloat(getComputedStyle(x).marginBottom))) - top + parseFloat(c.paddingBottom) + parseFloat(c.borderBottomWidth); };
+const grow = (jump) => {
+  const to = need(); if (Math.abs(to - tall) < .5 && jump !== true) return; // already there, or on its way
+  tall = to; chat.classList.toggle('grow', jump !== true && !calm && !paused()); chat.style.height = to + 'px';
+};
+const room = () => {
+  const c = chat.cloneNode(true), cue = document.createElement('i'), size = innerWidth > 900 ? 60 : 44; cue.style.cssText = `display:block;width:${size}px;height:${size}px`; c.querySelector('quiet-cue').replaceWith(cue);
+  c.classList.remove('grow'); c.style.cssText = `position:absolute;visibility:hidden;height:auto;width:${chat.offsetWidth}px`; $('.demo').append(c);
+  const [say, ans, again] = ['#say', '#ans', '#again'].map((x) => c.querySelector(x)), full = Math.max(...[['Writing the answer', 'The quietest is upstairs in the bookshop, five minutes away.', true], ['Something went wrong', 'The map didn’t load.', false]].map(([a, b, h]) => { say.textContent = a; ans.textContent = b; again.hidden = h; return c.getBoundingClientRect().height; }));
+  const play = $('#play'), was = play.hidden; play.hidden = false; // the buttons are tallest with this showing
+  c.remove(); wire.style.setProperty('--full', full + $('.ctl').offsetHeight + 'px'); play.hidden = was;
+};
+// One spinner beside QuietCue's five states, in place of the table the other pages use.
+{
+  $('.why table').remove(); $('.why .hd p').textContent = 'AI answers often take a few seconds and several steps.';
+  $('.why').insertAdjacentHTML('beforeend', `<div class="five"><div><h3>With a spinner</h3><ul><li><i class="spin" aria-hidden="true"></i>Loading…</li></ul></div><div><h3>With QuietCue</h3><ul>${STATES.map((s) => `<li><quiet-cue state="${s}" decorative></quiet-cue>${s === 'error' ? 'Something went wrong' : cap(s)}</li>`).join('')}</ul></div></div>`);
+  const size = () => { for (const q of document.querySelectorAll('.five quiet-cue')) q.setAttribute('size', innerWidth > 900 ? 76 : 48); };
+  size(); addEventListener('resize', size);
+}
+startStory((s) => { now = s; $('#st').textContent = `state="${s}"`; fit(); });
+document.fonts.addEventListener('loadingdone', () => settle());
+$('#rm').addEventListener('click', () => { face.setAttribute('reduced-motion', $('#rm').getAttribute('aria-checked') === 'true' ? 'true' : 'auto'); still(); }); still();
+new ResizeObserver(fit).observe(wire); new ResizeObserver(fit).observe($('.demo'));
+new MutationObserver(grow).observe(chat, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+let wide = 0; const settle = () => { room(); grow(true); fit(); };
+new ResizeObserver(() => { if (chat.offsetWidth !== wide) { wide = chat.offsetWidth; settle(); } }).observe(chat);
+document.fonts.ready.then(settle);
+}</script>
+</body></html>
