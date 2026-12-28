@@ -148,10 +148,16 @@ const looks = ['light', 'dark'].flatMap((theme) => [
   { theme, on: 'desktop', viewport: { width: 1440, height: 900 } },
   { theme, on: 'phone', viewport: { width: 390, height: 844 } },
 ]);
+// The search button shows ⌘ K on a Mac and Ctrl K elsewhere, and axe judges the two differently. Light pages run as a
+// Mac and dark ones as Linux, so both are checked whichever computer this runs on.
+const keyboards = { light: 'MacIntel', dark: 'Linux x86_64' };
+const useKeyboard = (target, platform) =>
+  target.addInitScript((p) => Object.defineProperty(Navigator.prototype, 'platform', { get: () => p }), platform);
 const contexts = await Promise.all(
   looks.map(async ({ theme, viewport }) => {
     const ctx = await browser.newContext({ colorScheme: theme, viewport });
     await ctx.addInitScript((t) => localStorage.setItem('starlight-theme', t), theme);
+    await useKeyboard(ctx, keyboards[theme]);
     return ctx;
   }),
 );
@@ -276,8 +282,17 @@ const check = (ok, what) => {
     'playground: ?loader=orbit opens it with that loader',
   );
   // The search button shows its shortcut on wide screens, so its name has to include it (WCAG 2.5.3).
-  const searchName = await page.locator('button[data-open-modal]').getAttribute('aria-label');
-  check(/^Search \S+ K$/.test(searchName ?? ''), `docs (desktop): the search button's name matches what it shows (${searchName})`);
+  for (const [platform, name] of [
+    [keyboards.light, 'Search ⌘ K'],
+    [keyboards.dark, 'Search Ctrl K'],
+  ]) {
+    const docs = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await useKeyboard(docs, platform);
+    await docs.goto(`${base}/guides/loaders/`, { waitUntil: 'load' });
+    const named = await docs.getByRole('button', { name, exact: true }).count();
+    check(named === 1, `docs (desktop): the search button's name matches what it shows (${name})`);
+    await docs.close();
+  }
   // On a docs page, with the sidebar, the paused notice must be on top and clickable.
   await page.evaluate(() => sessionStorage.setItem('pleasanthint-site-paused', '1'));
   await page.goto(`${base}/guides/ai-states/`, { waitUntil: 'load' });

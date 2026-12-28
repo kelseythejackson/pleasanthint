@@ -29,13 +29,15 @@ import Default from '@astrojs/starlight/components/ThemeSelect.astro';
 
 <script>
   // The search button's name has to match what it shows (WCAG 2.5.3). On wide screens that's "Search" and its shortcut,
-  // but Starlight names it only "Search". On phones it's an icon, so its name is all a screen reader has.
+  // so its own text names it: Starlight's label says only "Search", and it hides the word from screen readers.
+  // On phones it's an icon, so it needs the label.
   const wide = matchMedia('(min-width: 50rem)');
   const nameSearch = () => {
     for (const b of document.querySelectorAll('button[data-open-modal]')) {
-      const word = b.querySelector('span')?.textContent ?? 'Search';
-      const keys = [...b.querySelectorAll('kbd kbd')].map((k) => k.textContent);
-      b.setAttribute('aria-label', wide.matches ? [word, ...keys].join(' ') : word);
+      const word = b.querySelector('span');
+      word?.removeAttribute('aria-hidden');
+      if (wide.matches && word) b.removeAttribute('aria-label');
+      else b.setAttribute('aria-label', word?.textContent ?? 'Search');
     }
   };
   nameSearch();
