@@ -1,6 +1,6 @@
 {
   "name": "pleasanthint",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Loading states for AI chat and agents: thinking, searching, writing, done and error. Accessible, with calm reduced-motion versions. React, Vue and a web component.",
   "type": "module",
   "main": "./dist/pleasanthint.cjs",
