@@ -1,0 +1,112 @@
+/* The landing page's colors and type: see DESIGN.md. Every scene is drawn at two thirds of its final size. */
+:root {
+  color-scheme: light;
+  --ink: #3f5a4c; --tint: #b7cbbb; --live: #47687f; --pale: #e2eaf0; --paper: #fbf8f3; --text: #2f2b26; --gray: #5f584f;
+  --dots: radial-gradient(circle, #d3c8b6 1px, #0000 1.3px) 1px 1px / 16px 16px #f1ebe0;
+  --display: "National Park", "Trebuchet MS", sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+#stage { position: relative; width: 800px; height: 420px; overflow: hidden; background: var(--dots); color: var(--text); }
+#stage > * { position: absolute; }
+#stage > svg { inset: 0; width: 100%; height: 100%; }
+h1, h2, b { font-family: var(--display); font-weight: 800; color: var(--ink); }
+.mark { font: 800 24px/30px var(--display); color: var(--ink); }
+pleasant-hint { flex: none; color: var(--live); }
+.screen { border: 2.2px solid var(--ink); background: var(--pale); overflow: hidden; }
+.ring {
+  display: block; flex: none; width: 70px; height: 70px; border: 9px solid var(--gray); border-right-color: #0000;
+  border-radius: 50%; animation: turn 1s linear infinite;
+}
+/* Held still in the image. */
+.half .ring { animation: none; transform: rotate(-30deg); }
+@keyframes turn { to { transform: rotate(1turn); } }
+
+/* ---------- Images, 1200 × 630 ---------- */
+.headline h1 { left: 0; right: 0; top: 24px; font-size: 49px; line-height: 54px; text-align: center; }
+.headline .screen { left: 210px; top: 300px; width: 380px; height: 200px; padding: 10px 18px; border-radius: 26px; display: flex; align-items: flex-start; gap: 14px; }
+.headline .screen b { font-size: 46px; line-height: 100px; white-space: nowrap; }
+.headline .mark { left: 24px; bottom: 20px; font-size: 20px; }
+
+.versus h1 { left: 40px; top: 30px; font-size: 48px; line-height: 52px; }
+.versus .mark { right: 40px; top: 34px; }
+.half { top: 166px; bottom: 0; padding: 22px 0 0 40px; border-top: 2.2px solid var(--ink); }
+.half h2 { font-size: 22px; line-height: 28px; }
+.half div { display: flex; align-items: center; gap: 20px; height: 186px; }
+.half b { font-size: 46px; line-height: 50px; }
+.half.spinner { left: 0; width: 330px; background: var(--paper); }
+.half.spinner b { font-size: 34px; color: var(--gray); }
+.half.hint { left: 330px; padding-left: 34px; right: 0; border-left: 2.2px solid var(--ink); background: var(--pale); }
+
+#stage.loaders { background: var(--ink); }
+.loaders h1, .loaders .mark, .loaders figcaption { color: var(--paper); }
+.loaders h1 { left: 40px; top: 30px; font-size: 48px; line-height: 52px; }
+.loaders .mark { right: 40px; top: 34px; }
+.loaders .wall { left: 28px; right: 28px; top: 162px; bottom: 20px; grid-template: 1fr 1fr / repeat(6, 1fr); }
+.loaders pleasant-hint { color: var(--tint); }
+.wall { display: grid; place-items: center; }
+figure { display: grid; justify-items: center; }
+figure span { display: block; }
+figcaption { font: 600 19px/24px var(--display); color: var(--ink); }
+
+.code .screen { left: 80px; top: 176px; width: 640px; height: 112px; padding: 0 22px; border-radius: 26px; display: flex; align-items: center; gap: 16px; }
+.code code { font: 600 25px/32px var(--mono); color: var(--ink); white-space: nowrap; }
+.code h1 { left: 0; right: 0; top: 334px; font-size: 42px; line-height: 50px; text-align: center; }
+
+/* ---------- GIFs ---------- */
+#stage.answer { height: 450px; }
+.question { padding: 8px 15px; border-radius: 15px; background: var(--paper); font: 430 19px/1.4 var(--body); }
+.now { display: flex; align-items: center; }
+.labels, .codes { position: relative; white-space: nowrap; }
+.labels b, .codes code { position: absolute; left: 0; top: 0; }
+.answer .words { left: 44px; top: 118px; }
+.answer h1 { font-size: 50px; line-height: 54px; }
+.answer .codes { height: 32px; margin-top: 20px; }
+.answer .codes code { font: 600 23px/32px var(--mono); color: var(--live); }
+.answer .mark { left: 44px; bottom: 28px; font-size: 20px; }
+.answer .screen { left: 364px; width: 376px; border-radius: 22px; }
+.answer .question { position: absolute; top: 14px; right: 14px; }
+.answer .now { position: absolute; top: 66px; left: 16px; gap: 14px; }
+.answer .labels { height: 50px; }
+.answer .labels b { font-size: 42px; line-height: 50px; }
+.answer .reply { position: absolute; top: 146px; left: 20px; width: 336px; font: 430 20px/1.45 var(--body); }
+
+/* 9:16. Instagram covers the top 180px and the bottom 260px with its own buttons and words, so everything stays between. */
+#stage.reel { width: 720px; height: 1280px; }
+.reel .words { left: 0; right: 0; top: 190px; text-align: center; }
+.reel h1 { font-size: 72px; line-height: 76px; }
+.reel .codes { height: 44px; margin-top: 20px; }
+.reel .codes code { right: 0; font: 600 33px/44px var(--mono); color: var(--live); }
+.reel .screen { left: 88px; width: 544px; border-radius: 26px; }
+.reel .question { position: absolute; top: 20px; right: 20px; padding: 10px 20px; font-size: 27px; }
+.reel .now { position: absolute; top: 90px; left: 22px; gap: 20px; }
+.reel .labels { height: 76px; }
+.reel .labels b { font-size: 66px; line-height: 76px; }
+.reel .reply { position: absolute; top: 218px; left: 30px; width: 490px; font: 430 28px/1.45 var(--body); }
+.reel .mark { left: 0; right: 0; top: 968px; font-size: 32px; line-height: 40px; text-align: center; }
+
+#stage.comparison, #stage.wall { width: 720px; height: 720px; }
+.comparison section { left: 0; right: 0; height: 312px; }
+.comparison .spinner { top: 0; background: var(--paper); }
+.comparison .hint { top: 312px; border-block: 2.2px solid var(--ink); background: var(--pale); }
+.comparison section > * { position: absolute; }
+.comparison h2 { left: 36px; top: 30px; font-size: 26px; line-height: 34px; }
+.comparison .question { right: 36px; top: 26px; font-size: 20px; }
+.comparison .spinner .question { background: #f1ebe0; }
+.comparison .now { left: 36px; top: 88px; gap: 18px; height: 92px; }
+.comparison .ring-box { display: grid; place-items: center; width: 92px; }
+.comparison .ring { width: 62px; height: 62px; border-width: 8px; }
+.comparison .labels { height: 64px; }
+.comparison .labels b { font-size: 54px; line-height: 64px; }
+.comparison .spinner b { color: var(--gray); }
+.comparison .reply { left: 40px; top: 202px; width: 600px; font: 430 27px/1.45 var(--body); }
+.comparison .spinner .reply { top: 104px; } /* the spinner goes at the first word, and the answer takes its place */
+.comparison .clock { left: 36px; right: 36px; bottom: 0; height: 96px; display: flex; align-items: center; gap: 18px; font: 600 20px/28px var(--display); color: var(--ink); }
+.comparison .clock div { flex: 1; height: 9px; background: var(--paper); }
+.comparison .clock i { display: block; height: 100%; background: var(--ink); transform-origin: left; }
+.comparison time { width: 62px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.wall .screen { left: 60px; top: 184px; width: 600px; height: 410px; padding: 10px 14px 12px; border-radius: 26px; }
+#stage .screen.wall { display: grid; grid-template: repeat(3, 1fr) / repeat(4, 1fr); }
+.wall h1 { left: 0; right: 0; bottom: 30px; font-size: 38px; line-height: 46px; text-align: center; }

@@ -94,13 +94,13 @@ It writes `demo/dribbble/pleasanthint-specs.png`. The words, sizes and colors ar
 
 ## Social image
 
-The picture shown when a link to the site is shared (`og:image`). 1200 × 630.
+The earlier share picture, kept for posts. The site now uses `og-headline.png` from `demo/social`. 1200 × 630.
 
 ```sh
 CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node demo/dribbble/cover.mjs og
 ```
 
-It writes `site/public/og.png`. The words are in `og.html`. If the picture changes, update its description in `site/src/data/social.mjs`.
+It writes `demo/dribbble/pleasanthint-og.png`. The words are in `og.html`.
 
 ## State map
 
