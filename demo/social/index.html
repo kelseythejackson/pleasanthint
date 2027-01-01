@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: social mockups</title>
+<!-- One scene at a time, chosen with ?scene=. make.mjs saves them all. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./social.css">
+</head>
+<body>
+<template id="headline">
+  <h1>Loading animations that<br>show what your AI is doing</h1>
+  <svg aria-hidden="true"></svg>
+  <div class="screen"><pleasant-hint state="searching" size="100" time="11.6" decorative></pleasant-hint><b>Searching</b></div>
+  <p class="mark">PleasantHint</p>
+</template>
+
+<template id="versus">
+  <h1>People can see what<br>they’re waiting for</h1>
+  <p class="mark">PleasantHint</p>
+  <div class="half spinner"><h2>With a spinner</h2><div><i class="ring"></i><b>Loading…</b></div></div>
+  <div class="half hint"><h2>With PleasantHint</h2><div><pleasant-hint state="searching" size="136" time="11.6" decorative></pleasant-hint><b>Searching</b></div></div>
+</template>
+
+<template id="loaders">
+  <h1>Twelve loaders for<br>AI chat and agents</h1>
+  <p class="mark">PleasantHint</p>
+  <div class="wall"></div>
+</template>
+
+<template id="code">
+  <svg aria-hidden="true"></svg>
+  <div class="screen"><pleasant-hint state="writing" size="76" time="0.35" decorative></pleasant-hint><code>&lt;PleasantHint state="writing" /&gt;</code></div>
+  <h1>One prop changes the animation</h1>
+</template>
+
+<template id="answer">
+  <div class="words"><h1>Show what<br>your AI<br>is doing</h1><p class="codes"></p></div>
+  <p class="mark">PleasantHint</p>
+  <svg aria-hidden="true"></svg>
+  <div class="screen">
+    <p class="question">Find a quiet café near the station</p>
+    <div class="now"><pleasant-hint state="thinking" size="72" decorative></pleasant-hint><span class="labels"></span></div>
+    <p class="reply"></p>
+  </div>
+</template>
+
+<template id="reel">
+  <div class="words"><h1>Show what your<br>AI is doing</h1><p class="codes"></p></div>
+  <svg aria-hidden="true"></svg>
+  <div class="screen">
+    <p class="question">Find a quiet café near the station</p>
+    <div class="now"><pleasant-hint state="thinking" size="116" decorative></pleasant-hint><span class="labels"></span></div>
+    <p class="reply"></p>
+  </div>
+  <p class="mark">PleasantHint</p>
+</template>
+
+<template id="comparison">
+  <section class="spinner">
+    <h2>With a spinner</h2><p class="question">Find a quiet café near the station</p>
+    <div class="now"><span class="ring-box"><i class="ring"></i></span><span class="labels"><b>Loading…</b></span></div><p class="reply"></p>
+  </section>
+  <section class="hint">
+    <h2>With PleasantHint</h2><p class="question">Find a quiet café near the station</p>
+    <div class="now"><pleasant-hint state="thinking" size="92" decorative></pleasant-hint><span class="labels"></span></div><p class="reply"></p>
+  </section>
+  <div class="clock"><span>Same answer, same 10 seconds</span><div><i></i></div><time></time></div>
+</template>
+
+<template id="wall">
+  <svg aria-hidden="true"></svg>
+  <div class="screen wall"></div>
+  <h1>PleasantHint’s twelve loaders</h1>
+</template>
+
+<div id="stage"></div>
+<script type="module" src="./social.ts"></script>
+</body>
+</html>

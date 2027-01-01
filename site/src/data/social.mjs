@@ -1,3 +1,3 @@
-// What the social image shows (public/og.png, made by demo/dribbble/cover.mjs), for the landing page and the docs.
+// What the social image shows (public/og.png, made by demo/social/make.mjs), for the landing page and the docs.
 export const socialImageAlt =
-  'The PleasantHint robot looks toward its name. Its screen shows four loaders: thinking, searching, writing and done.';
+  'PleasantHint: loading animations that show what your AI is doing. Below the words, a robot looks up. Its screen shows a loader and the word “Searching”.';

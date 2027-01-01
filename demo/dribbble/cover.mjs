@@ -2,7 +2,7 @@
 //   node demo/dribbble/cover.mjs          → demo/dribbble/pleasanthint-cover.png
 //   node demo/dribbble/cover.mjs states   → demo/dribbble/pleasanthint-states.png
 //   node demo/dribbble/cover.mjs specs    → demo/dribbble/pleasanthint-specs.png
-//   node demo/dribbble/cover.mjs og       → site/public/og.png
+//   node demo/dribbble/cover.mjs og       → demo/dribbble/pleasanthint-og.png
 // Needs Chrome (set CHROME_PATH, or install Playwright's Chromium).
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,7 @@ const STILLS = ['cover', 'states', 'specs', 'og'];
 const name = process.argv[2] ?? 'cover';
 if (!STILLS.includes(name)) throw new Error(`There's no "${name}" still. Choose one of: ${STILLS.join(', ')}.`);
 const social = name === 'og';
-const out = social ? join(here, '../../site/public/og.png') : join(here, `pleasanthint-${name}.png`);
+const out = join(here, `pleasanthint-${name}.png`);
 const size = social ? { viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 } : { viewport: { width: 1600, height: 1200 }, deviceScaleFactor: 2 };
 
 const server = await createServer({ root: here, configFile: join(here, 'vite.config.ts'), logLevel: 'error', server: { port: 5183 } });
