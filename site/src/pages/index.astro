@@ -5,15 +5,17 @@
 import { allLoaders } from 'pleasanthint';
 import pkg from '../../../package.json';
 import sizes from '../data/sizes.json';
-import bigShoulders from '../fonts/big-shoulders-latin-wght-normal.woff2?url';
-import atkinson from '../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import nationalPark from '../fonts/national-park-latin-wght-normal.woff2?url';
+import literata from '../fonts/literata-latin-wght-normal.woff2?url';
 import '../styles/fonts.css';
 import '../styles/landing.css';
 import { body, glass, panel, still, voice } from '../landing/parts.ts';
 import { samples } from '../landing/samples.ts';
+import { socialImageAlt } from '../data/social.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = new URL(`${base}/`, Astro.site).href;
+const image = new URL('og.png', url).href;
 const repo = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
 const title = 'PleasantHint: calm, accessible loaders for AI interfaces';
 const description =
@@ -56,8 +58,8 @@ const chosen = 'orbit';
     <link rel="canonical" href={url} />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
-    <link rel="preload" href={bigShoulders} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={atkinson} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nationalPark} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={literata} as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
@@ -65,7 +67,11 @@ const chosen = 'orbit';
     <meta property="og:site_name" content="PleasantHint" />
     <meta property="og:title" content="PleasantHint: loaders that show what your AI is doing" />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -78,37 +84,34 @@ const chosen = 'orbit';
         <button type="button" data-pause-all><span data-pause-text>Pause motion</span></button>
       </nav>
     </header>
-    <div class="rule" aria-hidden="true"></div>
 
     <main id="main" tabindex="-1">
       <section class="hero">
-        <h1>Loading animations that<br /> show what your AI is doing</h1>
-        <div class="spread">
-          <div class="intro">
-            <p class="lead">PleasantHint is a free, open-source library for chat and agent apps. Tell it whether the AI is thinking, searching or writing, and the animation changes to match.</p>
-            <div class="actions">
-              <a class="btn" href={`${base}/start/quick-start/`}>Read the quick start</a>
-              <span class="command"><code id="install">npm install pleasanthint</code><button type="button" data-copy="#install" aria-label="Copy the install command">Copy</button></span>
-            </div>
+        <h1>Loading animations that<br /> show what your&nbsp;AI is doing</h1>
+        <div class="intro">
+          <p class="lead">PleasantHint is a free, open-source library for chat and agent apps. Tell it whether the AI is thinking, searching or writing, and the animation changes to match.</p>
+          <div class="actions">
+            <a class="btn" href={`${base}/start/quick-start/`}>Read the quick start</a>
+            <span class="command"><code id="install">npm install pleasanthint</code><button type="button" data-copy="#install" aria-label="Copy the install command">Copy</button></span>
           </div>
-          <div class="figure robot" id="robot">
-            <svg aria-hidden="true"></svg>
-            <div class="demo" id="demo">
-              <div class="chat" id="chat" role="group" aria-label="Example chat">
-                <p class="question">Find a quiet café near the station</p>
-                <div class="now"><pleasant-hint id="cue" state="thinking" size="60" decorative></pleasant-hint><b id="says">Thinking</b></div>
-                <p class="answer" id="answer"></p>
-                <button type="button" class="again" id="again" hidden>Try again</button>
-              </div>
-              <div class="controls" id="controls">
-                <p id="ask">What is the AI doing?</p>
-                <code id="state-code">state="thinking"</code>
-                <button type="button" id="play" hidden>Play it through</button>
-                <div class="keys" id="states" role="radiogroup" aria-labelledby="ask">
-                  {states.map(({ state, name }, i) => (
-                    <button type="button" role="radio" aria-checked={String(i === 0)} tabindex={i === 0 ? 0 : -1} data-state={state}>{name}</button>
-                  ))}
-                </div>
+        </div>
+        <div class="robot" id="robot">
+          <svg aria-hidden="true"></svg>
+          <div class="demo" id="demo">
+            <div class="chat" id="chat" role="group" aria-label="Example chat">
+              <p class="question">Find a quiet café near the station</p>
+              <div class="now"><pleasant-hint id="cue" state="thinking" size="60" decorative></pleasant-hint><b id="says">Thinking</b></div>
+              <p class="answer" id="answer"></p>
+              <button type="button" class="again" id="again" hidden>Try again</button>
+            </div>
+            <div class="controls" id="controls">
+              <p id="ask">What is the AI doing?</p>
+              <code id="state-code">state="thinking"</code>
+              <button type="button" id="play" hidden>Play it through</button>
+              <div class="keys" id="states" role="radiogroup" aria-labelledby="ask">
+                {states.map(({ state, name }, i) => (
+                  <button type="button" role="radio" aria-checked={String(i === 0)} tabindex={i === 0 ? 0 : -1} data-state={state}>{name}</button>
+                ))}
               </div>
             </div>
           </div>

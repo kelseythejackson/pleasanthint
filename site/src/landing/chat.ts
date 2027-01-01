@@ -51,8 +51,6 @@ function draw(): void {
     right: demo.offsetLeft + demo.offsetWidth,
     top,
     bottom: top + box.height,
-    chatBottom: top + chat.getBoundingClientRect().height,
-    height: figure.clientHeight,
     big: big(),
   });
 }

@@ -46,12 +46,12 @@
 :root[data-theme="light"] {
   --line: 1.5px solid var(--ink);
   --dots: radial-gradient(circle, var(--dot) 1px, #0000 1.3px) 0 0 / 14px 14px var(--figure);
-  --display: "Big Shoulders", "Arial Narrow", sans-serif;
-  --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
-  --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
-  /* Big Shoulders comes in two weights (800 names a part of the page, 600 is a control or a label) and, below the headings, two sizes. */
-  --label: 1.25rem;
-  --label-large: 1.55rem;
+  --display: "National Park", "Trebuchet MS", sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "Spline Sans Mono", ui-monospace, monospace;
+  /* National Park comes in two weights (800 names a part of the page, 600 is a control or a label) and, below the headings, two sizes. */
+  --label: 1rem;
+  --label-large: 1.3rem;
 
   /* The same colors and fonts under Starlight's names. */
   --sl-font: var(--body);
@@ -87,9 +87,9 @@
   --sl-content-width: 49rem;
   --sl-menu-button-size: 2.75rem;
   --sl-text-body: 1.125rem;
-  --sl-text-h1: clamp(3.25rem, 6vw, 5.5rem);
-  --sl-text-h2: 2.75rem;
-  --sl-text-h3: 1.85rem;
+  --sl-text-h1: clamp(2.15rem, 3.96vw, 3.63rem);
+  --sl-text-h2: 2rem;
+  --sl-text-h3: 1.45rem;
   --sl-text-h4: var(--label-large);
   --sl-line-height: 1.6;
   --sl-line-height-headings: 0.95;
@@ -98,8 +98,8 @@
   :root,
   :root[data-theme="light"] {
     --sl-nav-height: 4.25rem;
-    --sl-text-h1: 3.4rem;
-    --sl-text-h2: 2.4rem;
+    --sl-text-h1: 2.25rem;
+    --sl-text-h2: 1.75rem;
   }
 }
 
@@ -110,6 +110,10 @@ pleasant-hint {
 body {
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
+}
+/* Literata is light on paper, so it's a little heavier there. Light words on dark already look heavier. */
+:root[data-theme="light"] body {
+  font-weight: 430;
 }
 html {
   caret-color: var(--ink);
@@ -280,11 +284,11 @@ site-search button[data-close-modal] {
   padding: 1.6rem 1rem 1.6rem var(--sl-nav-pad-x);
 }
 nav.sidebar .top-level > li + li {
-  margin-top: 1.1rem;
+  margin-top: 1.4rem;
 }
 nav.sidebar summary {
   margin-inline-start: 0;
-  padding: 0.2rem 0;
+  padding: 0.2rem 0 0.35rem;
 }
 nav.sidebar .group-label .large {
   color: var(--ink);
@@ -303,7 +307,7 @@ nav.sidebar a {
   padding: 0.36rem 0.55rem;
   border-radius: 0;
   color: var(--text);
-  font: 600 var(--label) / 1.15 var(--display);
+  font: 600 var(--label) / 1.25 var(--display);
 }
 nav.sidebar a:hover {
   background: var(--pale);
@@ -336,7 +340,7 @@ nav.sidebar a[aria-current="page"]:hover {
 starlight-toc a {
   padding-block: 0.36rem;
   color: var(--text);
-  font: 600 var(--label) / 1.15 var(--display);
+  font: 600 var(--label) / 1.25 var(--display);
 }
 starlight-toc a:hover,
 starlight-toc a[aria-current="true"] {
@@ -376,7 +380,7 @@ h1#_top {
   color: var(--ink);
   font-family: var(--display);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 1.02;
   text-wrap: balance;
 }
 .sl-markdown-content {
@@ -386,7 +390,7 @@ h1#_top {
   color: var(--ink);
   font-family: var(--display);
   font-weight: 800;
-  line-height: 0.98;
+  line-height: 1.07;
   text-wrap: balance;
 }
 .sl-markdown-content h2 {
@@ -426,8 +430,11 @@ h1#_top {
   padding: 0.1em 0.35em;
   background: var(--pale);
   color: var(--ink);
+  font-size: 0.88em;
+  font-weight: 500;
+}
+.sl-markdown-content :is(td, th) code:not(pre code) {
   font-size: 0.9em;
-  font-weight: 600;
 }
 /* On wide screens a name such as --pleasanthint-done stays on one line. On phones, and in table cells, a long one has to wrap. */
 @media (min-width: 50rem) {
@@ -460,15 +467,15 @@ h1#_top {
   border-top: var(--line);
 }
 .sl-steps > li::before {
-  inset-block-start: -0.3rem;
+  inset-block-start: 0; /* stands on the same line as its sentence */
   background: none;
   box-shadow: none;
   color: var(--ink);
-  font: 800 2.75rem / 1 var(--display);
+  font: 800 2rem / 1 var(--display);
   text-align: left;
 }
 .sl-steps > li + li::before {
-  inset-block-start: 1.3rem;
+  inset-block-start: 1.6rem;
 }
 .sl-steps > li::after {
   display: none;

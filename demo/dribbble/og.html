@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: social image</title>
+<!-- The picture shown when a link to the site is shared. 1200 × 630, saved by cover.mjs. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<style>
+  /* The landing page's colors and type: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --ink: #3f5a4c; --tint: #b7cbbb; --live: #47687f; --pale: #e2eaf0; --paper: #fbf8f3; --text: #2f2b26;
+    --display: "National Park", "Trebuchet MS", sans-serif;
+    --body: "Literata", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f1ebe0; }
+  #stage {
+    position: relative; width: 1200px; height: 630px; overflow: hidden; color: var(--text);
+    background: radial-gradient(circle, #d3c8b6 1.5px, #0000 2px) 1px 1px / 24px 24px #f1ebe0;
+  }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #words { position: absolute; left: 64px; top: 0; width: 590px; height: 630px; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font: 800 92px/96px var(--display); color: var(--ink); white-space: nowrap; }
+  p { margin-top: 20px; font: 430 38px/52px var(--body); }
+  /* og.ts draws the robot around these measurements. */
+  #screen {
+    position: absolute; left: 726px; top: 195px; width: 384px; height: 333px; padding: 12px 24px;
+    border: 3.3px solid var(--ink); border-radius: 39px; background: var(--pale); color: var(--live);
+    display: grid; grid-template: 1fr 1fr / 1fr 1fr; place-items: center;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg viewBox="0 0 800 420" aria-hidden="true"></svg>
+  <div id="words">
+    <h1>PleasantHint</h1>
+    <p>Show what the AI is working on, not just that it’s busy.</p>
+  </div>
+  <!-- Each loader is held at the moment it reads best. -->
+  <div id="screen">
+    <pleasant-hint state="thinking" size="138" time="0.2" decorative></pleasant-hint>
+    <pleasant-hint state="searching" size="164" time="11.6" decorative></pleasant-hint>
+    <pleasant-hint state="writing" size="144" time="0.35" decorative></pleasant-hint>
+    <pleasant-hint state="done" size="138" time="2" decorative></pleasant-hint>
+  </div>
+</div>
+<script type="module" src="./og.ts"></script>
+</body>
+</html>

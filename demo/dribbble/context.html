@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: Dribbble in context</title>
+<!-- The loaders in a chat, an agent's task and a voice reply. 800 × 600, recorded at 2× by record.mjs. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<style>
+  /* The landing page's colors and type: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --ink: #3f5a4c; --tint: #b7cbbb; --live: #47687f; --pale: #e2eaf0; --paper: #fbf8f3; --text: #2f2b26; --gray: #5f584f;
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+    --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f1ebe0; }
+  #stage {
+    position: relative; width: 800px; height: 600px; overflow: hidden; color: var(--text); font: 400 25px/34px var(--body);
+    background: radial-gradient(circle, #d3c8b6 1px, #0000 1.3px) 1px 1px / 16px 16px #f1ebe0;
+  }
+  #stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  pleasant-hint { display: block; color: var(--live); }
+  /* context.ts draws the robot around these measurements. */
+  #screen {
+    position: absolute; left: 120px; top: 169px; width: 560px; height: 305px; overflow: hidden;
+    border: 2.2px solid var(--ink); border-radius: 26px; background: var(--pale);
+  }
+  .panel { position: absolute; inset: 0; }
+
+  .question { position: absolute; top: 18px; right: 20px; padding: 8px 18px; border-radius: 16px; background: var(--paper); }
+  .status { position: absolute; top: 82px; left: 24px; display: flex; align-items: center; gap: 12px; height: 44px; font-weight: 600; color: var(--ink); }
+  .status span { width: 44px; height: 44px; }
+  .answer { position: absolute; top: 134px; left: 26px; width: 500px; }
+  .field { position: absolute; left: 20px; right: 20px; bottom: 18px; height: 50px; padding: 7px 18px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--paper); color: var(--gray); }
+
+  .task { position: absolute; top: 16px; left: 26px; font: 800 38px/44px var(--display); color: var(--ink); }
+  ol { position: absolute; top: 68px; left: 26px; right: 26px; list-style: none; }
+  li { display: flex; align-items: center; gap: 16px; height: 56px; border-top: 1.5px solid #bccad3; }
+  li span { position: relative; width: 44px; height: 44px; }
+  li span::before { content: ""; position: absolute; inset: 15px; border: 2px solid var(--gray); border-radius: 50%; opacity: var(--waiting, 1); }
+
+  .voice { position: absolute; top: 14px; left: 199px; width: 160px; height: 160px; }
+  .doing { position: absolute; top: 176px; left: 0; right: 0; height: 56px; text-align: center; font: 800 50px/56px var(--display); color: var(--ink); }
+  .said { position: absolute; top: 242px; left: 0; right: 0; height: 34px; text-align: center; font-size: 27px; }
+  .doing b, .said b { position: absolute; inset: 0; font-weight: inherit; }
+
+  #foot { position: absolute; inset: 506px 0 0; border-top: 2.2px solid var(--ink); background: var(--paper); display: flex; justify-content: center; align-items: center; gap: 12px; }
+  #foot b { position: relative; width: 150px; height: 56px; border: 1.5px solid var(--ink); text-align: center; font: 800 36px/52px var(--display); color: var(--ink); }
+  #foot i { position: absolute; inset: 0; background: var(--ink); color: #fff; font-style: normal; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg aria-hidden="true"></svg>
+  <div id="screen">
+    <div class="panel" id="chat">
+      <p class="question">Plan my weekend in Porto</p>
+      <div class="status"><span></span><p></p></div>
+      <p class="answer"></p>
+      <p class="field">Reply…</p>
+    </div>
+    <div class="panel" id="agent">
+      <p class="task">Fix the failing test</p>
+      <ol>
+        <li><span></span>Read the error log</li>
+        <li><span></span>Search the code</li>
+        <li><span></span>Edit the date check</li>
+        <li><span></span>Run the tests</li>
+      </ol>
+    </div>
+    <div class="panel" id="voice">
+      <span class="voice"></span>
+      <p class="doing"><b>Listening</b><b>Speaking</b></p>
+      <p class="said"><b>“Do I need a coat today?”</b><b>“Yes, it rains after four.”</b></p>
+    </div>
+  </div>
+  <div id="foot"><b>Chat<i>Chat</i></b><b>Agent<i>Agent</i></b><b>Voice<i>Voice</i></b></div>
+</div>
+<script type="module" src="./context.ts"></script>
+</body>
+</html>

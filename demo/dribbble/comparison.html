@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: Dribbble comparison</title>
+<!-- A spinner beside PleasantHint, through the same 10-second answer. 800 × 600, recorded at 2× by record.mjs. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<style>
+  /* The landing page's colors and type: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --ink: #3f5a4c; --tint: #b7cbbb; --live: #47687f; --pale: #e2eaf0; --paper: #fbf8f3; --text: #2f2b26; --gray: #5f584f;
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+    --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f1ebe0; }
+  #stage {
+    position: relative; width: 800px; height: 600px; overflow: hidden; color: var(--text);
+    background: radial-gradient(circle, #d3c8b6 1px, #0000 1.3px) 1px 1px / 16px 16px #f1ebe0;
+  }
+  #stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* comparison.ts draws both frames around these measurements. */
+  .chat {
+    position: absolute; top: 152px; width: 320px; height: 312px; overflow: hidden;
+    border: 2.2px solid var(--ink); border-radius: 26px; background: var(--pale);
+  }
+  #spinner { left: 32px; }
+  #hint { left: 423px; }
+  .question {
+    position: absolute; top: 16px; right: 16px; width: 212px; padding: 9px 16px; border-radius: 16px;
+    background: var(--paper); font: 400 23px/1.3 var(--body);
+  }
+  .now { position: absolute; top: 108px; left: 16px; display: flex; align-items: center; gap: 14px; height: 80px; }
+  .words { position: relative; font: 800 50px/60px var(--display); color: var(--ink); white-space: nowrap; height: 60px; }
+  .words b { position: absolute; left: 0; font-weight: 800; }
+  #spinner .words { color: var(--gray); }
+  pleasant-hint { color: var(--live); }
+  .ring { display: grid; place-items: center; width: 76px; height: 76px; }
+  .ring i {
+    width: 52px; height: 52px; border: 7px solid var(--gray); border-right-color: #0000; border-radius: 50%;
+    animation: turn 1s linear infinite;
+  }
+  @keyframes turn { to { transform: rotate(1turn); } }
+  .answer { position: absolute; top: 200px; left: 20px; width: 282px; font: 400 22px/1.4 var(--body); text-wrap: balance; }
+  #spinner .answer { top: 112px; }
+
+  #foot {
+    position: absolute; inset: 496px 0 0; border-top: 2.2px solid var(--ink); background: var(--paper);
+    color: var(--ink);
+  }
+  h2 { position: absolute; top: 10px; font: 800 38px/44px var(--display); }
+  h2:nth-of-type(1) { left: 32px; }
+  h2:nth-of-type(2) { left: 423px; }
+  #clock { position: absolute; left: 32px; right: 57px; top: 60px; display: flex; align-items: center; gap: 18px; font: 400 20px/28px var(--body); }
+  #clock div { flex: 1; height: 8px; background: var(--pale); }
+  #clock i { display: block; height: 100%; background: var(--ink); transform-origin: left; }
+  time { width: 58px; text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg aria-hidden="true"></svg>
+  <div class="chat" id="spinner">
+    <p class="question">Find a quiet café near the station</p>
+    <div class="now"><span class="ring"><i></i></span><span class="words">Loading…</span></div>
+    <p class="answer"></p>
+  </div>
+  <div class="chat" id="hint">
+    <p class="question">Find a quiet café near the station</p>
+    <div class="now"><pleasant-hint state="thinking" size="76" decorative></pleasant-hint><span class="words"></span></div>
+    <p class="answer"></p>
+  </div>
+  <div id="foot">
+    <h2>With a spinner</h2>
+    <h2>With PleasantHint</h2>
+    <div id="clock"><span>Same answer, same 10 seconds</span><div><i></i></div><time></time></div>
+  </div>
+</div>
+<script type="module" src="./comparison.ts"></script>
+</body>
+</html>

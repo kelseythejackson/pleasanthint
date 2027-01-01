@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: Dribbble state map</title>
+<!-- The five states, each held by the robot. 1600 × 1200, saved at 2× by cover.mjs. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<style>
+  /* The landing page's colors and type: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --ink: #3f5a4c; --tint: #b7cbbb; --live: #47687f; --pale: #e2eaf0; --paper: #fbf8f3; --text: #2f2b26;
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+    --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f1ebe0; }
+  #stage {
+    position: relative; width: 1600px; height: 1200px; overflow: hidden; color: var(--text);
+    background: radial-gradient(circle, #d3c8b6 2px, #0000 2.6px) 2px 2px / 32px 32px #f1ebe0;
+  }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Two shelves. states.ts stands the robots on them. */
+  .shelf {
+    position: absolute; left: 0; right: 0; height: 144px; padding: 8px 0 0;
+    border-top: 4.4px solid var(--ink); background: var(--paper);
+    display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
+  }
+  .shelf:nth-of-type(1) { top: 456px; border-bottom: 4.4px solid var(--ink); }
+  .shelf:nth-of-type(2) { top: 1056px; }
+  h2 { font: 800 68px/70px var(--display); color: var(--ink); }
+  .shelf p { margin-top: 8px; font: 400 32px/40px var(--body); }
+  code { font: 600 37px/70px var(--mono); color: var(--ink); }
+  h1 { position: absolute; left: 0; width: 533px; top: 104px; text-align: center; font: 800 180px/156px var(--display); color: var(--ink); }
+  pleasant-hint { position: absolute; color: var(--live); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg viewBox="0 0 800 600" aria-hidden="true"></svg>
+  <h1>Five<br>states</h1>
+  <div class="shelf">
+    <div><code>state="thinking"</code><p>One attribute sets them all</p></div>
+    <div><h2>Thinking</h2><p>Working on an answer</p></div>
+    <div><h2>Searching</h2><p>Using a tool or a source</p></div>
+  </div>
+  <div class="shelf">
+    <div><h2>Writing</h2><p>The first words arrived</p></div>
+    <div><h2>Done</h2><p>The answer is ready</p></div>
+    <div><h2>Error</h2><p>Something went wrong</p></div>
+  </div>
+</div>
+<script type="module" src="./states.ts"></script>
+</body>
+</html>

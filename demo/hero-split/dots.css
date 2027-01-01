@@ -1,0 +1,90 @@
+/* The third mockup, after the Figma version: the robot without its box, on dotted paper that fills the hero from edge to edge.
+   Loaded after the site's landing.css, without hero.css. */
+main > .hero {
+  padding-top: clamp(24px, 2.5 * var(--u), 36px);
+  padding-bottom: clamp(44px, 4.4 * var(--u), 64px);
+  background: var(--dots);
+}
+.hero .command {
+  background: var(--paper);
+}
+.hero .robot {
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+.hero .robot svg {
+  overflow: visible;
+}
+
+@media (min-width: 901px) {
+  .hero .spread {
+    align-items: start;
+    margin-top: 56px;
+  }
+  /* As tall as the robot with its longest answer, so nothing moves while it plays. */
+  .hero .robot {
+    height: 500px;
+  }
+  /* The robot's body is 20px wider than the chat on each side. Its right edge meets the page margin. */
+  .hero .demo {
+    right: 21px;
+    bottom: 27px;
+    left: auto;
+    width: min(100% - 42px, 520px);
+  }
+}
+/* Side by side: the headline, words and buttons are one block on the left, and the robot is centered on it. Its figure
+   is as tall as the robot at rest; a longer answer makes it grow up to 72px higher, so its buttons never move. */
+@media (min-width: 1101px) {
+  main > .hero {
+    display: grid;
+    grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 3.4 * var(--u), 54px);
+    padding-top: calc(4.6 * var(--u));
+    padding-bottom: 37px;
+  }
+  .hero .spread {
+    display: contents;
+  }
+  .hero .intro {
+    grid-area: 2 / 1;
+    margin-top: 22px;
+  }
+  .hero .robot {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    height: 413px;
+  }
+}
+/* Too narrow for the question, the state and "Play it through" on one line. */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  main > .hero {
+    padding-top: 76px; /* room for the robot to grow */
+  }
+  .hero .controls {
+    grid-template-columns: 1fr auto;
+  }
+  .hero .controls p {
+    grid-column: 1 / -1;
+  }
+  .hero .robot {
+    height: 449px;
+  }
+}
+/* One column: the robot stands in the middle. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero .demo {
+    right: calc(50% - 260px);
+  }
+}
+@media (max-width: 900px) {
+  .hero .robot {
+    height: calc(140px + var(--room, 449px));
+  }
+  .hero .demo {
+    right: max(15px, 50% - 260px);
+    bottom: 21px;
+    left: max(15px, 50% - 260px);
+  }
+}

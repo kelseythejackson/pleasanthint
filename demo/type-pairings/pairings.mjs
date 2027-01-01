@@ -1,0 +1,8 @@
+// The pairing the site uses, and the four it was chosen over. Their sizes are in pairings.css, under the same ids.
+export const pairings = [
+  { id: 'now', name: 'Trail sign', fonts: 'National Park, Literata, Spline Sans Mono', idea: 'The one the site uses. National Park copies the letters routed into US park signs, and a book serif carries the sentences.', gives: 'This is the site as it is, with nothing added.' },
+  { id: 'label', name: 'Packing label', fonts: 'Sofia Sans Extra Condensed, Sofia Sans, Sometype Mono', idea: 'The closest to the site\'s earlier type, Big Shoulders. Tall and narrow, but rounder and less industrial, and the sentences are the same design at normal width.', gives: 'The most industrial of the four.' },
+  { id: 'panel', name: 'Control panel', fonts: 'Archivo Expanded, Archivo, Martian Mono', idea: 'Wide and low, like the lettering on a radio or a switchboard. Sentences use the same design at normal width.', gives: 'The calmest and most square. Headings take the most room, so they are the smallest.' },
+  { id: 'handbook', name: 'Workshop handbook', fonts: 'Rokkitt, Cabin, Courier Prime', idea: 'A 1930s repair handbook. Slab headings, a humanist sans for sentences, and a typewriter for anything you type.', gives: 'The most printed, and the most old-fashioned. Courier Prime looks light in long code.' },
+  { id: 'marker', name: 'Engineer’s notebook', fonts: 'Recursive Casual, Recursive, Recursive Mono', idea: 'One typeface at three settings: brush-like for names, plain for sentences, fixed-width for code. It was drawn for code.', gives: 'The most developer-minded. The brushed letters are informal at heading size.' },
+];

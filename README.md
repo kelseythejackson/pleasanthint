@@ -6,10 +6,7 @@ Calm, accessible loaders for AI interfaces. Tell PleasantHint what the AI is doi
 
 **[Read the docs →](https://kelseythejackson.github.io/pleasanthint/)** · [Try the playground](https://kelseythejackson.github.io/pleasanthint/guides/loaders/#playground)
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kelseythejackson/pleasanthint/main/.github/readme-comparison-light.gif">
-  <img src="https://raw.githubusercontent.com/kelseythejackson/pleasanthint/main/.github/readme-comparison.gif" width="960" alt="A generic spinner and PleasantHint answer the same question in 10 seconds. The spinner gives no sign of progress; PleasantHint shows thinking, then searching, then writing, then a check mark.">
-</picture>
+<img src="https://raw.githubusercontent.com/kelseythejackson/pleasanthint/main/.github/readme-hero.gif" width="800" alt="A robot with a chat on its screen that asks for a quiet café near the station. PleasantHint shows thinking, then searching, then writing as the answer appears, then a check mark.">
 
 Formerly `mulling`, and `thinking-loaders` before that. Upgrading? See [MIGRATING.md](MIGRATING.md).
 

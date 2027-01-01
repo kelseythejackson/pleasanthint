@@ -1,0 +1,87 @@
+/* Mockup: the words on the left, the robot on the right. Loaded after the site's landing.css.
+   Below 1200px there isn't room for both, so the page keeps its current stacked layout. */
+@media (min-width: 1200px) {
+  main > .hero {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1.28fr) minmax(0, 1fr);
+    gap: 0 clamp(36px, 4.6 * var(--u), 66px);
+    /* Centers the figure between the 78px header and the bottom of the window, up to a 960px tall window. */
+    --tall: 580px;
+    padding-block: max(36px, (min(100svh, 960px) - 78px - var(--tall)) / 2);
+  }
+  .hero h1 {
+    font-size: calc(3.65 * var(--u));
+    line-height: 1.12;
+    white-space: nowrap;
+  }
+  .hero .spread {
+    display: contents;
+  }
+  .hero .intro {
+    grid-area: 2 / 1;
+    margin-top: 22px;
+  }
+  .hero .lead {
+    max-width: 23.5em;
+  }
+  .hero .actions {
+    gap: 22px;
+    margin-top: 34px;
+  }
+  .hero .robot {
+    grid-area: 1 / 2 / 3;
+    height: var(--tall);
+  }
+  .hero .demo {
+    bottom: 46px;
+    left: 8%;
+    width: 84%;
+  }
+  /* As on phones: the question has its own line, so "Play it through" fits beside the state. */
+  .hero .controls {
+    grid-template-columns: 1fr auto;
+  }
+  .hero .controls p {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Narrower, the state buttons take two rows, so the robot needs more height. */
+@media (min-width: 1200px) and (max-width: 1279px) {
+  main > .hero {
+    --tall: 650px;
+  }
+}
+
+/* The install command: plain text and a copy icon, without a box. */
+.hero .command {
+  align-items: center;
+  overflow: visible;
+  border: 0;
+}
+.hero .command code {
+  padding: 0 8px 0 0;
+}
+.hero .command button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hero .command button:focus-visible {
+  outline-offset: 0;
+}
+.hero .command button:not([data-said]) {
+  font-size: 0;
+}
+.hero .command button:not([data-said])::before {
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  content: "";
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='2' width='13' height='13' rx='2.5'/%3E%3Cpath d='M6 9H4.5A1.5 1.5 0 0 0 3 10.500V19.500A1.500 1.500 0 0 0 4.500 21H13.500A1.500 1.500 0 0 0 15 19.500V18' fill='none' stroke='%23000' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}

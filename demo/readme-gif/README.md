@@ -1,5 +1,7 @@
 # README comparison GIF
 
+The README now opens with `.github/readme-hero.gif` (see `demo/dribbble`). Keep these two GIFs: the READMEs of versions already on npm link to them.
+
 A generic spinner next to PleasantHint, through the same 10-second answer. It loops every 12.5 seconds: 10 seconds of answer, then a pause on the finished one.
 
 ## Record it
