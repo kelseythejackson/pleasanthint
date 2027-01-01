@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: Dribbble reduced motion</title>
+<!-- The same four loaders with full and reduced motion. 800 × 600, recorded at 2× by record.mjs. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<style>
+  /* The landing page's colors and type: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --ink: #3f5a4c; --tint: #b7cbbb; --live: #47687f; --pale: #e2eaf0; --paper: #fbf8f3; --text: #2f2b26;
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+    --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f1ebe0; }
+  #stage {
+    position: relative; width: 800px; height: 600px; overflow: hidden; color: var(--text);
+    background: radial-gradient(circle, #d3c8b6 1px, #0000 1.3px) 1px 1px / 16px 16px #f1ebe0;
+  }
+  #stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* calm.ts draws the robot around these measurements. */
+  #screen {
+    position: absolute; left: 120px; top: 163px; width: 560px; height: 299px; overflow: hidden;
+    border: 2.2px solid var(--ink); border-radius: 26px; background: var(--pale);
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .half { display: grid; grid-template: 1fr 1fr / 1fr 1fr; place-items: center; padding: 10px 14px; }
+  .half + .half { border-left: 2.2px solid var(--ink); }
+  .half span { display: block; width: 112px; height: 112px; color: var(--live); }
+
+  #foot { position: absolute; inset: 494px 0 0; border-top: 2.2px solid var(--ink); background: var(--paper); }
+  #foot div { position: absolute; top: 10px; width: 290px; text-align: center; }
+  #foot div:nth-child(1) { left: 115px; }
+  #foot div:nth-child(2) { left: 395px; }
+  h2 { font: 800 40px/46px var(--display); color: var(--ink); }
+  p { margin-top: 3px; font: 400 21px/28px var(--body); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg aria-hidden="true"></svg>
+  <div id="screen"><div class="half"></div><div class="half"></div></div>
+  <div id="foot">
+    <div><h2>Full motion</h2><p>Moves and changes shape</p></div>
+    <div><h2>Reduced motion</h2><p>Holds still, fades gently</p></div>
+  </div>
+</div>
+<script type="module" src="./calm.ts"></script>
+</body>
+</html>

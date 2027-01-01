@@ -7,6 +7,7 @@ import { defineConfig } from 'astro/config';
 import starlightTypeDoc, { typeDocSidebarGroup } from 'starlight-typedoc';
 import { codeThemes } from './src/code-themes.mjs';
 import { sidebarGroups } from './src/data/nav.mjs';
+import { socialImageAlt } from './src/data/social.mjs';
 
 const lib = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 // The repository and published site come from package.json, so a fork only changes them there
@@ -14,11 +15,13 @@ const lib = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const repo = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
 const home = new URL(pkg.homepage);
+// GitHub Pages serves a project site from /<repo>/; set SITE_BASE='/' for a custom domain.
+const site = process.env.SITE_URL ?? home.origin;
+const base = process.env.SITE_BASE ?? home.pathname.replace(/\/$/, '');
 
 export default defineConfig({
-  // GitHub Pages serves a project site from /<repo>/; set SITE_BASE='/' for a custom domain.
-  site: process.env.SITE_URL ?? home.origin,
-  base: process.env.SITE_BASE ?? home.pathname.replace(/\/$/, ''),
+  site,
+  base,
   integrations: [
     starlight({
       title: 'PleasantHint',
@@ -29,6 +32,11 @@ export default defineConfig({
       editLink: { baseUrl: `${repo}/edit/main/site/` },
       customCss: ['./src/styles/fonts.css', './src/styles/theme.css'],
       head: [
+        // The picture shown when a docs page is shared. The landing page adds its own.
+        { tag: 'meta', attrs: { property: 'og:image', content: new URL(`${base.replace(/\/$/, '')}/og.png`, site).href } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: socialImageAlt } },
         {
           // Runs before Starlight's theme script. Where storage is blocked (sandboxed frames, strict privacy
           // settings, some in-app browsers) even reading `localStorage` throws, which stopped the light/dark
@@ -47,7 +55,7 @@ export default defineConfig({
           codeBackground: 'var(--pale)',
           codeForeground: 'var(--text)',
           codeFontFamily: 'var(--mono)',
-          codeFontSize: '1rem',
+          codeFontSize: '0.92rem',
           codeLineHeight: '1.5',
           codePaddingInline: '1.25rem',
           codePaddingBlock: '1.05rem',

@@ -1,0 +1,92 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/index.html"],
+        "createdAt": "2026-12-28T22:34:12.153Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/cover.html"],
+        "createdAt": "2026-12-28T22:36:29.090Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/wall.html"],
+        "createdAt": "2026-12-28T22:39:31.203Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/comparison.html"],
+        "createdAt": "2026-12-28T22:42:51.113Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/states.html"],
+        "createdAt": "2026-12-28T22:45:16.196Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/context.html"],
+        "createdAt": "2026-12-28T22:48:22.504Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": ["demo/dribbble/context.html"],
+        "createdAt": "2026-12-28T22:48:38.435Z",
+        "reason": "Claude decided: false positive on the #foot buttons; the flagged child is the selected-state fill, and the words are centered in a fixed 150x56 box"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/theming.html"],
+        "createdAt": "2026-12-28T22:53:45.077Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/calm.html"],
+        "createdAt": "2026-12-28T23:00:13.746Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/specs.html"],
+        "createdAt": "2026-12-28T23:02:08.071Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": ["demo/dribbble/specs.html"],
+        "createdAt": "2026-12-28T23:02:08.087Z",
+        "reason": "Claude decided: false positive; the flagged borders are row rules and swatch frames, and the text is centered in fixed-height rows or inset 12-18px in its swatch"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["demo/dribbble/og.html"],
+        "createdAt": "2026-12-28T23:49:10.296Z",
+        "reason": "Claude decided: #f1ebe0 is the manual-figure token in DESIGN.md, already used by site/src/styles/landing.css"
+      }
+    ]
+  }
+}

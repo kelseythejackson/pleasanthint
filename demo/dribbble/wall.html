@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: Dribbble loader wall</title>
+<!-- All twelve loaders on the robot's screen. 800 × 600, recorded at 2× by record.mjs. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<style>
+  /* The landing page's colors and type: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --ink: #3f5a4c; --tint: #b7cbbb; --live: #47687f; --pale: #e2eaf0; --paper: #fbf8f3; --text: #2f2b26;
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f1ebe0; }
+  #stage {
+    position: relative; width: 800px; height: 600px; overflow: hidden; color: var(--ink);
+    background: radial-gradient(circle, #d3c8b6 1px, #0000 1.3px) 1px 1px / 16px 16px #f1ebe0;
+  }
+  #stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* wall.ts draws the robot around these measurements. */
+  #wall {
+    position: absolute; left: 114px; top: 168px; width: 572px; height: 392px; padding: 8px 12px 10px;
+    border: 2.2px solid var(--ink); border-radius: 26px; background: var(--pale);
+    display: grid; grid-template: repeat(3, 1fr) / repeat(4, 1fr); place-items: center;
+  }
+  figure { display: grid; justify-items: center; }
+  figure span { display: block; width: 86px; height: 86px; color: var(--live); }
+  figcaption { margin-top: -5px; font: 600 29px/33px var(--display); }
+</style>
+</head>
+<body>
+<div id="stage"><svg aria-hidden="true"></svg><div id="wall"></div></div>
+<script type="module" src="./wall.ts"></script>
+</body>
+</html>

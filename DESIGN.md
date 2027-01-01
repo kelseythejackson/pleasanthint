@@ -27,42 +27,42 @@ colors:
   night-dot: "#3d3831"
 typography:
   landing-display:
-    fontFamily: "\"Big Shoulders\", \"Arial Narrow\", sans-serif"
-    fontSize: "min(8vw, 115px, 15svh)"
+    fontFamily: "\"National Park\", \"Trebuchet MS\", sans-serif"
+    fontSize: "min(5vw, 72px, 9.4svh)"
     fontWeight: 800
-    lineHeight: 0.9
+    lineHeight: 1.02
   landing-body:
-    fontFamily: "\"Atkinson Hyperlegible Next\", system-ui, sans-serif"
-    fontSize: "19px"
-    fontWeight: 400
+    fontFamily: "\"Literata\", Georgia, serif"
+    fontSize: "18px"
+    fontWeight: 430
     lineHeight: 1.6
   landing-code:
-    fontFamily: "\"Atkinson Hyperlegible Mono\", ui-monospace, monospace"
-    fontSize: "18px"
+    fontFamily: "\"Spline Sans Mono\", ui-monospace, monospace"
+    fontSize: "16.5px"
     fontWeight: 600
   headline:
-    fontFamily: "\"Big Shoulders\", \"Arial Narrow\", sans-serif"
-    fontSize: "clamp(3.25rem, 6vw, 5.5rem)"
+    fontFamily: "\"National Park\", \"Trebuchet MS\", sans-serif"
+    fontSize: "clamp(2.15rem, 3.96vw, 3.63rem)"
     fontWeight: 800
-    lineHeight: 0.9
+    lineHeight: 1.02
   title:
-    fontFamily: "\"Big Shoulders\", \"Arial Narrow\", sans-serif"
-    fontSize: "2.75rem"
+    fontFamily: "\"National Park\", \"Trebuchet MS\", sans-serif"
+    fontSize: "2rem"
     fontWeight: 800
-    lineHeight: 0.98
+    lineHeight: 1.07
   label:
-    fontFamily: "\"Big Shoulders\", \"Arial Narrow\", sans-serif"
-    fontSize: "1.25rem"
+    fontFamily: "\"National Park\", \"Trebuchet MS\", sans-serif"
+    fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.1
   body:
-    fontFamily: "\"Atkinson Hyperlegible Next\", system-ui, sans-serif"
+    fontFamily: "\"Literata\", Georgia, serif"
     fontSize: "1.125rem"
-    fontWeight: 400
+    fontWeight: 430
     lineHeight: 1.6
   code:
-    fontFamily: "\"Atkinson Hyperlegible Mono\", ui-monospace, monospace"
-    fontSize: "1rem"
+    fontFamily: "\"Spline Sans Mono\", ui-monospace, monospace"
+    fontSize: "0.92rem"
     fontWeight: 500
     lineHeight: 1.5
 rounded:
@@ -116,7 +116,7 @@ components:
 
 **Creative North Star: "The Manual"**
 
-The site is a technical manual printed in soft green ink on warm paper: bold condensed headings, plain ruled tables, line drawings, and a robot that holds up the live figures. Headings, outlines, links and chosen controls are all the same muted green. Loaders and the screens they play on are soft blue, so what stands out is what's live.
+The site is a technical manual printed in soft green ink on warm paper: bold, round-ended headings, plain ruled tables, line drawings, and a robot that holds up the live figures. Headings, outlines, links and chosen controls are all the same muted green. Loaders and the screens they play on are soft blue, so what stands out is what's live.
 
 There are two parts, and they share colors, type and drawings:
 
@@ -126,7 +126,7 @@ There are two parts, and they share colors, type and drawings:
 **Key Characteristics:**
 - Three soft colors with one job each: green for names and controls, blue for what's live, warm neutrals for the paper and the words.
 - Square corners and 1.5px ink outlines. Only the robot, its screen and what's on that screen are rounded.
-- Big Shoulders for headings, controls and labels; Atkinson Hyperlegible Next for sentences; Atkinson Hyperlegible Mono for code.
+- National Park for headings, controls and labels; Literata for sentences; Spline Sans Mono for code.
 - Flat. No shadows and no gradients, apart from the dots of the figure paper.
 - Every color pairing has a measured contrast ratio, recorded in `theme.css`.
 - Motion answers the reader or shows a loader working, and stops under reduced motion.
@@ -149,7 +149,7 @@ Each of the three colors has one job, so you can tell what something is by its c
 - **Live** (`--live`): every loader, and the done and error marks. 4.8:1 on pale in light, 6.9:1 in dark.
 - **Pale** (`--pale`): blue panels: code, notes, demo screens, the robot's face, and what's under the pointer.
 - **Paper** (`--paper`): the page, and the robot's body.
-- **Figure** (`--figure`): the dotted paper behind the robot, a shade deeper than the page so the robot stands out. The landing page writes this color and Dot straight into `--dots`.
+- **Figure** (`--figure`): the dotted paper behind the robot, a shade deeper than the page so the robot stands out. It fills the landing page's whole first section, and the figures further down and in the docs. The landing page writes this color and Dot straight into `--dots`.
 - **Text** (`--text`) and **Gray** (`--gray`): sentences, and quieter ones such as captions, help and code comments.
 - **Rule** (`--rule`): thin lines between table rows. Decoration only.
 - **Dot** (`--dot`): the dots of the figure paper.
@@ -167,27 +167,29 @@ Each of the three colors has one job, so you can tell what something is by its c
 
 ## Typography
 
-The site should feel **built, plain and easy to follow**, like a good manual. Each font is there for one of those, and has one job:
+The site should feel **built, friendly and easy to follow**, like a good trail sign and the guidebook that goes with it. Each font has one job:
 
 | Font | Job | Why this one |
 | --- | --- | --- |
-| Big Shoulders | Names and controls: headings, menus, buttons, labels | The anchor. Tall, narrow and heavy, like lettering on machinery. It's the only expressive voice for words. |
-| Atkinson Hyperlegible Next | Sentences | The Braille Institute made it for readers with low vision, which is the care this library asks of its users. Plain shapes leave the personality to the headings. |
-| Atkinson Hyperlegible Mono | Code, and anything you'd type or paste | The same family, so code sits quietly inside a sentence. I, l and 1 are easy to tell apart, and so are O and 0. |
+| National Park | Names and controls: headings, menus, buttons, labels | The anchor. It copies the letters routed into US park signs, so its strokes are even and round-ended, like the robot. It's the only expressive voice for words. |
+| Literata | Sentences | A book serif made for reading on screens. It's calm beside the signs, and easy to stay with on a long page. |
+| Spline Sans Mono | Code, and anything you'd type or paste | Its plain, open shapes suit National Park, and its lowercase is close to Literata's in height, so code sits quietly inside a sentence. I, l and 1 are easy to tell apart, and so are O and 0. |
 
-**What contrasts:** width (condensed against normal), weight (800 against 400) and character (expressive against plain). **What they share:** both are sans-serifs with sturdy, even strokes, so labels and sentences read as one voice.
+**What contrasts:** classification (sans-serif against serif), weight (800 against 430) and character (sign lettering against book text). **What they share:** lowercase letters of nearly the same height, and sturdy strokes, so labels and sentences sit together easily.
 
-All three are self-hosted, Latin only, under the SIL Open Font License (`fonts.css`). No letter-spacing anywhere.
+All three are self-hosted, Latin only, under the SIL Open Font License (`fonts.css`). Literata is the version drawn for 18px text, so don't use it for headings. No letter-spacing anywhere.
 
-- **Page title:** Big Shoulders 800, 5.5rem on wide screens and 3.4rem on phones.
-- **Section headings:** 800 at 2.75rem (h2) and 1.85rem (h3).
-- **Labels:** two sizes. `--label` is 1.25rem, for controls and menus. `--label-large` is 1.55rem, for the names of groups. The landing page is larger: 22px and 26px, or 20px and 24px on phones. Its lowercase is tall but narrow, so it needs to be larger than a normal label.
-- **Sentences:** Atkinson Hyperlegible Next at 1.125rem, line height 1.6, stopping at 38rem, about 75 characters. Captions and help are 1rem, and no sentence is smaller.
-- **Code:** Atkinson Hyperlegible Mono at 1rem. Names and keywords are bold, comments are gray, and everything else is ink or text (`code-themes.mjs`).
+- **Page title:** National Park 800, up to 3.63rem on wide screens and 2.25rem on phones. The landing page's is up to 72px, and 32px to 48px at 900px and below.
+- **Section headings:** 800 at 2rem (h2) and 1.45rem (h3). On the landing page, h2 is 30px to 45px and h3 is 28px. The page title is always larger than an h2.
+- **Labels:** two sizes. `--label` is 1rem, for controls and menus. `--label-large` is 1.3rem, for the names of groups. On the landing page they are 17px and 20px.
+- **Sentences:** Literata at 1.125rem, line height 1.6, stopping at 38rem, about 70 characters. Captions and help are 1rem, and no sentence is smaller.
+- **Sentence weight:** 430 on light paper, where Literata looks thin, and 400 in the dark theme, where light words already look heavier.
+- **Code:** Spline Sans Mono at 0.92rem in blocks. Names and keywords are bold, comments are gray, and everything else is ink or text (`code-themes.mjs`). Inside a sentence it's 0.88em at 500, because its pale panel already marks it.
+- **Baselines:** a label, or a step's number, stands on the same line as the words beside it.
 
-**The Two Weights Rule.** Big Shoulders is 800 when it names a part of the page or marks where you are, and 600 when it's a control or a label. Nothing in between.
+**The Two Weights Rule.** National Park is 800 when it names a part of the page or marks where you are, and 600 when it's a control or a label. Nothing in between.
 
-**The Typed Text Rule.** Anything a reader would type or paste is in the mono, never Big Shoulders, where I, l and 1 are nearly the same shape.
+**The Typed Text Rule.** Anything a reader would type or paste is in the mono, never National Park or Literata, so it's clear what to copy.
 
 **The Sentence Case Rule.** Headings and labels are sentence case, never all caps, as VOICE.md requires.
 
@@ -195,7 +197,7 @@ All three are self-hosted, Latin only, under the SIL Open Font License (`fonts.c
 
 The docs use Starlight's three columns: the contents, the page at 49rem, and "On this page". Space separates them, not lines. Code, demos and tables use the full column; sentences stop earlier. The whole layout, header included, stops at 1440px and centers, like the landing page.
 
-The landing page scales with the window and stops at 1440px. Section headings sit at the left with one or two sentences at the right, in one column at 900px and below.
+The landing page scales with the window and stops at 1440px. Its first section is dotted paper across the full width of the window: the headline, words and buttons share one left edge, and the robot stands at the right, centered on them, with its right edge on the page margin. At 1100px and below the robot moves under the words. Other section headings sit at the left with one or two sentences at the right, in one column at 900px and below.
 
 Docs breakpoints are 30rem (480px, phones) and 50rem (800px, wide layout). The playground's controls move under the loader when its screen is narrower than 40rem. Long code lines wrap instead of being cut off.
 
@@ -214,7 +216,7 @@ Selects are outlined, 44px tall, with the site's own arrow. Sliders and checkbox
 A pale blue panel with no outline, green ink for the code, and an outlined copy button in its corner. A file name sits on its own pale tab.
 
 ### Notes
-An outlined pale panel with a Big Shoulders title and no icon. Notes, tips and warnings look the same; the title says which it is.
+An outlined pale panel with a National Park title and no icon. Notes, tips and warnings look the same; the title says which it is.
 
 ### Tables and steps
 Ruled in ink at the head and foot, with thin rules between rows. Numbered steps have large ink numbers with an ink rule between steps, like the landing page's three.
@@ -227,15 +229,16 @@ Ruled in ink at the head and foot, with thin rules between rows. Numbered steps 
 - **Phone menu:** "Pause motion", the theme menu and GitHub come first, above the docs links, so the way to stop the page's motion is never below twenty links.
 
 ### The robot in the docs
-`Held.astro` wraps each live demo in dotted figure paper, with the robot looking over the top of the screen and holding its sides. On phones there's no room for the hands. Its eyes follow the demo's loader: up to think, across to search, down to write, smiling when done, flat after an error. They glide between looks (0.34s), and the lids close first when they become a smile or a flat line (0.46s).
+`Held.astro` wraps each live demo in dotted figure paper, with the robot looking out over the top of the screen. Its eyes follow the demo's loader: up to think, across to search, down to write, smiling when done, flat after an error. They glide between looks (0.34s), and the lids close first when they become a smile or a flat line (0.46s).
 
 Use it only for a live demo that goes through the states. Small samples, such as one loader or a row of them, go in a pale or outlined box.
 
 ### Landing page: the robot
-The first figure is an example chat on the robot's screen. The robot stands behind the screen, looks over the top and holds the frame with both hands; its fingers rest on the frame and never touch the chat or its buttons. Its eyes work as they do in the docs.
+The first section has an example chat on the robot's screen. The robot stands straight on the dotted paper, with no box around it. The screen is the robot's body: it looks out over the top, and has no arms or hands. Its eyes work as they do in the docs.
 
 - The chat plays one answer by itself. Choosing a state stops that, and "Play it through" starts it again.
-- The screen is only as tall as the chat. It opens over 0.5s when a line is added, and the robot rises with it. On phones the figure keeps room for the tallest chat, so the page below never moves.
+- The screen is only as tall as the chat. It opens over 0.5s when a line is added, and the robot rises with it. It grows upward into empty paper, up to 72px beside the words, so its buttons and the page below never move. On phones the space above it is measured from the tallest chat.
+- The install command sits on plain paper, so the dots don't show behind the code.
 - The loader is `decorative` until someone uses the chat, so the page says nothing on load.
 
 ### Landing page: the opened screen

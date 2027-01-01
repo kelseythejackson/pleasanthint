@@ -14,6 +14,18 @@
       "port": 4321
     },
     {
+      "name": "type-pairings",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["demo/type-pairings/server.mjs"],
+      "port": 4330
+    },
+    {
+      "name": "hero-split",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["demo/hero-split/server.mjs"],
+      "port": 4332
+    },
+    {
       "name": "fixture",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["vite", "-c", "vite.fixture.config.ts"],

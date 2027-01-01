@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: Dribbble cover</title>
+<!-- The still cover for the Dribbble shot. 1600 × 1200, saved at 2× by cover.mjs. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<style>
+  /* The landing page's colors and type: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --ink: #3f5a4c; --tint: #b7cbbb; --live: #47687f; --pale: #e2eaf0; --paper: #fbf8f3; --text: #2f2b26;
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f1ebe0; }
+  #stage {
+    position: relative; width: 1600px; height: 1200px; overflow: hidden; color: var(--ink);
+    background: radial-gradient(circle, #d3c8b6 2px, #0000 2.6px) 2px 2px / 32px 32px #f1ebe0;
+    font-family: var(--display); font-weight: 800;
+  }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  pleasant-hint { color: var(--live); }
+  h1, p { font-weight: 800; white-space: nowrap; }
+  #screen {
+    position: absolute; left: 240px; width: 1120px; top: 420px; height: 648px;
+    border: 4.4px solid var(--ink); border-radius: 52px; background: var(--pale);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  h1 { font-size: 222px; line-height: 208px; }
+  p { font-size: 88px; line-height: 104px; }
+  #states { display: grid; grid-template-columns: repeat(4, 244px); place-items: center; height: 210px; margin-top: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg viewBox="0 0 800 600" aria-hidden="true"></svg>
+  <div id="screen">
+    <h1>PleasantHint</h1>
+    <p>Loading states for AI</p>
+    <!-- Each loader is held at the moment it reads best. -->
+    <div id="states">
+      <pleasant-hint state="thinking" size="204" time="0.2" decorative></pleasant-hint>
+      <pleasant-hint state="searching" size="252" time="11.6" decorative></pleasant-hint>
+      <pleasant-hint state="writing" size="212" time="0.35" decorative></pleasant-hint>
+      <pleasant-hint state="done" size="204" time="2" decorative></pleasant-hint>
+    </div>
+  </div>
+</div>
+<script type="module" src="./cover.ts"></script>
+</body>
+</html>

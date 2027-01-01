@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: Dribbble closing still</title>
+<!-- The library's facts, type and colors. 1600 × 1200, saved at 2× by cover.mjs. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<style>
+  /* The landing page's colors and type: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --ink: #3f5a4c; --tint: #b7cbbb; --live: #47687f; --pale: #e2eaf0; --paper: #fbf8f3; --figure: #f1ebe0; --text: #2f2b26;
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+    --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f1ebe0; }
+  #stage {
+    position: relative; width: 1600px; height: 1200px; overflow: hidden; color: var(--text);
+    background: radial-gradient(circle, #d3c8b6 2px, #0000 2.6px) 2px 2px / 32px 32px var(--figure);
+  }
+  #stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* What the robot holds. specs.ts draws it around these measurements. */
+  #facts {
+    position: absolute; left: 124px; top: 252px; width: 600px; height: 480px; padding: 14px 44px;
+    border: 4.4px solid var(--ink); border-radius: 44px; background: var(--pale);
+  }
+  #facts div { display: grid; grid-template-columns: 264px 1fr; align-items: center; height: 111px; }
+  #facts div + div { border-top: 3px solid var(--tint); }
+  #facts dt { font: 800 88px/100px var(--display); color: var(--ink); }
+  #facts dd { font: 400 36px/44px var(--body); }
+
+  /* The type, on a sheet of its own. */
+  #type { position: absolute; left: 836px; top: 64px; width: 700px; height: 668px; padding: 0 44px; border: 4.4px solid var(--ink); background: var(--paper); }
+  #type div { display: flex; flex-direction: column; justify-content: center; height: 196px; }
+  #type div:first-child { height: 267px; }
+  #type div + div { border-top: 3px solid var(--tint); }
+  #type h2 { white-space: nowrap; color: var(--ink); }
+  #type p { font: 400 32px/40px var(--body); }
+  .shoulders { font: 800 118px/146px var(--display); }
+  .next { font: 700 46px/62px var(--body); }
+  .mono { font: 600 36px/56px var(--mono); }
+
+  /* The colors, two for each job. */
+  #colors {
+    position: absolute; inset: 800px 0 0; padding: 40px 64px 0; border-top: 4.4px solid var(--ink); background: var(--paper);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px;
+  }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; border: 4.4px solid var(--ink); }
+  .pair b { position: relative; height: 176px; padding: 0 0 12px 18px; display: flex; align-items: end; font: 600 32px/40px var(--mono); }
+  .pair pleasant-hint { position: absolute; left: 50%; top: 8px; margin-left: -58px; color: var(--live); }
+  #colors h2 { margin-top: 14px; font: 800 60px/66px var(--display); color: var(--ink); }
+  #colors p { font: 400 32px/40px var(--body); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg viewBox="0 0 800 600" aria-hidden="true"></svg>
+  <dl id="facts">
+    <div><dt>12</dt><dd>loaders</dd></div>
+    <div><dt>5</dt><dd>states</dd></div>
+    <div><dt id="size"></dt><dd>compressed</dd></div>
+    <div><dt>0</dt><dd>dependencies</dd></div>
+  </dl>
+  <div id="type">
+    <div><h2 class="shoulders">Big Shoulders</h2><p>Names and controls</p></div>
+    <div><h2 class="next">Atkinson Hyperlegible Next</h2><p>Sentences</p></div>
+    <div><h2 class="mono">Atkinson Hyperlegible Mono</h2><p>Code</p></div>
+  </div>
+  <div id="colors">
+    <section>
+      <div class="pair"><b style="background: var(--ink); color: #fff">#3f5a4c</b><b style="background: var(--tint)">#b7cbbb</b></div>
+      <h2>Green</h2><p>Names and controls</p>
+    </section>
+    <section>
+      <div class="pair"><b style="background: var(--live); color: #fff">#47687f</b><b style="background: var(--pale)"><pleasant-hint type="tide" size="116" time="0.35" decorative></pleasant-hint>#e2eaf0</b></div>
+      <h2>Blue</h2><p>Loaders and their screens</p>
+    </section>
+    <section>
+      <div class="pair"><b style="background: var(--text); color: #fff">#2f2b26</b><b style="background: var(--figure)">#f1ebe0</b></div>
+      <h2>Neutrals</h2><p>Words and paper</p>
+    </section>
+  </div>
+</div>
+<script type="module" src="./specs.ts"></script>
+</body>
+</html>

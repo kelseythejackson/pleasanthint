@@ -1,6 +1,27 @@
-/* The site's three fonts, self-hosted (from Fontsource, SIL Open Font License). Latin only: the site is in English.
-   Big Shoulders sets headings, controls and labels, Atkinson Hyperlegible Next the sentences, and its Mono
-   anything you would type. DESIGN.md says why. */
+/* The site's three fonts, self-hosted (from Google Fonts, SIL Open Font License). Latin only: the site is in English.
+   National Park sets headings, controls and labels, Literata the sentences, and Spline Sans Mono anything you would
+   type. DESIGN.md says why. */
+@font-face {
+  font-family: "National Park";
+  src: url("../fonts/national-park-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-display: swap;
+}
+/* Drawn for 18px text. The version with every size is almost three times as large. */
+@font-face {
+  font-family: "Literata";
+  src: url("../fonts/literata-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("../fonts/spline-sans-mono-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* The site's earlier fonts. Only the pictures and videos in demo/dribbble use them, so no page downloads them. */
 @font-face {
   font-family: "Big Shoulders";
   src: url("../fonts/big-shoulders-latin-wght-normal.woff2") format("woff2-variations");

@@ -1,0 +1,130 @@
+/* Type only: no color, spacing or layout changes, apart from the robot's figure, which fills what the headline leaves.
+   --h1 (the landing page on wide screens), --h1-small (phones and docs), --h2 and --h3 multiply the heading sizes the site had in Big Shoulders, which is far narrower than most of these. */
+html[data-pair]:not([data-pair="now"]) {
+  --h1: 1; --h2: 1; --h3: 1; --h1-small: var(--h1); --lh: 0.95; --strong: 800; --code: 1;
+}
+html:root[data-pair="label"] {
+  --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --body: "Sofia Sans", system-ui, sans-serif;
+  --mono: "Sometype Mono", ui-monospace, monospace;
+  --h1: 1.15; --h1-small: 1.03; --h2: 1; --h3: 1; --lh: 0.88;
+}
+html:root[data-pair="panel"] {
+  --display: "Archivo Expanded", "Arial Black", sans-serif;
+  --body: "Archivo", system-ui, sans-serif;
+  --mono: "Martian Mono", ui-monospace, monospace;
+  --h1: 0.65; --h1-small: 0.53; --h2: 0.56; --h3: 0.66; --lh: 1.04; --code: 0.82;
+}
+html:root[data-pair="handbook"] {
+  --display: "Rokkitt", Rockwell, serif;
+  --body: "Cabin", "Gill Sans", sans-serif;
+  --mono: "Courier Prime", "Courier New", monospace;
+  --h1: 0.86; --h1-small: 0.78; --h2: 0.8; --h3: 0.86; --lh: 0.9;
+}
+html:root[data-pair="marker"] {
+  --display: "Recursive Casual", "Trebuchet MS", sans-serif;
+  --body: "Recursive", system-ui, sans-serif;
+  --mono: "Recursive Mono", ui-monospace, monospace;
+  --h1: 0.75; --h1-small: 0.62; --h2: 0.62; --h3: 0.72; --lh: 1.02; --code: 0.92;
+}
+
+/* ---------- Landing page ---------- */
+html[data-site="landing"][data-pair="label"] { --label: 23px; --label-large: 27px; }
+html[data-site="landing"][data-pair="panel"] { --label: 15px; --label-large: 17.5px; }
+html[data-site="landing"][data-pair="handbook"] { --label: 20px; --label-large: 23px; }
+html[data-site="landing"][data-pair="marker"] { --label: 16px; --label-large: 19px; }
+html[data-site="landing"]:not([data-pair="now"]) {
+  & h1 { --size: min(8 * var(--u) * var(--h1), 15svh * var(--h1)); font-size: var(--size); line-height: var(--lh); }
+  & h2 { font-size: calc(var(--h2) * clamp(52px, 5.6 * var(--u), 92px)); line-height: var(--lh); }
+  & h3 { font-size: calc(var(--h3) * 36px); line-height: 1.1; }
+  & .compare h3 { font-size: var(--label-large); }
+  & .top .brand { font-size: calc(var(--h3) * 30px); }
+  & .now b { font-size: calc(var(--h3) * 36px); }
+  & .robot { height: max(500px, min(100svh, 960px) - 2 * var(--lh) * var(--h1) * min(8 * var(--u), 15svh) - 182px); }
+  & :is(.command code, .code pre, .code code, #state-code) { font-size: calc(var(--code) * 18px); }
+}
+html[data-site="landing"][data-pair="panel"] body { font-size: 18px; }
+html[data-site="landing"][data-pair="marker"] body { font-size: 17.5px; }
+@media (max-width: 900px) {
+  html[data-site="landing"]:not([data-pair="now"]) {
+    & h1 { font-size: calc(13.6 * var(--u) * var(--h1-small)); line-height: calc(var(--lh) + 0.08); }
+    & .now b { font-size: calc(var(--h3) * 28px); }
+    & .robot { height: calc(178px + var(--room, 449px)); }
+    & .command code { font-size: calc(var(--code) * 16px); }
+    & :is(.code pre, .code code, #state-code) { font-size: calc(var(--code) * 14.5px); }
+  }
+}
+@media (max-width: 480px) {
+  html[data-site="landing"][data-pair="marker"] .top { font-size: 14px; & .brand { font-size: 18px; } }
+  html[data-site="landing"][data-pair="panel"] .top { font-size: 12px; & .brand { font-size: 15px; } & nav { gap: 9px; } }
+  html[data-site="landing"][data-pair="handbook"] .top { font-size: 16px; & .brand { font-size: 21px; } }
+}
+@media (max-width: 385px) {
+  html[data-site="landing"]:is([data-pair="label"], [data-pair="handbook"]) { --code: 0.93; }
+  html[data-site="landing"]:not([data-pair="now"]) .command code { font-size: calc(var(--code) * 14px); }
+}
+
+/* ---------- Docs ---------- */
+html:root[data-site="docs"][data-pair="label"] { --label: 1.3rem; --label-large: 1.6rem; }
+html:root[data-site="docs"][data-pair="panel"] { --label: 0.875rem; --label-large: 1.05rem; --sl-text-body: 1.0625rem; }
+html:root[data-site="docs"][data-pair="handbook"] { --label: 1.15rem; --label-large: 1.4rem; }
+html:root[data-site="docs"][data-pair="marker"] { --label: 0.95rem; --label-large: 1.15rem; --sl-text-body: 1.03rem; }
+html:root[data-site="docs"]:not([data-pair="now"]) {
+  --sl-text-h1: calc(var(--h1-small) * clamp(3.25rem, 6vw, 5.5rem));
+  --sl-text-h2: calc(var(--h2) * 2.75rem);
+  --sl-text-h3: calc(var(--h3) * 1.85rem);
+  & h1#_top { line-height: var(--lh); }
+  & .sl-markdown-content :is(h2, h3, h4, h5) { line-height: calc(var(--lh) + 0.05); }
+  & .sl-steps > li::before { font-size: calc(var(--h2) * 2.75rem); }
+  & .expressive-code :is(pre, code) { font-size: calc(var(--code) * 1rem); }
+}
+@media (max-width: 50rem) {
+  html:root[data-site="docs"]:not([data-pair="now"]) {
+    --sl-text-h1: calc(var(--h1-small) * 3.4rem);
+    --sl-text-h2: calc(var(--h2) * 2.4rem);
+  }
+}
+
+/* The 404 page sets its own, larger headline. */
+html[data-site="docs"]:not([data-pair="now"]) .missing h1 { font-size: calc(var(--h1-small) * clamp(3.25rem, 8vw, 7rem)); line-height: var(--lh); }
+
+/* ---------- The switcher ---------- */
+astro-dev-toolbar { display: none; }
+#pair-bar {
+  position: fixed;
+  z-index: 9999;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  gap: 4px 18px;
+  align-items: center;
+  padding: 6px 14px;
+  overflow-x: auto;
+  background: #2f2b26;
+  color: #fff;
+  font: 500 15px / 1.2 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  white-space: nowrap;
+}
+#pair-bar :is(a, button) {
+  min-height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  line-height: 44px;
+  cursor: pointer;
+}
+#pair-bar, #pair-bar div { flex-wrap: wrap; }
+#pair-bar > *, #pair-bar div > * { flex: none; }
+#pair-bar div { display: flex; max-width: 100%; }
+#pair-bar a { text-decoration: underline; text-underline-offset: 4px; }
+#pair-bar :is(a, button):hover { background: #4a443c; }
+#pair-bar [aria-pressed="true"] { background: #fbf8f3 !important; color: #2f2b26; font-weight: 700; }
+#pair-bar :focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+#pair-bar output { margin-left: auto; color: #d3c8b6; }
+html[data-pair-bar] body { padding-bottom: var(--bar, 56px); }
+html[data-pair-bar] .site-paused-notice { bottom: calc(var(--bar, 56px) + 16px); }

@@ -54,7 +54,6 @@ const aerial = (() => {
 })();
 
 const EARS = -H - 24;
-const fingers = (x: number) => range(3, (i) => solid(box(x, -14 + i * 27, 36, 24, 12), 8));
 
 /** The robot and the back of its screen. */
 export const body = [
@@ -74,7 +73,6 @@ export const body = [
   flat(disc(-70, 20, 5), TINT),
   flat(disc(60, -40, 5), TINT),
   flat(box(-16, -58, 44, 30, 4), TINT),
-  move(8, fingers(-W - 28) + fingers(W - 8)),
 ].join('');
 
 const plate = box(-PW, -PH, PW * 2, PH * 2, 38);

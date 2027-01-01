@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleasantHint: Dribbble theming</title>
+<!-- One loader in other colors, sizes and themes. 800 × 600, recorded at 2× by record.mjs. See README.md in this folder. -->
+<link rel="icon" href="data:,">
+<style>
+  /* theming.ts sets the site's colors on #stage, light to dark and back: see DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --brand: #0f6b5c; /* what var(--brand) shows in the color part: an example app's own color */
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+    --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f1ebe0; }
+  #stage {
+    position: relative; width: 800px; height: 600px; overflow: hidden;
+    background: radial-gradient(circle, var(--dot) 1px, #0000 1.3px) 1px 1px / 16px 16px var(--figure);
+  }
+  #stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* theming.ts draws the robot around these measurements. */
+  #screen {
+    position: absolute; left: 120px; top: 169px; width: 560px; height: 305px; overflow: hidden;
+    border: 2.2px solid var(--ink); border-radius: 26px; background: var(--pale);
+  }
+  #loader { position: absolute; left: 0; right: 0; top: 16px; height: 192px; display: grid; place-items: center; color: var(--live); }
+  pleasant-hint { display: block; }
+  #code { position: absolute; left: 0; right: 0; bottom: 28px; height: 46px; text-align: center; font: 600 33px/46px var(--mono); color: var(--ink); }
+
+  #foot { position: absolute; inset: 506px 0 0; border-top: 2.2px solid var(--ink); background: var(--paper); display: flex; justify-content: center; align-items: center; gap: 12px; }
+  #foot b { position: relative; width: 150px; height: 56px; border: 1.5px solid var(--ink); text-align: center; font: 800 36px/52px var(--display); color: var(--ink); }
+  #foot i { position: absolute; inset: 0; background: var(--ink); color: var(--on-ink); font-style: normal; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg aria-hidden="true"></svg>
+  <div id="screen">
+    <div id="loader"><pleasant-hint type="tide" decorative></pleasant-hint></div>
+    <p id="code"></p>
+  </div>
+  <div id="foot"><b>Color<i>Color</i></b><b>Size<i>Size</i></b><b>Theme<i>Theme</i></b></div>
+</div>
+<script type="module" src="./theming.ts"></script>
+</body>
+</html>
