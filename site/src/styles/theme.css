@@ -24,6 +24,9 @@
   --rule: #4b453d;
   --dot: #3d3831;
   --on-ink: #1f1c19;
+  /* The robot's eyes stay light with dark pupils. Swapped like ink and paper, they'd look like a negative. */
+  --eye: var(--text);
+  --pupil: var(--paper);
   /* In the ink color: an image can't use currentColor. */
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 8l7 8 7-8' fill='none' stroke='%23c3d6c8' stroke-width='3'/%3E%3C/svg%3E");
 }
@@ -39,6 +42,8 @@
   --rule: #d2c8b9;
   --dot: #d3c8b6;
   --on-ink: #fff;
+  --eye: var(--paper);
+  --pupil: var(--ink);
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 8l7 8 7-8' fill='none' stroke='%233f5a4c' stroke-width='3'/%3E%3C/svg%3E");
 }
 
