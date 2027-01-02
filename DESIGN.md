@@ -233,13 +233,15 @@ Ruled in ink at the head and foot, with thin rules between rows. Numbered steps 
 ### The robot in the docs
 `Held.astro` wraps each live demo in dotted figure paper, with the robot looking out over the top of the screen. Its eyes follow the demo's loader: up to think, across to search, down to write, smiling when done, flat after an error. They glide between looks (0.34s), and the lids close first when they become a smile or a flat line (0.46s).
 
+At night they stay light with dark pupils (`--eye`, `--pupil`). Swapped like the other colors, they look like a negative.
+
 Use it only for a live demo that goes through the states. Small samples, such as one loader or a row of them, go in a pale or outlined box.
 
 ### Landing page: the header
 The name, the links, "Pause motion" and the theme menu: Dark, Light or Auto, with a sun or moon showing which is on. At 900px and below the menu is only its icon, with the same choices. It saves the choice under the docs' name for it (`starlight-theme`), so the theme never changes between the two.
 
 ### Landing page: the robot
-The first section has an example chat on the robot's screen. The robot stands straight on the dotted paper, with no box around it. The screen is the robot's body: it looks out over the top, and has no arms or hands. Its eyes work as they do in the docs. At night they stay light with dark pupils (`--eye`, `--pupil`): swapped like the other colors, they look like a negative.
+The first section has an example chat on the robot's screen. The robot stands straight on the dotted paper, with no box around it. The screen is the robot's body: it looks out over the top, and has no arms or hands. Its eyes work as they do in the docs.
 
 - The chat plays one answer by itself. Choosing a state stops that, and "Play it through" starts it again.
 - The screen is only as tall as the chat. It opens over 0.5s when a line is added, and the robot rises with it. It grows upward into empty paper, up to 72px beside the words, so its buttons and the page below never move. On phones the space above it is measured from the tallest chat.
