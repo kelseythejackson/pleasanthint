@@ -5,6 +5,7 @@ import { radioGroup } from '../scripts/radio.ts';
 import { $ } from './dom.ts';
 import './chat.ts';
 import './opened.ts';
+import './theme.ts';
 
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   b.addEventListener('click', () => copyText(b, $(b.dataset.copy ?? '').textContent?.trim() ?? ''));
