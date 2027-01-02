@@ -1,7 +1,7 @@
 // The robot's eyes, shared by both figures. They glide from one state's look to the next: the pupils slide, and the lids
 // close before the eyes become a smile (done) or a flat line (error).
 import { calm, paused, type State } from './dom.ts';
-import { INK, PAPER } from './ink.ts';
+import { EYE, PUPIL } from './ink.ts';
 
 interface Pose {
   /** Where the pupils sit, as a share of the eye's radius. */
@@ -93,8 +93,8 @@ export function drawEyes({ x: px, y: py, open, smile, tilt }: Pose, cx: number, 
       const x = cx + side * gap;
       let out = '';
       if (open > 0.02) {
-        out += `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(r)}" ry="${n(r * open)}" fill="${PAPER}"/>`;
-        out += `<ellipse cx="${n(x + px * r)}" cy="${n(y + py * r * open)}" rx="${n(r * 0.52)}" ry="${n(r * 0.52 * open)}" fill="${INK}"/>`;
+        out += `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(r)}" ry="${n(r * open)}" fill="${EYE}"/>`;
+        out += `<ellipse cx="${n(x + px * r)}" cy="${n(y + py * r * open)}" rx="${n(r * 0.52)}" ry="${n(r * 0.52 * open)}" fill="${PUPIL}"/>`;
       }
       // The lids meet in a line that thickens as they close.
       const shut = 1 - open / 0.4;

@@ -55,6 +55,18 @@ const chosen = 'orbit';
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fbf8f3" />
+    <script is:inline>
+      // Sets the theme before the page is drawn, so it never flashes the wrong one. The docs save the choice under the same name.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('starlight-theme');
+        } catch {} // storage can be blocked
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'dark') document.querySelector('meta[name=theme-color]').content = '#1f1c19';
+      })();
+    </script>
     <link rel="canonical" href={url} />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
@@ -82,6 +94,18 @@ const chosen = 'orbit';
         <a class="wide" href={`${base}/guides/loaders/`}>Loaders</a>
         <a href={repo}>GitHub</a>
         <button type="button" data-pause-all><span data-pause-text>Pause motion</span></button>
+        <label class="theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+          <span class="sr-only">Theme</span>
+          <select id="theme" autocomplete="off"><option value="dark">Dark</option><option value="light">Light</option><option value="" selected>Auto</option></select>
+        </label>
+        <script is:inline>
+          // Shows the saved choice at once.
+          try {
+            document.getElementById('theme').value = localStorage.getItem('starlight-theme') || '';
+          } catch {}
+        </script>
       </nav>
     </header>
 

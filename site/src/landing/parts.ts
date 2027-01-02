@@ -94,7 +94,7 @@ export const glass = (() => {
   const ring = (fill: string, more = '') =>
     range(12, (i) => `<path transform="${at(-16 + (i * 16) / 11)}" d="${d}" fill-rule="evenodd" fill="${fill}" ${more}/>`);
   const frame = `${ring(INK, `stroke="${INK}" stroke-width="3.6"`)}${ring(TINT)}<path transform="${at(0)}" d="${d}" fill-rule="evenodd" fill="${PAPER}" stroke="${INK}" stroke-width="1.8"/>${screws(W - 32, H - 30)}`;
-  return move(18, frame) + move(20, flat(opening, 'rgb(214 226 217 / .25)', 1.8) + flat('M-88 -30Q-86 -54 -60 -56M-90 -14v4', 'none', 3));
+  return move(18, frame) + move(20, flat(opening, 'var(--glass)', 1.8) + flat('M-88 -30Q-86 -54 -60 -56M-90 -14v4', 'none', 3));
 })();
 
 /** Where its eyes go, on the face: the middle, the height, the gap and the radius. */

@@ -14,7 +14,7 @@ colors:
   manual-gray: "#5f584f"
   manual-rule: "#d2c8b9"
   manual-dot: "#d3c8b6"
-  # Dark: the docs only
+  # Dark: both, except the last two, which only the landing page has
   night-ink: "#c3d6c8"
   night-tint: "#52695a"
   night-live: "#a3c2d6"
@@ -25,6 +25,8 @@ colors:
   night-gray: "#b5ac9f"
   night-rule: "#4b453d"
   night-dot: "#3d3831"
+  night-ink-hover: "#dde9e0"
+  night-closing: "#2f4539"
 typography:
   landing-display:
     fontFamily: "\"National Park\", \"Trebuchet MS\", sans-serif"
@@ -120,8 +122,8 @@ The site is a technical manual printed in soft green ink on warm paper: bold, ro
 
 There are two parts, and they share colors, type and drawings:
 
-- **The landing page** (`site/src/pages/index.astro`, `landing.css`) is a page of its own, outside Starlight. It has no dark theme: like a printed page, it's always the same.
-- **The docs** (`theme.css`, over Starlight) are the same manual set for reading: smaller type, quieter pages, and a dark theme. The robot appears only where there's a live demo.
+- **The landing page** (`site/src/pages/index.astro`, `landing.css`) is a page of its own, outside Starlight. It has a light and a dark theme, and shares the reader's choice with the docs.
+- **The docs** (`theme.css`, over Starlight) are the same manual set for reading: smaller type and quieter pages, in the same two themes. The robot appears only where there's a live demo.
 
 **Key Characteristics:**
 - Three soft colors with one job each: green for names and controls, blue for what's live, warm neutrals for the paper and the words.
@@ -133,7 +135,7 @@ There are two parts, and they share colors, type and drawings:
 
 ## Colors
 
-Colors have the same names in both stylesheets. In the docs each has a light value (`manual-`) and a dark one (`night-`).
+Colors have the same names in both stylesheets. Each has a light value (`manual-`) and a dark one (`night-`).
 
 Each of the three colors has one job, so you can tell what something is by its color:
 
@@ -149,7 +151,7 @@ Each of the three colors has one job, so you can tell what something is by its c
 - **Live** (`--live`): every loader, and the done and error marks. 4.8:1 on pale in light, 6.9:1 in dark.
 - **Pale** (`--pale`): blue panels: code, notes, demo screens, the robot's face, and what's under the pointer.
 - **Paper** (`--paper`): the page, and the robot's body.
-- **Figure** (`--figure`): the dotted paper behind the robot, a shade deeper than the page so the robot stands out. It fills the landing page's whole first section, and the figures further down and in the docs. The landing page writes this color and Dot straight into `--dots`.
+- **Figure** (`--figure`): the dotted paper behind the robot, a shade deeper than the page so the robot stands out. It fills the landing page's whole first section, and the figures further down and in the docs.
 - **Text** (`--text`) and **Gray** (`--gray`): sentences, and quieter ones such as captions, help and code comments.
 - **Rule** (`--rule`): thin lines between table rows. Decoration only.
 - **Dot** (`--dot`): the dots of the figure paper.
@@ -157,7 +159,7 @@ Each of the three colors has one job, so you can tell what something is by its c
 ### Named Rules
 **The Three Jobs Rule.** Green names and controls, blue is live, neutrals carry the page and the words. Don't swap them for variety, and don't add a fourth color, including for state: done and error are blue, and told apart by their shape and words.
 
-**The Live Rule.** Blue at full strength (`--live`) is only for loaders and their marks. Headings, links and buttons never use it, so the loader is what stands out. On an ink fill, a loader turns white like the text beside it. In a "You should see this" example it takes the text color, as it will on the reader's own page.
+**The Live Rule.** Blue at full strength (`--live`) is only for loaders and their marks. Headings, links and buttons never use it, so the loader is what stands out. On an ink fill, a loader takes the On ink color, like the text beside it. In a "You should see this" example it takes the text color, as it will on the reader's own page.
 
 **The Soft Rule.** All three colors stay low in saturation. If something needs more attention, make it larger, heavier or filled, not brighter.
 
@@ -233,8 +235,11 @@ Ruled in ink at the head and foot, with thin rules between rows. Numbered steps 
 
 Use it only for a live demo that goes through the states. Small samples, such as one loader or a row of them, go in a pale or outlined box.
 
+### Landing page: the header
+The name, the links, "Pause motion" and the theme menu: Dark, Light or Auto, with a sun or moon showing which is on. At 900px and below the menu is only its icon, with the same choices. It saves the choice under the docs' name for it (`starlight-theme`), so the theme never changes between the two.
+
 ### Landing page: the robot
-The first section has an example chat on the robot's screen. The robot stands straight on the dotted paper, with no box around it. The screen is the robot's body: it looks out over the top, and has no arms or hands. Its eyes work as they do in the docs.
+The first section has an example chat on the robot's screen. The robot stands straight on the dotted paper, with no box around it. The screen is the robot's body: it looks out over the top, and has no arms or hands. Its eyes work as they do in the docs. At night they stay light with dark pupils (`--eye`, `--pupil`): swapped like the other colors, they look like a negative.
 
 - The chat plays one answer by itself. Choosing a state stops that, and "Play it through" starts it again.
 - The screen is only as tall as the chat. It opens over 0.5s when a line is added, and the robot rises with it. It grows upward into empty paper, up to 72px beside the words, so its buttons and the page below never move. On phones the space above it is measured from the tallest chat.
@@ -247,7 +252,7 @@ The accessibility section shows the same robot from the side, with its screen in
 Under reduced motion nothing on the page plays by itself, the screen changes height at once, the figure starts open, and the button says "Play the announcements".
 
 ### Landing page: the closing section
-Reversed, white on ink, with a white focus outline.
+Reversed: white on ink by day, with a white focus outline. At night ink is pale and would make a bright slab, so the section is deep green (Night Closing), with Night Text for the words (7.8:1) and Night Ink for the heading, button and focus outline (6.8:1).
 
 ## Do's and Don'ts
 

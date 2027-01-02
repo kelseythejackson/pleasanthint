@@ -322,6 +322,32 @@ const check = (ok, what) => {
   await ctx.close();
 }
 {
+  // The landing page and the docs share one light/dark choice, and Auto follows the system.
+  const ctx = await browser.newContext({ colorScheme: 'light' });
+  const page = await ctx.newPage();
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  await page.goto(`${base}/`, { waitUntil: 'load' });
+  const seen = [await theme()];
+  await page.selectOption('#theme', 'dark');
+  seen.push(await theme());
+  await page.goto(`${base}/guides/ai-states/`, { waitUntil: 'load' });
+  seen.push(await theme());
+  await page.locator('starlight-theme-select select').filter({ visible: true }).first().selectOption('light');
+  await page.goto(`${base}/`, { waitUntil: 'load' });
+  seen.push(await theme(), await page.inputValue('#theme'));
+  check(seen.join() === 'light,dark,dark,light,light', `landing: the theme carries over to the docs and back (${seen.join()})`);
+  await page.selectOption('#theme', '');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const followed = await page
+    .waitForFunction(() => document.documentElement.dataset.theme === 'dark', null, { timeout: 2000 })
+    .then(
+      () => true,
+      () => false,
+    );
+  check(followed, 'landing: the Auto theme follows the system setting');
+  await ctx.close();
+}
+{
   // Storage blocked, as in a sandboxed frame or with strict privacy settings: the theme must still switch.
   const ctx = await browser.newContext({ colorScheme: 'light' });
   await ctx.addInitScript(() => {
@@ -345,6 +371,13 @@ const check = (ok, what) => {
   check(
     seen.join() === 'dark,light,dark' && errors.length === 0,
     `theme switcher works with storage blocked (${seen.join()}${errors.length ? `; errors: ${errors.join(' | ')}` : ''})`,
+  );
+  await page.goto(`${base}/`, { waitUntil: 'load' });
+  await page.selectOption('#theme', 'dark');
+  const landing = await page.evaluate(() => document.documentElement.dataset.theme);
+  check(
+    landing === 'dark' && errors.length === 0,
+    `landing: the theme switcher works with storage blocked (${[landing, ...errors].join()})`,
   );
   await ctx.close();
 }
